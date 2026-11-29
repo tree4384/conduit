@@ -570,6 +570,7 @@ body.km .conly{display:none!important}
 #rt .kzbox table.kzt2 tbody tr.kzng td{color:var(--sub)}
 #rt .kzbox table.kzt2 tbody tr.kzng td:last-child{font-size:.68rem}
 #rt .kzbox table.kzt2 tbody tr.kzmin td{background:var(--brh);font-weight:700}
+#rt select.kszs{font:inherit;font-weight:700;font-size:.86rem;padding:4px 24px 4px 8px;min-height:34px;min-width:7.2em;width:auto;border:1.5px solid var(--acc);border-radius:6px;background-color:var(--card);color:var(--ink);-webkit-appearance:menulist;appearance:auto}
 #rt .kzbox .kzt{display:block;line-height:1.1;font-size:.66rem;color:var(--acc)}
 .kcdl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:.76rem}
 .kcdl dt{color:var(--sub);white-space:nowrap}
@@ -1201,7 +1202,7 @@ if(it.t!=="other"&&!CAB[it.t])it.t="CVV";if(it.t!=="other"&&it.s&&!cabFind(it.t,
 function normRow(o){var r=defRow(o&&o.kk?"k":"c");o=o||{};["name","sec","k","rt","rtm","sz","memo"].forEach(function(k){if(o[k]!=null)r[k]=String(o[k])});r.cl=!!o.cl;
 /* ケーブル1本のときの1.5倍ルール(配管ごと)。前の版のデータは入っていないので、これまでどおり確認する */
 r.c15=o.c15!==false;
-if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.rt="k";r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.sl=["n","s","v"].indexOf(o.sl)>=0?o.sl:"";r.mt=String(o.mt||"M1");r.c15=false}
+if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.rt="k";r.ksz={};if(o.ksz&&typeof o.ksz==="object")for(var kk in o.ksz){if(PIPE[kk]&&pipeFind(kk,String(o.ksz[kk])))r.ksz[kk]=String(o.ksz[kk])}r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.sl=["n","s","v"].indexOf(o.sl)>=0?o.sl:"";r.mt=String(o.mt||"M1");r.c15=false}
 r.items=Array.isArray(o.items)&&o.items.length?o.items.map(normItem):[defItem()];
 if(Array.isArray(o.show))r.show=(r.kk?kSvToHole(o.show):o.show).filter(function(K){return !!PIPE[K]});
 if(!PIPE[r.k])r.k="G";if(r.rt!=="48"&&r.rt!=="m"&&!(r.kk&&r.rt==="k"))r.rt="32";if(r.sz&&!pipeFind(r.k,r.sz))r.sz="";return r}
@@ -1254,6 +1255,10 @@ if(bq){var n={};for(var k in bq)n[k]=bq[k];n.km=bc.m;n.lim=bc.o.rt;out.push(n);a
 if(!add)return;o.pipes=out;o.slk=out.map(function(q){return q.K});o.comp=true}
 /* 工法で使えるスリーブの結果を、外径の小さい順に(一番小さいものが先頭) */
 function kOptSort(a){return a?a.slice().sort(function(x,y){return (pipeOD(x.p)||x.p[2])-(pipeOD(y.p)||y.p[2])}):null}
+/* 処理方法を選んだ貫通の、スリーブのサイズの選択欄。判定がOKになるサイズだけ出す(占積率・開口の最大・適用穴径・並び)。最小サイズに「(最小)」 */
+function kSzSel(o,q){var m=o.km,C=kmCond(m)||{},mn=(q.minp||q.p)[0],nos=q.K==="HOLE",dm=nos&&C.dmaxN?C.dmaxN:C.dmax;
+var L=PIPE[q.K].l.filter(function(p){if(p[0]===q.p[0])return true;var f=o.total/circ(p[2])*100;return f<=o.rt+1e-9&&!kSlvWhy(o,{K:q.K},m,p,f).length});
+return '<select class="kszs" data-ksz="'+q.K+'" aria-label="'+esc(kSlLbl(q.K))+'のサイズ">'+L.map(function(p){return '<option value="'+esc(p[0])+'"'+(p[0]===q.p[0]?' selected':'')+'>'+esc(p[0])+(p[0]===mn?'(最小)':'')+'</option>'}).join("")+'</select>'}
 /* 工法の短い名前(結果の表のスリーブ欄に添える) */
 function kmShort(m){return isMK(m)?m.pr+" "+m.no:kmName(m)}
 function calcRow(r,opt){opt=opt||{};
@@ -1288,7 +1293,10 @@ if(W&&H){o.rect.area=W*H;o.rect.fill=o.total/o.rect.area*100}else if(W){o.rect.n
 o.rw=o.rect.area?kRectWhy(o):[];if(!o.rect.area)o.rw=["開口の幅と高さを入れてください"];o.kok=!o.kw.length&&!o.rw.length}
 else{var mm=o.km,geo=!!(kmCond(mm)||(mm&&mm.k==="M2"));o.slk=kSlKeys(mm,r.kz,r.sl);
 o.pipes.forEach(function(q){if(geo&&q.p&&kSlvWhy(o,q).length){var p2=kPick(o,mm,q.K,o.rt);if(p2){q.p=p2;q.Ai=circ(p2[2]);q.allow=allowA(p2[2],o.rt);q.fill=o.total/q.Ai*100}}
-q.kw=kSlvWhy(o,q);q.kok=!!q.p&&!o.kw.length&&!q.kw.length;if(q.kok&&o.slk.indexOf(q.K)>=0)any=true});o.kok=any}
+/* 処理方法を選んだ貫通で、スリーブのサイズを選んでいるときは、そのサイズで判定する(最小サイズは q.minp に残す) */
+var us=!opt.probe&&r.mt!=="AUTO"&&r.ksz&&r.ksz[q.K]?pipeFind(q.K,r.ksz[q.K]):null;if(us&&q.p&&us[0]!==q.p[0]){q.minp=q.p;q.p=us;q.Ai=circ(us[2]);q.allow=allowA(us[2],o.rt);q.fill=o.total/q.Ai*100;q.usr=true}
+q.kw=kSlvWhy(o,q);if(q.usr&&q.fill>o.rt+1e-9&&!q.kw.some(function(w){return /占積率/.test(w)}))q.kw.push("占積率"+q.fill.toFixed(1)+"%が上限"+o.rt+"%を超える");
+q.kok=!!q.p&&!o.kw.length&&!q.kw.length;if(q.kok&&o.slk.indexOf(q.K)>=0)any=true});o.kok=any}
 o.ok=o.ok&&o.kok;if(!opt.probe)o.cands=kCands(o)}
 return o}
 /* 小数2けたまで(余分な0は付けない) */
@@ -1390,12 +1398,12 @@ if(r.mt==="AUTO")h=h.slice(0,h0)+'<p class="note rbn kauto">一覧で工法を�
 if(memo)h+='<p class="note rbn">'+esc(memo)+'</p>'}
 else{
 var ps=shownPipes(o),any15=false,fk=figK(o),h0=h.length;
-h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.comp?"スリーブの種類ごとに使える工法(おすすめの"+kmName(o.km)+"で使えないスリーブは、ほかに使える工法の中から一番細く収まるもの。工法名をスリーブの下に表示)":o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、通す物が入る一番細いサイズ。「穴のみ」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th><th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準 '+o.rt+'%</span></th><th>外径<br>(mm)</th>'+(KK?'<th>貫通穴面積<br>(mm²)</th>':'')+'<th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th></tr></thead><tbody>';
+h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.comp?"スリーブの種類ごとに使える工法(おすすめの"+kmName(o.km)+"で使えないスリーブは、ほかに使える工法の中から一番細く収まるもの。工法名をスリーブの下に表示)":o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、通す物が入る一番細いサイズ。'+(r.mt!=="AUTO"?'サイズの欄で、判定がOKになるサイズに選び直せます(断面図・選定書もそのサイズになります)。':'')+'「穴のみ」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th><th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準 '+o.rt+'%</span></th><th>外径<br>(mm)</th>'+(KK?'<th>貫通穴面積<br>(mm²)</th>':'')+'<th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th></tr></thead><tbody>';
 if(!ps.length)h+='<tr><td colspan="'+(KK?8:7)+'" class="dim">並べる管種が選ばれていません('+(KK?'処理方法を選び直してください':'配管の「並べる管種」で選んでください')+')</td></tr>';
 ps.forEach(function(q){var P=PIPE[q.K];
 if(!q.p){h+='<tr><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K)):pn(q.K))+'</td><td class="ng" colspan="'+(KK?8:6)+'" style="text-align:left">入らない(最大の'+esc(P.l[P.l.length-1][0])+'でも不足)</td></tr>';tsv.push(KK?kT(q,[o.cnt,f1(o.total),o.rt,kSlLbl(q.K),"入らない","","","","",""]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,"入らない","","","","","","",memo]));return}
 if(q.by15)any15=true;
-h+='<tr'+(KK&&r.mt==="AUTO"?'':' data-fk="'+q.K+'"'+(q.K===fk?' class="fsel"':'')+' title="タップで断面図をこの管種に切り替え"')+'><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K))+(q.km?'<span class="x15 kmr">'+esc(kmShort(q.km))+'</span>':''):pn(q.K))+'</td><td><b>'+esc(q.p[0])+'</b>'+(q.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td>'+(KK?'<td title="'+esc(kWhyAll(o,q).join(" / "))+'">'+badge(q.kok)+'</td>':'')+'<td class="fc"><span class="fv">'+q.fill.toFixed(1)+'%</span>'+fillBar(q,q.lim||o.rt)+(q.lim&&q.lim!==o.rt?'<span class="x15">上限 '+q.lim+'%</span>':'')+(o.chk15?'<span class="x15" title="内径 ÷ ケーブル外径">1.5倍 '+badge(q.x15>=1.5-1e-9)+' <b>'+q.x15.toFixed(2)+'</b>倍</span>':'')+'</td><td>'+esc(podT(q.p))+'</td>'+(KK?'<td>'+mm2T(holeA(q))+'</td>':'')+'<td>'+q.p[2]+'</td><td>'+q.Ai.toFixed(1)+'</td><td>'+q.allow+'</td></tr>';
+h+='<tr'+(KK&&r.mt==="AUTO"?'':' data-fk="'+q.K+'"'+(q.K===fk?' class="fsel"':'')+' title="タップで断面図をこの管種に切り替え"')+'><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K))+(q.km?'<span class="x15 kmr">'+esc(kmShort(q.km))+'</span>':''):pn(q.K))+'</td><td>'+(KK&&r.mt!=="AUTO"?kSzSel(o,q):'<b>'+esc(q.p[0])+'</b>')+(q.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td>'+(KK?'<td title="'+esc(kWhyAll(o,q).join(" / "))+'">'+badge(q.kok)+'</td>':'')+'<td class="fc"><span class="fv">'+q.fill.toFixed(1)+'%</span>'+fillBar(q,q.lim||o.rt)+(q.lim&&q.lim!==o.rt?'<span class="x15">上限 '+q.lim+'%</span>':'')+(o.chk15?'<span class="x15" title="内径 ÷ ケーブル外径">1.5倍 '+badge(q.x15>=1.5-1e-9)+' <b>'+q.x15.toFixed(2)+'</b>倍</span>':'')+'</td><td>'+esc(podT(q.p))+'</td>'+(KK?'<td>'+mm2T(holeA(q))+'</td>':'')+'<td>'+q.p[2]+'</td><td>'+q.Ai.toFixed(1)+'</td><td>'+q.allow+'</td></tr>';
 tsv.push(KK?kT(q,[o.cnt,f1(o.total),q.lim||o.rt,kSlLbl(q.K),q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1)]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1),o.chk15?q.x15.toFixed(2):"",memo]))});
 h+='</tbody></table></div>';
 if(KK){var sw=ps.filter(function(q){return q.p&&q.kw&&q.kw.length});if(sw.length)h+='<p class="note rbn">'+sw.map(function(q){return '<b>'+esc(q.p[0])+'</b>: '+esc(q.kw.join("、"))}).join("<br>")+'</p>'}
@@ -1572,7 +1580,7 @@ var dx=e.target.closest("[data-dxf]");if(dx){saveDxf(dx);return}
 var fz=e.target.closest(".fgp");if(fz){figZoom(fz);return}
 var a=e.target.closest("[data-fall]");
 if(a){var K=a.getAttribute("data-fall");PJ.fk=K;rows.forEach(function(r){r.k=K});save();refreshFigs();return}
-var b=e.target.closest("[data-fk]");if(!b)return;var blk=b.closest(".rb");if(!blk)return;var o=LASTOS[+blk.getAttribute("data-oi")];if(!o)return;
+var b=e.target.closest("[data-fk]");if(!b||e.target.closest("select"))return;var blk=b.closest(".rb");if(!blk)return;var o=LASTOS[+blk.getAttribute("data-oi")];if(!o)return;
 var K=b.getAttribute("data-fk");if(o.r.k===K&&b.tagName==="TR")return;o.r.k=K;PJ.fk=K;save();refreshFig(blk,o);schedPv();
 var nb=blk.querySelector('.fk[data-fk="'+K+'"]');if(nb&&b.tagName==="BUTTON")nb.focus()});
 /* 選定書の断面図ページ。A4は3×2、A3は4×3 */
@@ -2073,6 +2081,10 @@ $("mtab").addEventListener("click",function(e){var b=e.target.closest("[data-m]"
 /* 工法の一覧の行をタップ(Enter・スペース)で、条件とメーカーのページを開く・閉じる */
 function kcToggle(tr){var x=tr.nextElementSibling;if(!x||!x.classList.contains("kcx"))return;var on=x.hidden;x.hidden=!on;tr.setAttribute("aria-expanded",on?"true":"false");var t=tr.querySelector(".kcmore");if(t)t.textContent=on?"条件を閉じる":"条件を見る"}
 $("rt").addEventListener("click",function(e){var t=e.target.closest("tr.kcr");if(t&&!e.target.closest("a,button"))kcToggle(t)});
+/* スリーブのサイズを選んだら、その貫通に覚えて計算し直す(最小を選んだら覚えない) */
+$("rt").addEventListener("change",function(e){var sel=e.target.closest&&e.target.closest("select[data-ksz]");if(!sel)return;var blk=sel.closest(".rb");if(!blk)return;var o=LASTOS[+blk.getAttribute("data-oi")];if(!o)return;
+var r=o.r,K=sel.getAttribute("data-ksz"),q=(o.pipes||[]).filter(function(x){return x.K===K})[0],mn=q&&(q.minp||q.p);r.ksz=r.ksz||{};if(mn&&sel.value===mn[0])delete r.ksz[K];else r.ksz[K]=sel.value;r.k=K;
+save();var y=blk.getBoundingClientRect().top;runCalc();var nb=$("rt").querySelector('.rb[data-oi="'+blk.getAttribute("data-oi")+'"]');if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y)});
 /* 配管サイズ一覧を開く・閉じる(開くときに作る) */
 $("rt").addEventListener("click",function(e){var b=e.target.closest("[data-kcsz]");if(!b)return;var tr=b.closest("tr.kcr"),x=tr&&tr.nextElementSibling,z=x&&x.nextElementSibling;if(!z||!z.classList.contains("kcz"))return;
 var on=z.hidden;if(on&&!z.firstElementChild.innerHTML){var blk=b.closest(".rb"),o=blk&&LASTOS[+blk.getAttribute("data-oi")],k=b.getAttribute("data-kcsz"),c=o&&(o.cands||[]).filter(function(y){return y.m.k===k})[0];if(!c)return;z.firstElementChild.innerHTML=kSizeListHTML(o,c)}
