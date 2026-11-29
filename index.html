@@ -1173,6 +1173,8 @@ if(C.fill&&R.fill>C.fill+1e-9)w.push("占積率"+R.fill.toFixed(1)+"%が上限"+
 /* 処理方法に合う、管種ごとの最小サイズを選び直す(占積率の基準と、穴径・製品サイズの条件の両方) */
 function kPick(o,m,K,rt){var L=PIPE[K].l;for(var i=0;i<L.length;i++){var p=L[i],Ai=circ(p[2]);if(allowA(p[2],rt)<o.total-1e-9)continue;var f=o.total/Ai*100;if(!kSlvWhy(o,{K:K},m,p,f).length)return p}return null}
 /* メーカーの認定工法の候補(区画と開口の形が合うもの)。丸穴は並べた管種から一番細いスリーブを選ぶ */
+/* 工法を選んだ貫通の候補の一覧も、おまかせと同じ中身・同じ順番にする(選んでも行の位置が変わらないように) */
+function kCandsAuto(r){var r2={};for(var k in r)r2[k]=r[k];r2.mt="AUTO";r2.ksz=null;var oa=kAuto(r2);return oa.cands||[]}
 function kCands(o){var r=o.r,out=[];if(o.err)return out;var sh=r.sh==="r"?"r":"c";
 KM_MK.concat(PJ.km||[]).forEach(function(m){var C=kmCond(m);if(!C||!kmUse(m)||C.kz.indexOf(r.kz)<0)return;if(C.sh!=="cr"&&C.sh!==sh)return;
 var w=kRowWhy(o,m),best=null,bw=null,opts=null;
@@ -1299,7 +1301,7 @@ o.pipes.forEach(function(q){if(geo&&q.p&&kSlvWhy(o,q).length){var p2=kPick(o,mm,
 var us=!opt.probe&&r.mt!=="AUTO"&&r.ksz&&r.ksz[q.K]?pipeFind(q.K,r.ksz[q.K]):null;if(us&&q.p&&us[0]!==q.p[0]){q.minp=q.p;q.p=us;q.Ai=circ(us[2]);q.allow=allowA(us[2],o.rt);q.fill=o.total/q.Ai*100;q.usr=true}
 q.kw=kSlvWhy(o,q);if(q.usr&&q.fill>o.rt+1e-9&&!q.kw.some(function(w){return /占積率/.test(w)}))q.kw.push("占積率"+q.fill.toFixed(1)+"%が上限"+o.rt+"%を超える");
 q.kok=!!q.p&&!o.kw.length&&!q.kw.length;if(q.kok&&o.slk.indexOf(q.K)>=0)any=true});o.kok=any}
-o.ok=o.ok&&o.kok;if(!opt.probe)o.cands=kCands(o)}
+o.ok=o.ok&&o.kok;if(!opt.probe)o.cands=kCandsAuto(r)}
 return o}
 /* 小数2けたまで(余分な0は付けない) */
 function n2(x){return String(Math.round(x*100)/100)}
@@ -2093,7 +2095,9 @@ var on=z.hidden;if(on&&!z.firstElementChild.innerHTML){var blk=b.closest(".rb"),
 z.hidden=!on;b.setAttribute("aria-expanded",on?"true":"false");b.textContent=on?"サイズ一覧を閉じる":"配管サイズ一覧"});
 $("rt").addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target.closest&&e.target.closest("tr.kcr");if(t&&t===e.target){e.preventDefault();kcToggle(t)}});
 $("rt").addEventListener("click",function(e){var b=e.target.closest("[data-kmset]");if(!b)return;var blk=b.closest(".rb");if(!blk)return;var o=LASTOS[+blk.getAttribute("data-oi")];if(!o)return;
-o.r.mt=b.getAttribute("data-kmset");rerenderCard(o.r);save();var y=blk.getBoundingClientRect().top;runCalc();var nb=$("rt").querySelector('.rb[data-oi="'+blk.getAttribute("data-oi")+'"]');if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y)});
+/* 選んだ工法の行が、押した位置のまま動かないようにスクロールを合わせる(一覧の行でないときは貫通の見出しで合わせる) */
+var k=b.getAttribute("data-kmset"),oi=blk.getAttribute("data-oi"),tr=b.closest("tr.kcr"),y=(tr||blk).getBoundingClientRect().top;o.r.mt=k;rerenderCard(o.r);save();runCalc();
+var nb=$("rt").querySelector('.rb[data-oi="'+oi+'"]');if(!nb)return;var nt=null;if(tr)Array.prototype.forEach.call(nb.querySelectorAll("tr.kcsel"),function(x){if(!nt)nt=x});window.scrollBy(0,(nt||nb).getBoundingClientRect().top-y)});
 /* 認定工法の登録(現場ごとに PJ.km に保存) */
 function kmItemHTML(m,i){function f(k,l,ph,num){return '<div class="f"><label>'+l+'</label><input data-km="'+i+'" data-kf="'+k+'" value="'+esc(m[k])+'"'+(num?' type="text" inputmode="decimal"':'')+' placeholder="'+esc(ph||"")+'" autocomplete="off"></div>'}
 function sl(k,l,L){return '<div class="f"><label>'+l+'</label><select data-km="'+i+'" data-kf="'+k+'">'+L.map(function(x){return opt(x[0],x[1],m[k])}).join("")+'</select></div>'}
