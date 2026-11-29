@@ -758,7 +758,7 @@ body.km .conly{display:none!important}
 <div class="pvbar">
 <span class="pvbtns"><button type="button" class="btn pri" id="pdf">PDFを保存</button><button type="button" class="btn" id="xlsx">Excelで保存</button><button type="button" class="btn" id="dxf">DXFで保存</button><button type="button" class="btn" id="zoom">拡大して見る</button></span>
 </div>
-<label class="chk" for="pfig" style="margin-bottom:10px"><input type="checkbox" id="pfig"> 断面図のページを付ける(PDFだけ。Excelには入りません)</label>
+<label class="chk conly" for="pfig" style="margin-bottom:10px"><input type="checkbox" id="pfig"> 断面図のページを付ける(PDFだけ。Excelには入りません)</label>
 <p class="note" id="pdfmsg"></p>
 <p class="note" style="margin:0 0 8px">ページをタップすると、全画面で拡大して見られます。</p>
 <div class="desk" id="pv"></div>
@@ -1158,7 +1158,7 @@ var C=kmCond(m);if(C&&o.r.sh!=="r"){var od=pipeOD(p)||p[2];
 var nos=q.K==="SV"||q.K==="HOLE",dm=nos&&C.dmaxN?C.dmaxN:C.dmax;if(dm&&od>dm+1e-9)w.push("開口(スリーブ外径"+n2(od)+"mm)が最大φ"+dm+"mmを超える"+(nos&&C.dmaxN?"(スリーブなし)":""));
 else if(C.kits&&!C.kits.some(function(k){return od>=k[0]-1e-9&&od<=k[1]+1e-9}))w.push("開口φ"+n2(od)+"mmに合う製品サイズがない");
 if(C.fill&&fill>C.fill+1e-9)w.push("占積率"+fill.toFixed(1)+"%が上限"+C.fill+"%を超える")}
-if(o.r.kk&&o.r.sh!=="r"&&o.cnt>1&&fill>40&&kFitMiss(o,p))w.push("通す物がスリーブに並びきらない(断面図で確認)");
+if(o.r.kk&&o.r.sh!=="r"&&o.cnt>1&&fill>40&&kFitMiss(o,p))w.push("通す物がスリーブに並びきらない");
 return w}
 /* 通す物を断面図と同じ並べ方で入れてみて、入りきらない数(本数が多いときは見ない) */
 function kFitMiss(o,p){if(o.cnt>40)return 0;var list=[];o.its.forEach(function(x,g){for(var k=0;k<x.n;k++)list.push({i:list.length,g:g,d:x.od,fl:x.fl||null,tw:x.tw||0,pid:x.pid||0})});try{return figPack(p[2],list).miss||0}catch(e){return 0}}
@@ -1392,13 +1392,14 @@ if(!ps.length)h+='<tr><td colspan="'+(KK?8:7)+'" class="dim">並べる管種が�
 ps.forEach(function(q){var P=PIPE[q.K];
 if(!q.p){h+='<tr><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K)):pn(q.K))+'</td><td class="ng" colspan="'+(KK?8:6)+'" style="text-align:left">入らない(最大の'+esc(P.l[P.l.length-1][0])+'でも不足)</td></tr>';tsv.push(KK?kT(q,[o.cnt,f1(o.total),o.rt,kSlLbl(q.K),"入らない","","","","",""]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,"入らない","","","","","","",memo]));return}
 if(q.by15)any15=true;
-h+='<tr data-fk="'+q.K+'"'+(q.K===fk?' class="fsel"':'')+' title="タップで断面図をこの管種に切り替え"><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K))+(q.km?'<span class="x15 kmr">'+esc(kmShort(q.km))+'</span>':''):pn(q.K))+'</td><td><b>'+esc(q.p[0])+'</b>'+(q.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td>'+(KK?'<td title="'+esc(kWhyAll(o,q).join(" / "))+'">'+badge(q.kok)+'</td>':'')+'<td class="fc"><span class="fv">'+q.fill.toFixed(1)+'%</span>'+fillBar(q,q.lim||o.rt)+(q.lim&&q.lim!==o.rt?'<span class="x15">上限 '+q.lim+'%</span>':'')+(o.chk15?'<span class="x15" title="内径 ÷ ケーブル外径">1.5倍 '+badge(q.x15>=1.5-1e-9)+' <b>'+q.x15.toFixed(2)+'</b>倍</span>':'')+'</td><td>'+esc(podT(q.p))+'</td>'+(KK?'<td>'+mm2T(holeA(q))+'</td>':'')+'<td>'+q.p[2]+'</td><td>'+q.Ai.toFixed(1)+'</td><td>'+q.allow+'</td></tr>';
+h+='<tr'+(KK?'':' data-fk="'+q.K+'"'+(q.K===fk?' class="fsel"':'')+' title="タップで断面図をこの管種に切り替え"')+'><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K))+(q.km?'<span class="x15 kmr">'+esc(kmShort(q.km))+'</span>':''):pn(q.K))+'</td><td><b>'+esc(q.p[0])+'</b>'+(q.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td>'+(KK?'<td title="'+esc(kWhyAll(o,q).join(" / "))+'">'+badge(q.kok)+'</td>':'')+'<td class="fc"><span class="fv">'+q.fill.toFixed(1)+'%</span>'+fillBar(q,q.lim||o.rt)+(q.lim&&q.lim!==o.rt?'<span class="x15">上限 '+q.lim+'%</span>':'')+(o.chk15?'<span class="x15" title="内径 ÷ ケーブル外径">1.5倍 '+badge(q.x15>=1.5-1e-9)+' <b>'+q.x15.toFixed(2)+'</b>倍</span>':'')+'</td><td>'+esc(podT(q.p))+'</td>'+(KK?'<td>'+mm2T(holeA(q))+'</td>':'')+'<td>'+q.p[2]+'</td><td>'+q.Ai.toFixed(1)+'</td><td>'+q.allow+'</td></tr>';
 tsv.push(KK?kT(q,[o.cnt,f1(o.total),q.lim||o.rt,kSlLbl(q.K),q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1)]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1),o.chk15?q.x15.toFixed(2):"",memo]))});
 h+='</tbody></table></div>';
 if(KK){var sw=ps.filter(function(q){return q.p&&q.kw&&q.kw.length});if(sw.length)h+='<p class="note rbn">'+sw.map(function(q){return '<b>'+esc(q.p[0])+'</b>: '+esc(q.kw.join("、"))}).join("<br>")+'</p>'}
 if(any15)h+='<p class="note rbn">* はケーブル外径の1.5倍の条件で決まったサイズです。</p>';
 if(memo)h+='<p class="note rbn">'+esc(memo)+'</p>';
-h+='<div class="fg'+(r.fc!==false?' fgcl':'')+'">'+figInner(o)+'</div>'}
+/* 区画貫通は断面図を出さない */
+if(!KK)h+='<div class="fg'+(r.fc!==false?' fgcl':'')+'">'+figInner(o)+'</div>'}
 h+='</section>'});
 $("rt").innerHTML=h||'<p class="note">'+(KK?'貫通':'配管')+'がありません</p>';LASTTSV=tsv.join("\n");
 $("rt").classList.remove("stale");$("pv").classList.remove("stale");$("stale").hidden=true;
@@ -1598,7 +1599,7 @@ return pages}
 function figFontsReady(){var t="0123456789",f=outFont();LASTOS.forEach(function(o){(o.its||[]).forEach(function(x){t+=x.lbl+" ×"+x.n+"本"})});
 if(!document.fonts||!document.fonts.load)return Promise.resolve();
 return Promise.all([document.fonts.load("400 13px "+f,t),document.fonts.load("700 12px "+f,t)]).catch(function(){}).then(function(){FIGPNG={};FIGPNG_N=0})}
-function allPages(){var a=buildPages();if(PJ.figs!==false)a=a.concat(buildFigPages());a.forEach(function(p,k){var e=p.querySelector(".pg");if(e)e.textContent=(k+1)+" / "+a.length});return a}
+function allPages(){var a=buildPages();if(PJ.figs!==false&&APPM!=="k")a=a.concat(buildFigPages());a.forEach(function(p,k){var e=p.querySelector(".pg");if(e)e.textContent=(k+1)+" / "+a.length});return a}
 /* ===================== 断面図のDXF書き出し =====================
    A3の図面枠と表題欄つき、縮尺1/1(単位mm)。Jw_cadの「DXF形式ファイルを開く」で読める形(AutoCAD R12形式)。
    文字はJw_cadが読めるShift-JIS。レイヤは 図面枠・電線管・ケーブル・引出線・文字 に分ける */
