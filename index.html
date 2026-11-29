@@ -533,6 +533,7 @@ body.km .conly{display:none!important}
 .pgb.sub:hover{border-color:var(--acc);color:var(--acc)}
 .sttag{display:inline-block;font-size:.7rem;font-weight:700;line-height:1.5;padding:0 6px;border-radius:4px;margin-left:5px;vertical-align:1px;background:var(--head);color:var(--sub);white-space:nowrap}
 .sttag.old{background:var(--ng);color:#fff}
+.sttag.ref,.sttag.hyo{background:var(--head);color:var(--sub);border:1px dashed var(--sub)}
 .kmd .kma{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .klbar{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:-6px 0 12px}
 .kmsh .fmb2>.note{margin:0}
@@ -676,7 +677,8 @@ body.km .conly{display:none!important}
 <p class="konly"><b>金属管で貫通</b>は、建築基準法施行令 第129条の2の4 第1項第七号イ(貫通する部分と両側1m以内を不燃材料で造る)によります。通す物がすべて鋼製の電線管(厚鋼・薄鋼・ねじなし)のときOKにします。</p>
 <p class="konly"><b>鋼製スリーブを両側1m以上出す</b>は、同じ七号イの扱いで、スリーブを区画の両側に1m以上突き出すと、スリーブの中の条件は問われません(国土交通省 令和2年度建築基準整備促進事業 P13の資料)。スリーブの管種が鋼管(厚鋼・薄鋼・ねじなし)のときOKにします。</p>
 <p class="konly"><b>告示1422号</b>は、七号ロの平成12年建設省告示第1422号で、配電管は難燃材料または硬質塩化ビニルで、肉厚5.5mm以上・外径90mm未満(防火構造〜2時間耐火で同じ)。肉厚はVPがJIS K 6741の厚さ、VEはJIS C 8430の外径と内径から求めた値です。外径の表の値未満のVPは、肉厚が足りなくても同じ性能として扱う運用(日本建築行政会議「建築設備設計・施工上の運用指針」)があるため、それによる判定も選べます(使えるかは特定行政庁・確認検査機関に確認してください)。内部に電線を入れない予備配管は、管の先端を密閉します。</p>
-<p class="konly"><b>メーカーの認定工法</b>は、古河テクノマテリアル・因幡電機産業・積水化学工業(フィブロック)・日東化成工業(プラシール)・未来工業の電気用の工法を、メーカーのホームページ・仕様書・カタログと日建連の設備工事情報シートの値で入れています(2026年11月に調べた値)。区画の種類(RC・ALC壁・中空壁・片壁・RC・ALC床)、開口の形(丸穴・角穴)、丸穴の最大径と製品の適用穴径、角穴の最大面積、占積率の上限、区画の厚さ、通せるケーブルの太さ・電線管の種類と太さで判定し、結果の「使える認定工法の候補」に並べます。丸穴の大きさはスリーブの外径で比べ、占積率はスリーブの内径で計算します(開口面積で計算するより安全側)。角穴は入れた幅×高さで計算します。製品の改良や認定の更新で条件が変わることがあるので、採用する前に必ず最新の認定書・施工要領書で確認してください。販売終了(在庫限り)の工法は、おまかせでは今の製品の後に回します。廃番で認定が使えなくなった工法は、一覧には残しますが候補には出しません。</p>
+<p class="konly"><b>メーカーの認定工法</b>は、古河テクノマテリアル・因幡電機産業・積水化学工業(フィブロック)・日東化成工業(プラシール)・未来工業の電気用の工法を、メーカーのホームページ・仕様書・カタログと日建連の設備工事情報シートの値で入れています(2026年11月に調べた値)。区画の種類(RC・ALC壁・中空壁・片壁・RC・ALC床)、開口の形(丸穴・角穴)、丸穴の最大径と製品の適用穴径、角穴の最大面積、占積率の上限、区画の厚さ、通せるケーブルの太さ・電線管の種類と太さで判定し、結果の「使える認定工法の候補」に並べます。丸穴の大きさはスリーブの外径で比べ、占積率はスリーブの内径で計算します(開口面積で計算するより安全側)。角穴は入れた幅×高さで計算します。製品の改良や認定の更新で条件が変わることがあるので、採用する前に必ず最新の認定書・施工要領書で確認してください。販売終了(在庫限り)の工法は、おまかせでは今の製品の後に回します。廃番で認定が使えなくなった工法は、一覧には残しますが候補には出しません。メーカーの資料で条件(開口・占積率・通せる物)が読み取れなかった工法は「条件未登録」として一覧にだけ載せ(認定書を見て「工法を追加」で登録すると判定できます)、日本消防設備安全センターの評定(共住区画用)は「消防評定」として一覧にだけ載せます。45分準耐火だけの工法は、耐火時間が1時間以上の区画では使えないと判定します。</p>
+<p class="konly"><b>使用するスリーブ</b>は、丸穴で使うスリーブ(穴のみ・金属管(鋼製スリーブ)・塩ビ管(塩ビスリーブ))を決めておく欄です。決めると、そのスリーブが使える工法だけを候補・選択欄に出し、結果もそのスリーブで判定します。おまかせなら、工法の認定で使えるスリーブを全部並べます。工法ごとに使えるスリーブは、メーカーの資料で確認できたものだけ入れています(書いていない工法は穴のみ)。</p>
 <p class="konly"><b>登録した認定工法</b>は、入れた条件(区画・耐火時間・開口の形・最大径や最大面積・占積率の上限・最小厚さ・通せる物・最大外径)で同じように判定します。</p>
 <p class="konly"><button type="button" class="pka" data-klopen>工法一覧をひらく</button> 工法ごとの条件(区画・開口・占積率・厚さ・通せる物)と、メーカーのページへのボタンがあります。</p>
 <p class="konly"><b>すき間</b>は、どの方法でもモルタルその他の不燃材料で埋めます(令第112条第20項)。</p>
@@ -881,13 +883,13 @@ var KM_MK=[
 {k:"F-RXMB-W",mk:"古河テクノマテリアル",pr:"ロクマックス丸穴キット RXMB",no:"PS060WL-1182-2",kz:["w","h"],sh:"c",dmax:210,fill:35.0,kits:[[50,55],[75,80],[100,110],[125,135],[150,160],[175,185],[200,210]],c:true,p:"*",tmin:60,memo:"条件によりロクマックスシート・マット(別売)が必要",src:"古河テクノマテリアル 仕様書 FT-仕様-第23014号-B",url:"https://www.furukawa-ftm.com/bousai/product/denki/rxmb/"},
 {k:"F-RXMB-K",mk:"古河テクノマテリアル",pr:"ロクマックス丸穴キット RXMB",no:"PS060WL-1212-3",kz:["k"],sh:"c",dmax:210,fill:35.0,kits:[[50,55],[75,80],[100,110],[125,135],[150,160],[175,185],[200,210]],c:true,p:"*",tmin:42,memo:"条件によりロクマックスシート・マット(別売)が必要",src:"古河テクノマテリアル 仕様書 FT-仕様-第23014号-B",url:"https://www.furukawa-ftm.com/bousai/product/denki/rxmb/"},
 {k:"F-RXMB-F",mk:"古河テクノマテリアル",pr:"ロクマックス丸穴キット RXMB",no:"PS060FL-1226",kz:["f"],sh:"c",dmax:210,fill:58.0,kits:[[50,55],[75,80],[100,110],[125,135],[150,160],[175,185],[200,210]],c:true,p:"*",tmin:75,memo:"RC床75mm以上・ALC床100mm以上。スリーブなし。条件によりロクマックスシート・マット(別売)が必要",src:"古河テクノマテリアル 仕様書 FT-仕様-第23014号-B",url:"https://www.furukawa-ftm.com/bousai/product/denki/rxmb/"},
-{k:"F-PRW-W",mk:"古河テクノマテリアル",pr:"プチロクワイド",no:"PS060WL-0367",kz:["w","h"],sh:"c",dmax:100,fill:44,c:true,csq:150,p:{PF:28},tmin:80,memo:"販売終了(在庫限り)。φ75用・φ100用。ケーブルとPFの混在可。中空壁は厚さ0.25mm以上の鋼製枠",src:"日建連 設備工事情報シート I-E-18",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e18.pdf"},
-{k:"F-PRW-F",mk:"古河テクノマテリアル",pr:"プチロクワイド",no:"PS060FL-0510",kz:["f"],sh:"c",dmax:150,fill:35.4,c:true,csq:250,p:{PF:36,CD:28},tmin:100,memo:"販売終了(在庫限り)。φ75・φ100・φ125・φ150用。ケーブルとPF・CDの混在可",src:"日建連 設備工事情報シート I-E-18",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e18.pdf"},
-{k:"F-PR-W",mk:"古河テクノマテリアル",pr:"プチロク(一般壁)",no:"PS060WL-0435",kz:["w"],sh:"c",dmax:50,fill:null,c:true,csq:38,p:null,tmin:70,memo:"通線本数は開口に通せる本数まで(占積率の管理なし)",src:"日建連 設備工事情報シート I-E-07",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e07.pdf"},
-{k:"F-PR-K",mk:"古河テクノマテリアル",pr:"プチロク(片壁)",no:"PS060WL-0435",kz:["k"],sh:"c",dmax:50,fill:null,c:true,csq:38,p:null,tmin:42,memo:"通線本数は開口に通せる本数まで(占積率の管理なし)",src:"日建連 設備工事情報シート I-E-07",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e07.pdf"},
-{k:"F-PR2-W",mk:"古河テクノマテリアル",pr:"プチロク(両側施工)",no:"PS060WL-0436",kz:["w","h"],sh:"c",dmax:50,fill:null,c:true,csq:38,p:{PF:28},mix:false,tmin:80,memo:"PFはケーブルと混在不可。通線本数は開口に通せる本数まで",src:"日建連 設備工事情報シート I-E-07",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e07.pdf"},
-{k:"F-SPOT-W",mk:"古河テクノマテリアル",pr:"イチジカン耐火SPOT(防火ケース)",no:"PS060WL-0971",kz:["w","h"],sh:"c",dmax:100,fill:null,c:true,csq:200,p:{FEP:65,VE:70},tmin:100,memo:"SPOT50・75・100(φ50・75・100用)。ケースに入る分だけ通線(占積率の管理なし)。PE54以下も可。LGS両面ボード壁は0.24mm以上の鋼製スリーブ",src:"日建連 建築技術情報シート 01-B-07",url:"https://nikkenren.com/kenchiku/jfcc_setsubi/sheet/pdf/01-B-07.pdf"},
-{k:"F-SPOT-F",mk:"古河テクノマテリアル",pr:"イチジカン耐火SPOT(防火ケース)",no:"PS060FL-0926",kz:["f"],sh:"c",dmax:100,fill:null,c:true,csq:200,p:{FEP:65,VE:70},tmin:100,memo:"SPOT50・75・100(φ50・75・100用)。ケースに入る分だけ通線(占積率の管理なし)。PE54以下も可。メーカーのページでは床の認定番号がPS060FL-1002(ここの条件は日建連の資料のPS060FL-0926の値なので、認定書で確認)",src:"日建連 建築技術情報シート 01-B-07",url:"https://nikkenren.com/kenchiku/jfcc_setsubi/sheet/pdf/01-B-07.pdf"},
+{k:"F-PRW-W",mk:"古河テクノマテリアル",pr:"プチロクワイド",no:"PS060WL-0367",kz:["w","h"],sh:"c",dmax:110,fill:44,c:true,csq:150,p:{PF:28},tmin:80,memo:"販売終了(在庫限り)。PW-75(φ80)・PW-100(φ110)。壁厚80mm以上。ケーブルとPFの混在可。中空壁は厚さ0.25mm以上の鋼製枠",src:"古河テクノマテリアル 仕様書 FT-仕様-09004-C・日建連 I-E-18",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-09004-C_プチロクワイド・プチロクワイド消防キット.pdf"},
+{k:"F-PRW-F",mk:"古河テクノマテリアル",pr:"プチロクワイド",no:"PS060FL-0510",kz:["f"],sh:"c",dmax:159,fill:35.4,c:true,csq:250,p:{PF:36,CD:28},tmin:100,memo:"販売終了(在庫限り)。PW-75(φ80)・PW-100(φ110)・PW-125(φ135)・PW-150(φ159)。ケーブルとPF・CDの混在可",src:"古河テクノマテリアル 仕様書 FT-仕様-09004-C・日建連 I-E-18",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-09004-C_プチロクワイド・プチロクワイド消防キット.pdf"},
+{k:"F-PR-W",mk:"古河テクノマテリアル",pr:"プチロク(一般壁)",no:"PS060WL-0435",kz:["w"],sh:"c",dmax:50,fill:53.5,c:true,csq:38,p:null,tmin:70,memo:"占積率53.5%以下(古河 仕様書)",src:"古河テクノマテリアル 仕様書 FT-仕様-09003-F・日建連 設備工事情報シート I-E-07",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-09003-F_プチロク.pdf"},
+{k:"F-PR-K",mk:"古河テクノマテリアル",pr:"プチロク(片壁)",no:"PS060WL-0435",kz:["k"],sh:"c",dmax:50,fill:53.5,c:true,csq:38,p:null,tmin:42,memo:"占積率53.5%以下(古河 仕様書)",src:"古河テクノマテリアル 仕様書 FT-仕様-09003-F・日建連 設備工事情報シート I-E-07",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-09003-F_プチロク.pdf"},
+{k:"F-PR2-W",mk:"古河テクノマテリアル",pr:"プチロク(両側施工)",no:"PS060WL-0436",kz:["w","h"],sh:"c",dmax:50,fill:53.5,c:true,csq:38,p:{PF:28},mix:false,tmin:80,memo:"PFはケーブルと混在不可。占積率53.5%以下(古河 仕様書)",src:"古河テクノマテリアル 仕様書 FT-仕様-09003-F・日建連 設備工事情報シート I-E-07",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-09003-F_プチロク.pdf"},
+{k:"F-SPOT-W",mk:"古河テクノマテリアル",pr:"イチジカン耐火SPOT(防火ケース)",no:"PS060WL-0971",kz:["w","h"],sh:"c",dmax:110,kits:[[50,55],[75,80],[100,110]],fill:null,c:true,csq:200,p:{FEP:65,VE:70},tmin:100,memo:"SPOT50(φ50〜55)・SPOT75(φ75〜80)・SPOT100(φ100〜110)。認定番号によってはφ80以下(古河 仕様書の注記)。ケースに入る分だけ通線(占積率の管理なし)。PE54以下も可。LGS両面ボード壁は0.24mm以上の鋼製スリーブ",src:"日建連 建築技術情報シート 01-B-07",url:"https://nikkenren.com/kenchiku/jfcc_setsubi/sheet/pdf/01-B-07.pdf"},
+{k:"F-SPOT-F",mk:"古河テクノマテリアル",pr:"イチジカン耐火SPOT(防火ケース)",no:"PS060FL-0926",kz:["f"],sh:"c",dmax:110,kits:[[50,55],[75,80],[100,110]],fill:null,c:true,csq:200,p:{FEP:65,VE:70},tmin:100,memo:"SPOT50(φ50〜55)・SPOT75(φ75〜80)・SPOT100(φ100〜110)。認定番号によってはφ80以下(古河 仕様書の注記)。ケースに入る分だけ通線(占積率の管理なし)。PE54以下も可。メーカーのページでは床の認定番号がPS060FL-1002(ここの条件は日建連の資料のPS060FL-0926の値なので、認定書で確認)",src:"日建連 建築技術情報シート 01-B-07",url:"https://nikkenren.com/kenchiku/jfcc_setsubi/sheet/pdf/01-B-07.pdf"},
 {k:"F-RM-WR",mk:"古河テクノマテリアル",pr:"ロクマル(角穴・ケーブルラック)",no:"PS060WL-0756",kz:["w","h"],sh:"r",amax:0.75,fill:38.4,c:true,csq:1600,p:{PF:54,G:104,C:0,E:0,FEP:100},tmin:60,memo:"6kV 1600sqまで。金属製可とう電線管(101以下)も可。中空壁は開口補強材。後継品はロクマックス(最新の条件はメーカーで確認)",src:"日建連 設備工事情報シート I-E-06(2018年改訂)",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e06.pdf"},
 {k:"F-RM-FR",mk:"古河テクノマテリアル",pr:"ロクマル(角穴)",no:"PS060FL-0772",kz:["f"],sh:"r",amax:0.75,fill:38.4,c:true,csq:1600,p:{PF:54,G:104,C:0,E:0,FEP:100},tmin:100,memo:"RC床。鋼製スリーブなしも可(別売部品)。後継品はロクマックス(最新の条件はメーカーで確認)",src:"日建連 設備工事情報シート I-E-06(2018年改訂)",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e06.pdf"},
 {k:"F-RM-WC",mk:"古河テクノマテリアル",pr:"ロクマル(丸穴)",no:"PS060WL-0051",kz:["w"],sh:"c",dmax:160,fill:23,c:true,csq:250,p:null,tmin:100,memo:"RC壁。後継品はロクマックス(最新の条件はメーカーで確認)",src:"日建連 設備工事情報シート I-E-06(2018年改訂)",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e06.pdf"},
@@ -908,16 +910,83 @@ var KM_MK=[
 {k:"S-NEO-H",mk:"積水化学工業",pr:"フィブロックNEO(中空壁・押出成形セメント板壁)",no:"PS060WL-1339",kz:["h"],sh:"c",dmax:160,fill:92.9,c:true,csq:325,p:{PF:54,CD:54},tmin:60,memo:"ケーブル総導体断面積1734sq以下",src:"積水化学工業 フィブロックNEO 適用範囲",url:"https://www.sekisui.co.jp/fp/products/neo.html"},
 {k:"S-NEO-K",mk:"積水化学工業",pr:"フィブロックNEO(片壁)",no:"PS060WL-1338",kz:["k"],sh:"c",dmax:160,fill:92.9,c:true,csq:325,p:{PF:54,CD:54},tmin:42,memo:"片面強化せっこうボード重張。ケーブル総導体断面積1734sq以下",src:"積水化学工業 フィブロックNEO 適用範囲",url:"https://www.sekisui.co.jp/fp/products/neo.html"},
 {k:"S-NEO-F",mk:"積水化学工業",pr:"フィブロックNEO(ALC・コンクリート床)",no:"PS060FL-1341",kz:["f"],sh:"c",dmax:280,dmaxN:165,fill:91.7,c:true,csq:325,p:{PF:54,CD:54,FEP:80,VE:100},tmin:75,memo:"コンクリート床75mm以上・ALC床100mm以上。スリーブなしφ165以下、鋼製・塩ビスリーブありφ280以下。ケーブル総導体断面積1659sq以下",src:"積水化学工業 フィブロックNEO 適用範囲",url:"https://www.sekisui.co.jp/fp/products/neo.html"},
-{k:"N-1158",mk:"日東化成工業",pr:"プラシールNF-12HM(ALC・コンクリート壁 丸穴)",no:"PS060WL-1158",kz:["w"],sh:"c",dmax:216,fill:50.6,c:true,csq:325,p:{PF:54,CD:54,VE:54,FEP:50},tmin:75,memo:"充填厚70mm以上。塩ビ管スリーブを後付けする工法はφ260以下。樹脂管の本数制限なし",src:"日東化成工業 工法詳細 PS060WL-1158",url:"https://www.nitto-kasei.co.jp/method_detail?koho=32"},
-{k:"N-1160",mk:"日東化成工業",pr:"プラシールNF-12HM(コンクリート床 丸穴)",no:"PS060FL-1160",kz:["f"],sh:"c",dmax:216,fill:50.6,c:true,csq:325,p:{PF:54,CD:54,VE:54,FEP:50},tmin:70,memo:"コンクリート床。充填厚70mm以上。樹脂管の本数制限なし",src:"日東化成工業 工法詳細 PS060FL-1160",url:"https://nitto-kasei.co.jp/method/koho-nf12-28/"},
+{k:"N-1158",mk:"日東化成工業",pr:"プラシールNF-12HM(ALC・コンクリート壁 丸穴)",no:"PS060WL-1158",kz:["w"],sh:"c",dmax:216,fill:50.6,c:true,csq:325,p:{PF:54,CD:54,VE:54,FEP:50},tmin:75,memo:"充填厚70mm以上。丸穴(スリーブなし)はφ216以下。塩ビスリーブ工法: 打ち込みの塩ビスリーブ(VE・VP・VU等。外径φ216以下)は撤去不要、塩ビ管を後付けするときは開口φ260以下。樹脂管の本数制限なし",src:"日東化成工業 工法詳細 PS060WL-1158(丸穴工法・塩ビスリーブ工法)",url:"https://nitto-kasei.co.jp/method/koho-nf12-32/"},
+{k:"N-1160",mk:"日東化成工業",pr:"プラシールNF-12HM(コンクリート床 丸穴)",no:"PS060FL-1160",kz:["f"],sh:"c",dmax:216,fill:50.6,c:true,csq:325,p:{PF:54,CD:54,VE:54,FEP:50},tmin:70,memo:"コンクリート床。充填厚70mm以上。丸穴(スリーブなし)はφ216以下。塩ビスリーブ工法(突き出しあり・なし): 塩ビスリーブ(VE・VP・VU等)は外径φ216以下・撤去不要、突き出しは床上30mmまで、塩ビ管を後付けするときは開口φ260以下。樹脂管の本数制限なし",src:"日東化成工業 工法詳細 PS060FL-1160(丸穴工法・塩ビスリーブ工法)",url:"https://nitto-kasei.co.jp/method/koho-nf12-28/"},
 {k:"N-1316",mk:"日東化成工業",pr:"プラシールNF-12HM(中空壁 丸穴・角穴)",no:"PS060WL-1316",kz:["h"],sh:"cr",dmax:160,rmax:[160,160],fill:62.4,c:true,csq:325,p:{PF:54,CD:54,FEP:50},tmin:60,memo:"60分準耐火・60分耐火の中空壁。充填厚40mm以上+40mm以上(かぶせ10mm以上)。樹脂管の本数制限なし",src:"日東化成工業 工法詳細 PS060WL-1316",url:"https://nitto-kasei.co.jp/method/koho-nf12-54/"},
 {k:"N-1317",mk:"日東化成工業",pr:"プラシールNF-12HM(片壁 丸穴・角穴)",no:"PS060WL-1317",kz:["k"],sh:"cr",dmax:160,rmax:[160,160],fill:62.4,c:true,csq:325,p:{PF:54,CD:54,FEP:50},tmin:42,memo:"充填厚70mm以上・壁面から30mm以上(かぶせ10mm以上)。樹脂管の本数制限なし",src:"日東化成工業 工法詳細 PS060WL-1317",url:"https://nitto-kasei.co.jp/method/koho-nf12-51/"},
 {k:"N-1318",mk:"日東化成工業",pr:"プラシールNF-12HM(中空壁 大きい角穴)",no:"PS060WL-1318",kz:["h"],sh:"r",rmax:[200,600],fill:29.0,c:true,csq:325,p:{PF:54,CD:54,FEP:50},tmin:60,memo:"60分準耐火・60分耐火の中空壁。充填厚60mm以上。樹脂管の本数制限なし",src:"日東化成工業 工法詳細 PS060WL-1318",url:"https://nitto-kasei.co.jp/method/koho-nf12-55/"},
-{k:"N-1161",mk:"日東化成工業",pr:"プラシールNF-12HM(ALC・コンクリート壁 丸穴・角穴)",no:"PS060WL-1161",kz:["w"],sh:"cr",dmax:160,rmax:[160,160],fill:62.2,c:true,csq:325,p:{PF:54,CD:54},tmin:60,memo:"メーカーの案内ではPS060WL-1316に集約。ケーブル直・PF・CD管",src:"日東化成工業 工法詳細 PS060WL-1161(角穴)",url:"https://www.nitto-kasei.co.jp/method_detail?koho=29"},
+{k:"N-1161",mk:"日東化成工業",pr:"プラシールNF-12HM(ALC・コンクリート壁・中空壁 丸穴・角穴)",no:"PS060WL-1161",kz:["w","h"],sh:"cr",dmax:160,rmax:[160,160],fill:62.2,c:true,csq:325,p:{PF:54,CD:54},tmin:60,memo:"メーカーの案内ではPS060WL-1316に集約。充填厚50mm以上+50mm以上(かぶせ10mm以上)。押出成形セメント板60mmも可。ケーブル直・PF・CD管。樹脂管の本数制限なし",src:"日東化成工業 工法詳細 PS060WL-1161(丸穴・角穴、ALC・コンクリート壁・中空壁)",url:"https://nitto-kasei.co.jp/method/koho-nf12-30/"},
 {k:"M-TS-W",mk:"未来工業",pr:"タイカスール(壁・中空壁)",no:"PS060WL-0441",kz:["w","h"],sh:"c",dmax:120,dmaxN:106.4,fill:38.7,c:true,csq:250,cod:62,p:{PF:36,CD:28,VE:28,G:104,C:0,E:0},tmin:70,memo:"廃番品。メーカーのページでは、認定が旧製品のため現在は使えないとされています。中空壁(100mm以上)はスリーブ必須。スリーブなし・コンクリートに直接埋設はφ106.4以下。資料の表の読み取りがはっきりしないため、占積率は小さい方(38.7%)で判定。PF外径45.5・CD/VE外径34以下",src:"未来工業 タイカブラック 電気工事用 認定&評定一覧",url:"https://www.mirai.co.jp/product/taika/file/sanko-9.pdf"},
-{k:"M-TS-F",mk:"未来工業",pr:"タイカスール(床)",no:"PS060FL-0736 / 0809",kz:["f"],sh:"c",dmax:133,dmaxN:106.4,fill:38.7,c:true,csq:250,cod:62,p:{PF:36,CD:36,VE:28,G:104,C:0,E:0},tmin:100,memo:"廃番品。メーカーのページでは、認定が旧製品のため現在は使えないとされています。資料の表の読み取りがはっきりしないため、開口φ133・占積率38.7%・厚さ100mm以上(小さい方・厳しい方)で判定。認定書で確認",src:"未来工業 タイカブラック 電気工事用 認定&評定一覧",url:"https://www.mirai.co.jp/product/taika/file/sanko-9.pdf"}];
+{k:"M-TS-F",mk:"未来工業",pr:"タイカスール(床)",no:"PS060FL-0736 / 0809",kz:["f"],sh:"c",dmax:133,dmaxN:106.4,fill:38.7,c:true,csq:250,cod:62,p:{PF:36,CD:36,VE:28,G:104,C:0,E:0},tmin:100,memo:"廃番品。メーカーのページでは、認定が旧製品のため現在は使えないとされています。資料の表の読み取りがはっきりしないため、開口φ133・占積率38.7%・厚さ100mm以上(小さい方・厳しい方)で判定。認定書で確認",src:"未来工業 タイカブラック 電気工事用 認定&評定一覧",url:"https://www.mirai.co.jp/product/taika/file/sanko-9.pdf"},
+/* --- 2026-11-29 追加: 日東化成工業 プラシールNF-12(工法一覧の全工法) --- */
+{k:"N-0575",mk:"日東化成工業",pr:"プラシールNF-12HM(ALC・コンクリート壁・中空壁 丸穴)",no:"PS060WL-0575",kz:["w","h"],sh:"c",dmax:110,fill:40.6,c:true,csq:100,p:{PF:28,CD:36},pn:2,tmin:80,memo:"充填厚50mm以上+50mm以上(かぶせ10mm以上)。電線管は合計2本以下。中空壁は木製・LGS下地、強化せっこうボード(GB-F)・せっこうボード(GB-R)の壁も可。メーカーの案内ではPS060WL-1316に集約",src:"日東化成工業 工法詳細 PS060WL-0575(丸穴工法)",url:"https://nitto-kasei.co.jp/method/koho-nf12-15/"},
+{k:"N-0575S",mk:"日東化成工業",pr:"プラシールNF-12HM 鋼製電線管工法(ALC・コンクリート壁・中空壁)",no:"PS060WL-0575",kz:["w","h"],sh:"c",dmax:113.4,fill:33.4,c:true,csq:200,p:{PF:28,CD:36},pn:1,tmin:80,memo:"開口φ123.4以下に鋼製電線管(外径113.4mm以下=G104以下・長さ200mm以上)を入れ、充填補助金具FA-5Hを付けてプラシールを充填。スリーブの外径で開口の大きさ、内径で占積率を見ます。電線管は1本以下",src:"日東化成工業 工法詳細 PS060WL-0575(鋼製電線管工法)",url:"https://nitto-kasei.co.jp/method/koho-nf12-14/"},
+{k:"N-0880",mk:"日東化成工業",pr:"プラシールNF-12HM(45分準耐火の中空壁 丸穴)",no:"PS045WL-0880",kz:["h"],fr:0.75,sh:"c",dmax:110,fill:43.2,c:true,csq:100,p:{PF:36,CD:36},pn:2,tmin:74,memo:"45分準耐火構造の中空壁。充填厚50mm以上+50mm以上(かぶせ10mm以上)。電線管は合計2本以下(CD管は1本まで)",src:"日東化成工業 工法詳細 PS045WL-0880(丸穴工法)",url:"https://nitto-kasei.co.jp/method/koho-nf12-22/"},
+{k:"N-0880S",mk:"日東化成工業",pr:"プラシールNF-12HM 鋼製電線管工法(45分準耐火の中空壁)",no:"PS045WL-0880",kz:["h"],fr:0.75,sh:"c",dmax:113.4,fill:35.8,c:true,csq:200,p:{PF:36},pn:1,tmin:74,memo:"開口φ123.4以下に鋼製電線管(外径113.4mm以下=G104以下・長さ200mm以上)を入れ、FA-5Hを付けて充填。電線管はPF管1本以下",src:"日東化成工業 工法詳細 PS045WL-0880(鋼製電線管工法)",url:"https://nitto-kasei.co.jp/method/koho-nf12-18/"},
+{k:"N-0898",mk:"日東化成工業",pr:"プラシールNF-12HM(片壁 丸穴)",no:"PS060WL-0898",kz:["k"],sh:"c",dmax:110,fill:43.2,c:true,csq:100,p:{PF:36,CD:36},pn:2,tmin:42,memo:"充填厚72mm以上・壁面から30mm以上(かぶせ10mm以上)。電線管は合計2本以下(CD管は1本まで)。メーカーの案内ではPS060WL-1317に集約",src:"日東化成工業 工法詳細 PS060WL-0898",url:"https://nitto-kasei.co.jp/method/koho-nf12-17/"},
+{k:"N-0582",mk:"日東化成工業",pr:"プラシールNF-12HM(ALC・コンクリート壁 丸穴φ210)",no:"PS060WL-0582",kz:["w"],sh:"c",dmax:210,fill:42.6,c:true,csq:325,p:{PF:36,CD:42},pn:4,tmin:100,memo:"充填厚100mm以上。電線管は合計4本以下",src:"日東化成工業 工法詳細 PS060WL-0582",url:"https://nitto-kasei.co.jp/method/koho-nf12-16/"},
+{k:"N-0585",mk:"日東化成工業",pr:"プラシールNF-12HM(ALC・コンクリート床 丸穴)",no:"PS060FL-0585",kz:["f"],sh:"c",dmax:210,fill:42.6,c:true,csq:325,p:{PF:36,CD:42},pn:4,tmin:100,memo:"充填厚70mm以上(充填補助金具C-7H・CS-7H・FA-7H)。電線管は合計4本以下",src:"日東化成工業 工法詳細 PS060FL-0585(丸穴工法)",url:"https://nitto-kasei.co.jp/method/koho-nf12-13/"},
+{k:"N-0585S",mk:"日東化成工業",pr:"プラシールNF-12HM 鋼製電線管工法(ALC・コンクリート床)",no:"PS060FL-0585",kz:["f"],sh:"c",dmax:113.4,fill:33.4,c:true,csq:200,p:{PF:28,CD:36},pn:1,tmin:100,memo:"開口φ150以下に鋼製電線管(外径113.4mm以下=G104以下・長さ200mm以上)を入れて充填(充填厚70mm以上)。電線管は1本以下",src:"日東化成工業 工法詳細 PS060FL-0585(鋼製電線管工法)",url:"https://nitto-kasei.co.jp/method/koho-nf12-12/"},
+{k:"N-WS8",st:"hyo",mk:"日東化成工業",pr:"プラシールNF-12HM WS-8工法(ALC・コンクリート壁 丸穴)",no:"KK24-013号",kz:["w"],sh:"c",dmax:210,fill:28.2,c:true,csq:60,p:{PF:36,CD:42},pn:4,tmin:100,memo:"日本消防設備安全センターの評定(共住区画用)。建築基準法の防火区画の大臣認定ではないので、候補には出しません。充填厚100mm以上",src:"日東化成工業 工法詳細 KK24-013号",url:"https://nitto-kasei.co.jp/method/koho-nf12-11/"},
+{k:"N-WS6",st:"hyo",mk:"日東化成工業",pr:"プラシールNF-12HM WS-6工法(ALC・コンクリート壁 丸穴)",no:"KK24-011号",kz:["w"],sh:"c",dmax:210,fill:25.3,c:true,csq:250,p:null,tmin:100,memo:"日本消防設備安全センターの評定(共住区画用)。建築基準法の防火区画の大臣認定ではないので、候補には出しません。ケーブルのみ(電線管は不可)",src:"日東化成工業 工法詳細 KK24-011号",url:"https://nitto-kasei.co.jp/method/koho-nf12-10/"},
+/* --- 古河テクノマテリアル --- */
+{k:"F-RXB-W",mk:"古河テクノマテリアル",pr:"ロクマックス壁用キット RXB(角穴)",no:"PS060WL-1182-2",kz:["w","h"],sh:"r",amax:0.75,fill:35.0,c:true,p:"*",memo:"ケーブル・電線管・バスダクト・OAフロア。条件によりロクマックスシート・マット(別売)が必要。区画の厚さ、ケーブル・電線管のサイズの上限は仕様書に記載がないため認定書で確認",src:"古河テクノマテリアル 仕様書 FT-仕様-第22003-F号",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-第22003-F号-ロクマックス壁用キット.pdf"},
+{k:"F-RXB-K",mk:"古河テクノマテリアル",pr:"ロクマックス壁用キット RXB(片壁 角穴)",no:"PS060WL-1212-3",kz:["k"],sh:"r",amax:0.75,fill:35.0,c:true,p:"*",tmin:42,memo:"条件によりロクマックスシート・マット(別売)が必要。ケーブル・電線管のサイズの上限は認定書で確認",src:"古河テクノマテリアル 仕様書 FT-仕様-第22003-F号",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-第22003-F号-ロクマックス壁用キット.pdf"},
+{k:"F-RXB-F",mk:"古河テクノマテリアル",pr:"ロクマックス床用キット RXBY(角穴)",no:"PS060FL-1200-2",kz:["f"],sh:"r",amax:0.75,fill:35.0,c:true,p:"*",memo:"鋼製スリーブあり・なしのどちらも可。Z金具・C金具・ロクマックスボード(別売)が必要。品番で対応できるのは0.26m²まで(超えるときは組み合わせ)。床の厚さ、ケーブル・電線管のサイズの上限は認定書で確認",src:"古河テクノマテリアル 仕様書 FT-仕様-第22004-F号",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-第22004-F号-ロクマックス床用キット.pdf"},
+{k:"F-PAT-K",mk:"古河テクノマテリアル",pr:"イチジカンパット(片壁)",no:"PS060WL-0676-3",kz:["k"],sh:"c",dmax:160,fill:54.8,c:true,csq:325,p:{PF:42,CD:42},tmin:42,memo:"開口壁面用シートが必要。ダンシール-KPを片側42mm以上充てん。開口どうしは100mm以上離す",src:"古河テクノマテリアル 施工要領書 FT-施要-12002-K",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-施要-12002-K_イチジカンパット.pdf"},
+{k:"F-PAT-W",mk:"古河テクノマテリアル",pr:"イチジカンパット(RC・ALC壁)",no:"PS060WL-0678",kz:["w"],sh:"c",dmax:160,fill:54.8,c:true,csq:325,p:{PF:42,CD:42},tmin:100,memo:"開口壁面用シートが必要。ダンシール-KPを片側40mm以上充てん",src:"古河テクノマテリアル 施工要領書 FT-施要-12002-K",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-施要-12002-K_イチジカンパット.pdf"},
+{k:"F-PAT-WH",mk:"古河テクノマテリアル",pr:"イチジカンパット(壁シート不要)",no:"PS060WL-0694",kz:["w","h"],sh:"c",dmax:160,fill:26.6,c:true,csq:325,p:{PF:28,CD:28},tmin:60,memo:"壁シート不要。中空壁に片側から施工するときは鋼製開口枠(0.25mm以上)が必要。ダンシール-KPを片側40mm以上充てん",src:"古河テクノマテリアル 施工要領書 FT-施要-12002-K",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-施要-12002-K_イチジカンパット.pdf"},
+{k:"F-PAT-H",mk:"古河テクノマテリアル",pr:"イチジカンパット(中空壁 両側充てん)",no:"PS060WL-0695",kz:["h"],sh:"c",dmax:160,fill:54.8,c:true,csq:325,p:{PF:42,CD:42},tmin:60,memo:"壁シート不要。ダンシール-KPを両側25mm以上充てん",src:"古河テクノマテリアル 施工要領書 FT-施要-12002-K",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-施要-12002-K_イチジカンパット.pdf"},
+{k:"F-SPOTKK-80",mk:"古河テクノマテリアル",pr:"イチジカン耐火SPOT片壁用(SPOT50KK・75KK)",no:"PS060WL-1247-1",kz:["k"],sh:"c",dmax:80,fill:56.3,kits:[[50,55],[75,80]],c:true,p:"*",unk:true,tmin:42,memo:"開口φ80以下(SPOT50KKはφ50〜55、SPOT75KKはφ75〜80)。通せるケーブル・電線管の種類とサイズは仕様書に記載がないため認定書で確認",src:"古河テクノマテリアル 仕様書 FT-仕様-25001-B",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/04/FT-仕様-25001-B_イチジカン耐火SPOT片壁専用品（50KK75KK100KK.pdf"},
+{k:"F-SPOTKK-110",mk:"古河テクノマテリアル",pr:"イチジカン耐火SPOT片壁用(SPOT100KK)",no:"PS060WL-1238-1",kz:["k"],sh:"c",dmax:110,fill:55.6,kits:[[100,110]],c:true,p:"*",unk:true,tmin:42,memo:"開口φ100〜110。通せるケーブル・電線管の種類とサイズは仕様書に記載がないため認定書で確認",src:"古河テクノマテリアル 仕様書 FT-仕様-25001-B",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/04/FT-仕様-25001-B_イチジカン耐火SPOT片壁専用品（50KK75KK100KK.pdf"},
+{k:"F-SPOTWY",mk:"古河テクノマテリアル",pr:"耐火SPOTワイド床(SPOT125WY・150WY)",no:"PS060FL-1223",kz:["f"],sh:"c",dmax:160,fill:50.8,kits:[[125,135],[150,160]],c:true,csq:325,p:{PF:54,CD:54,FEP:80,VE:100,G:70},tmin:75,memo:"RC床75mm以上・ALC床100mm以上。電線管は全長150mm以上。ケーブルは1開口で導体断面積の合計1647sq以下。PS060FL-1249(RC・ALC床100mm以上)もあり",src:"古河テクノマテリアル 仕様書 FT-仕様-21006-B",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-21006-B_耐火SPOTワイド床.pdf"},
+{k:"F-IMY-210",mk:"古河テクノマテリアル",pr:"イチジカンマルユカ(〜φ210・スリーブ対応)",no:"PS060FL-0703",kz:["f"],sh:"c",dmax:211,dmaxN:210,fill:56.9,c:true,p:"*",unk:true,tmin:100,memo:"RC・ALC床100mm以上。スリーブなしは開口φ210以下(IMY50〜IMY200)。鋼製スリーブ(外径φ211以下)を使うときは開口φ300以下。通せるケーブル・電線管の種類とサイズは仕様書に記載がないため認定書で確認",src:"古河テクノマテリアル 仕様書 FT-仕様-第13004-F号",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-第13004-F号-イチジカンマルユカ.pdf"},
+{k:"F-IMY-160",mk:"古河テクノマテリアル",pr:"イチジカンマルユカ(〜φ160・スリーブ不可)",no:"PS060FL-0707",kz:["f"],sh:"c",dmax:160,fill:58.1,kits:[[50,60],[75,80],[100,110],[125,135],[150,160]],c:true,p:"*",unk:true,tmin:75,memo:"RC床75mm以上(ALC床は不可)。スリーブは使えない。通せるケーブル・電線管の種類とサイズは仕様書に記載がないため認定書で確認",src:"古河テクノマテリアル 仕様書 FT-仕様-第13004-F号",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-第13004-F号-イチジカンマルユカ.pdf"},
+{k:"F-IPIPE-W",mk:"古河テクノマテリアル",pr:"イチジカンパイプ(RC・ALC壁・中空壁)",no:"PS060WL-0866-1",kz:["w","h"],sh:"c",dmax:113.4,fill:77.2,c:true,csq:325,p:{PF:28,CD:22},tmin:60,memo:"開口φ144以下に鋼製電線管(G104以下・長さ150mm以上)を通し、ロクマルシートを巻く。開口に対する電線管の占積率96.6%以下、電線管の中のケーブル・PF・CDは77.2%以下。RC壁70mm・ALC壁75mm以上(PS060WL-0685)、中空壁60mm以上。ケーブルは1開口で導体断面積の合計1405sq以下。単心ケーブル1本だけの貫通は不可",src:"古河テクノマテリアル 施工要領書 FT-施要-12001-P",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-施要-12001-P_イチジカンパイプ.pdf"},
+{k:"F-IPIPE-K",mk:"古河テクノマテリアル",pr:"イチジカンパイプ(片壁)",no:"PS060WL-0867-4",kz:["k"],sh:"c",dmax:113.4,fill:77.2,c:true,csq:325,p:{PF:28,CD:22},tmin:42,memo:"開口φ144以下に鋼製電線管(G104以下・長さ150mm以上)を通す。電線管の中は77.2%以下。ダンシール-KP片側42mm以上",src:"古河テクノマテリアル 施工要領書 FT-施要-12001-P",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-施要-12001-P_イチジカンパイプ.pdf"},
+{k:"F-IPIPE-F",mk:"古河テクノマテリアル",pr:"イチジカンパイプ(RC・ALC床)",no:"PS060FL-0682",kz:["f"],sh:"c",dmax:113.4,fill:70.6,c:true,csq:325,p:{PF:28,CD:22},tmin:75,memo:"開口φ175以下に鋼製電線管(G104以下・長さ150mm以上)を通し、モルタルで埋め戻す。開口に対する電線管の占積率42.0%以下、電線管の中は70.6%以下。RC床75mm・ALC床100mm以上。ケーブルは1開口で1284sq以下",src:"古河テクノマテリアル 施工要領書 FT-施要-12001-P",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-施要-12001-P_イチジカンパイプ.pdf"},
+{k:"F-PRW-S",mk:"古河テクノマテリアル",pr:"プチロクワイド(鋼製電線管)",no:"PS060WL-0368",kz:["w","h"],sh:"c",dmax:113.4,fill:45.2,c:true,p:"*",unk:true,memo:"販売終了(在庫限り)。鋼製電線管(G104以下・長さ300mm以上)を通して両側から施工。鋼製化粧蓋は外して使用。通せるケーブル・電線管のサイズは認定書で確認",src:"古河テクノマテリアル 仕様書 FT-仕様-09004-C",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-09004-C_プチロクワイド・プチロクワイド消防キット.pdf"},
+{k:"F-RM-FC",mk:"古河テクノマテリアル",pr:"ロクマル(丸穴・床)",no:"PS060FL-0050",kz:["f"],sh:"c",dmax:160,fill:23,c:true,csq:250,p:null,tmin:100,memo:"RC床。後継品はロクマックス(最新の条件はメーカーで確認)",src:"日建連 設備工事情報シート I-E-06(2018年改訂)",url:"https://www.nikkenren.com/kenchiku/setsubi/setsubidata/info/contents/1cons/1e06.pdf"},
+{k:"F-PK25",st:"ref",mk:"古河テクノマテリアル",pr:"イチジカン-PK25キット(角穴)",no:"PS060WL-0274 / PS060FL-0223",kz:["w","h","f"],sh:"r",amax:0.6,tmin:70,memo:"角穴0.6m²以下。RC・ALC壁70mm以上、中空壁80mm以上(開口補強枠)、RC床100mm以上(鋼製スリーブあり)。占積率・通せる物は仕様書に記載がないため、このアプリには入れていません",src:"古河テクノマテリアル 仕様書 FT-仕様-09005-C",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-09005-C_イチジカン-PK25キット_仕様書.pdf"},
+{k:"F-RPA",st:"ref",mk:"古河テクノマテリアル",pr:"ラクパッド(丸穴φ50以下)",no:"PS060WL-1130 / 1131-2 / 1148",kz:["w","h","k"],sh:"c",dmax:50,tmin:42,memo:"RC・ALC壁・中空壁(1130)、片壁(1131-2・1148)。開口φ50以下(RPA30はφ30.5以下)。占積率・通せる物は仕様書に記載がないため、このアプリには入れていません",src:"古河テクノマテリアル 仕様書 FT-仕様-21001-D",url:"https://www.furukawa-ftm.com/bousai/wp-content/uploads/2026/03/FT-仕様-21001-D_ラクパッド_仕様書.pdf"},
+{k:"F-PFJ",st:"ref",mk:"古河テクノマテリアル",pr:"イチジカンパイプ 鋼製電線管-PF管継手防火措置工法",no:"PS060WL-0911-1 / 0927-1 / PS060FL-0912-1",kz:["w","h","f"],sh:"c",memo:"RC・ALC壁・中空壁(0911-1 片側施工)、RC・ALC壁(0927-1 両側施工)、RC・ALC床(0912-1)。条件は認定書で確認(このアプリには入れていません)",src:"古河テクノマテリアル 商品ページ",url:"https://www.furukawa-ftm.com/bousai/product/denki/ichijikan_pipe_pf/"},
+{k:"F-NJK",st:"ref",mk:"古河テクノマテリアル",pr:"ニジカン-カベ工法・ユカ工法(角穴)",no:"PS060WL-9052 / PS060FL-9055",kz:["w","f"],sh:"r",memo:"条件は認定書で確認(このアプリには入れていません)",src:"古河テクノマテリアル 商品ページ",url:"https://www.furukawa-ftm.com/bousai/product/denki/nijikan_kabe/"},
+/* --- 因幡電機産業 --- */
+{k:"I-IKD-H45",mk:"因幡電機産業",pr:"耐火テープ 電線管タイプ IKD-N(45分準耐火)",no:"PS045WL-0727",kz:["h"],fr:0.75,sh:"c",dmax:160,fill:93.3,c:false,p:STEELK,tmin:74,memo:"45分準耐火の中空壁(木軸)。鋼製電線管(JIS C 8305。必要長さ192mm以上)の貫通。ケーブル・PF・CDは電線管の中に通す",src:"因幡電機産業 タイカエックス 電気用カタログ 2024-25",url:"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf"},
+{k:"I-IKG-F",mk:"因幡電機産業",pr:"耐火プラグ ケーブルタイプ IKG(床)",no:"PS060FL-0721",kz:["f"],sh:"c",dmax:125,fill:48.7,c:true,csq:60,p:{PF:36,CD:42},pod:48,pn:3,tmin:100,memo:"単系統(電線管1本)は占積率48.7%(開口φ60以下は64.0%)、複系統(3本以下)は49.0%(ここでは48.7%で判定)。直配線のケーブルはCVT60sqまで、導体断面積の合計736.4sq以下。埋め戻しはモルタルまたはIPF",src:"因幡電機産業 タイカエックス 電気用カタログ 2024-25",url:"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf"},
+{k:"I-IKG-W",mk:"因幡電機産業",pr:"耐火プラグ ケーブルタイプ IKG(壁)",no:"PS060WL-0551",kz:["w"],sh:"c",dmax:125,fill:36.0,c:true,csq:38,p:{PF:36,CD:42},pod:48,pn:3,tmin:100,memo:"単系統は開口φ80・占積率36.0%、複系統(3本以下)は開口φ125・48.9%(ここでは36.0%で判定。複系統なら48.9%まで)。直配線のケーブルはCVT38sqまで、導体断面積の合計402sq以下",src:"因幡電機産業 タイカエックス 電気用カタログ 2024-25",url:"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf"},
+{k:"I-IKG-H",mk:"因幡電機産業",pr:"耐火プラグ ケーブルタイプ IKG(中空壁)",no:"PS060WL-0516",kz:["h"],sh:"c",dmax:68,fill:51.1,c:true,csq:38,p:{PF:36,CD:42,VE:42},pod:48,pn:3,tmin:90,memo:"開口φ68以下。1開口3本以下。導体断面積の合計512sq以下。VE管も可",src:"因幡電機産業 タイカエックス 電気用カタログ 2024-25",url:"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf"},
+{k:"I-IKG-K",mk:"因幡電機産業",pr:"耐火プラグ ケーブルタイプ IKG(片壁)",no:"PS060WL-0518-1",kz:["k"],sh:"c",dmax:68,fill:50.8,c:true,csq:38,p:{PF:36,CD:42},pod:48,pn:3,tmin:42,memo:"開口φ68以下。導体断面積の合計402sq以下",src:"因幡電機産業 タイカエックス 電気用カタログ 2024-25",url:"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf"},
+{k:"I-IKG-H45",mk:"因幡電機産業",pr:"耐火プラグ ケーブルタイプ IKG(45分準耐火)",no:"PS045WL-0708",kz:["h"],fr:0.75,sh:"cr",dmax:65,rmax:[65,150],fill:42.6,c:true,csq:38,p:{PF:36,CD:42},pod:48,tmin:74,memo:"45分準耐火の中空壁(木軸)。丸穴φ65(占積率55.9%)、角穴65×150(42.6%)。ここでは42.6%で判定。導体断面積の合計449.1sq以下",src:"因幡電機産業 タイカエックス 電気用カタログ 2024-25",url:"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf"},
+{k:"I-IKS-F",mk:"因幡電機産業",pr:"耐火シート マルタイプ IKS-N(床)",no:"PS060FL-0280",kz:["f"],sh:"c",dmax:160,fill:23.37,kits:[[50,55],[75,80],[100,110],[125,135],[150,160]],c:true,csq:250,p:null,tmin:100,memo:"占積率はIKS-50N・75Nが24.84%、100Nが25.76%、125N・150Nが23.37%(ここでは一番小さい値で判定)。床はケーブルのみ(PF・CDは壁のみ)",src:"因幡電機産業 タイカエックス 電気用カタログ 2024-25",url:"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf"},
+{k:"I-IKS-W",mk:"因幡電機産業",pr:"耐火シート マルタイプ IKS-N(壁・中空壁)",no:"PS060WL-0757",kz:["w","h"],sh:"c",dmax:160,fill:23.37,kits:[[50,55],[75,80],[100,110],[125,135],[150,160]],c:true,csq:250,p:{PF:28,CD:28},pod:36.5,pn:3,tmin:70,memo:"中空壁は板厚0.25mm以上の鋼製スリーブが必要で、IKS-125N・150Nは中空壁に使えない。占積率は製品で23.37〜25.76%(ここでは一番小さい値で判定)。PF・CDは外径36.5mm以下・1開口3本以下",src:"因幡電機産業 タイカエックス 電気用カタログ 2024-25",url:"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf"},
+/* --- 積水化学工業 --- */
+{k:"S-PF-0567",mk:"積水化学工業",pr:"フィブロック PF管・ケーブル貫通用(45分準耐火壁)",no:"PS045WL-0567",kz:["h"],fr:0.75,sh:"c",dmax:110,fill:54.3,c:true,csq:60,p:{PF:36,CD:42},tmin:74,memo:"ケーブル直・PF・CD管の混合可。本数制限なし",src:"積水化学工業 フィブロック PF管・ケーブル貫通用 適用範囲",url:"https://www.sekisui.co.jp/fp/products/pfcd.html"},
+{k:"S-NEO-W2",mk:"積水化学工業",pr:"フィブロックNEO(ALC・コンクリート壁 鋼製スリーブ)",no:"PS060WL-1340",kz:["w"],sh:"c",dmax:280,dmaxN:165,fill:92.9,c:true,csq:325,p:{PF:54,CD:54,FEP:80,VE:100},tmin:75,memo:"スリーブなしφ165以下、鋼製スリーブありφ280以下(モルタルで埋め戻す)。占積率は開口またはスリーブの内面積に対して。ケーブル総導体断面積1776sq以下",src:"積水化学工業 フィブロックNEO 適用範囲",url:"https://www.sekisui.co.jp/fp/products/neo.html"},
+{k:"S-NEO-H45",mk:"積水化学工業",pr:"フィブロックNEO(45分準耐火壁)",no:"PS045WL-1343",kz:["h"],fr:0.75,sh:"c",dmax:160,fill:92.9,c:true,csq:325,p:{PF:54,CD:54},tmin:74,memo:"ケーブル総導体断面積1734sq以下。本数制限なし",src:"積水化学工業 フィブロックNEO 適用範囲",url:"https://www.sekisui.co.jp/fp/products/neo.html"},
+{k:"S-RACK",st:"ref",mk:"積水化学工業",pr:"フィブロック ケーブルラック用(角穴)",no:"PS060WL-0514 / 0530-2 / PS060FL-0808",kz:["w","h","k","f"],sh:"r",memo:"RC・ALC壁・中空壁(0514)、片壁(0530-2)、RC床(0808)。バスダクト用は0789・0788-2・0667。条件は認定書で確認(このアプリには入れていません)",src:"積水化学工業 フィブロック(イプロス掲載の認定番号)",url:"https://www.ipros.com/product/detail/2001274284"},
+/* --- 未来工業(現行品。認定書が画像のPDFで条件を読み取れないため、条件は未登録) --- */
+{k:"M-QK",st:"ref",mk:"未来工業",pr:"タイカブラック クイック",no:"PS060WL-0917 / PS045WL-0918 / PS060FL-0913 / PS060WL-0924 / 0925",kz:["w","h","f"],sh:"c",tmin:60,memo:"壁・中空壁60mm以上(0917)、45分準耐火(0918)、床75mm以上・ALC床100mm以上(0913。スリーブも可)、壁75mm以上・中空壁60mm以上のスリーブ使用(0924・0925)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック クイック",url:"https://www.mirai.co.jp/product/taika/detail-quick.html"},
+{k:"M-QK2",st:"ref",mk:"未来工業",pr:"タイカブラック クイック2",no:"PS060WL-0521 / PS060FL-0520",kz:["w","k","f"],sh:"c",tmin:42,memo:"壁70mm以上・片面壁42mm以上(0521)、床100mm以上(0520)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック クイック2",url:"https://www.mirai.co.jp/product/taika/detail-quick2.html"},
+{k:"M-SP",st:"ref",mk:"未来工業",pr:"タイカブラック スポンジ(角穴)",no:"PS060WL-1257-1 / 1260-1 / PS060FL-1279",kz:["w","h","k","f"],sh:"r",tmin:42,memo:"ケーブルラック・矩形開口用。壁・中空壁60mm以上(1257-1)、片面壁42mm以上(1260-1)、床70mm以上(スリーブあり)・75mm以上(スリーブなし。ALCは100mm以上)(1279)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック スポンジ",url:"https://www.mirai.co.jp/product/taika/detail-sponge2.html"},
+{k:"M-SPM",st:"ref",mk:"未来工業",pr:"タイカブラック スポンジ(丸穴)",no:"PS060WL-1257-1 / 1260-1 / PS060FL-1329",kz:["w","h","k","f"],sh:"c",tmin:42,memo:"壁・中空壁60mm以上、片面壁42mm以上、床75mm以上(スリーブあり・なし。ALCは100mm以上)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック スポンジ(丸穴)",url:"https://www.mirai.co.jp/product/taika/detail-spongemaru.html"},
+{k:"M-PA",st:"ref",mk:"未来工業",pr:"タイカブラック パテエース",no:"PS060WL-0540 / 0461 / PS060FL-0477-1",kz:["w","h","f"],sh:"cr",tmin:75,memo:"壁75mm以上(0540)、中空壁100mm以上(0461)、床100mm以上(0477-1)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック パテエース",url:"https://www.mirai.co.jp/product/taika/detail-pateace.html"},
+{k:"M-PAK",st:"ref",mk:"未来工業",pr:"タイカブラック パテエース(丸穴キット)",no:"PS060WL-0887 / 0669 / 0753 / 0717-1 / PS045WL-0718 / PS060FL-0702 / 1059 / 0886 / 0759 / 0848 / 0451 / 0792",kz:["w","h","k","f"],sh:"c",tmin:42,memo:"壁・中空壁60mm以上(0887)、壁75mm以上・樹脂スリーブ(0669)、壁100mm以上・鋼製スリーブ(0753)、片面壁(0717-1)、45分準耐火(0718)、床75〜100mm以上(0702は樹脂スリーブ、0848・0451・0792は鋼製スリーブ)など。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック パテエース(丸穴キット)",url:"https://www.mirai.co.jp/product/taika/detail-pateace.html#maruana"},
+{k:"M-PAKW",st:"ref",mk:"未来工業",pr:"タイカブラック パテエース(丸穴キットW)",no:"PS060WL-0758 / 0460 / PS045WL-0832",kz:["w","h"],sh:"c",tmin:60,memo:"壁・中空壁60mm以上(0758)、壁・中空壁70mm以上・鋼製スリーブ(0460)、45分準耐火(0832)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック パテエース(丸穴キットW)",url:"https://www.mirai.co.jp/product/taika/detail-pateace.html#maruanaw"},
+{k:"M-PAG",st:"ref",mk:"未来工業",pr:"タイカブラック パテエースG",no:"PS060WL-0541 / PS060FL-0550-1",kz:["w","f"],sh:"cr",tmin:75,memo:"壁75mm以上(0541)、床100mm以上(0550-1)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック パテエースG",url:"https://www.mirai.co.jp/product/taika/detail-pateaceg.html"},
+{k:"M-SLV",st:"ref",mk:"未来工業",pr:"タイカブラック 耐火スリーブ",no:"PS060WL-1030 / 1015 / 1001 / PS045WL-1036",kz:["w","h","k"],sh:"c",tmin:42,memo:"壁75mm以上(1030)、中空壁60mm以上(1015)、片面壁42mm以上(1001)、45分準耐火(1036)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック 耐火スリーブ",url:"https://www.mirai.co.jp/product/taika/detail-sleeve.html"},
+{k:"M-SHT",st:"ref",mk:"未来工業",pr:"タイカブラック 耐火シート",no:"PS060WL-0731 / 0599 / PS060FL-0594",kz:["w","h","f"],sh:"cr",tmin:100,memo:"壁・中空壁100mm以上(0731)、壁100mm以上(0599)、床100mm以上(0594)。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック 耐火シート",url:"https://www.mirai.co.jp/product/taika/detail-sheet.html"},
+{k:"M-ROLL",st:"ref",mk:"未来工業",pr:"タイカブラック ロール(大口径用)",no:"PS060FL-1211",kz:["f"],sh:"c",tmin:100,memo:"床100mm以上。開口・占積率・通せる物は認定書で確認",src:"未来工業 タイカブラック ロール(大口径用)",url:"https://www.mirai.co.jp/product/taika/detail-roll2.html"}];
 /* メーカーの商品ページ。商品ページがないものは工法・シリーズのページ。st: eol 販売終了(在庫限り)、old 廃番で使えない(候補に出さない) */
 var KM_PG=[[/^F-RXMB/,"https://www.furukawa-ftm.com/bousai/product/denki/rxmb/"],
+[/^F-RXB/,"https://www.furukawa-ftm.com/bousai/product/denki/rxb-2/"],
+[/^F-PAT/,"https://www.furukawa-ftm.com/bousai/product/denki/ichijikan_ik/"],
+[/^F-SPOTKK/,"https://www.furukawa-ftm.com/bousai/product/denki/spotkk/"],
+[/^F-SPOTWY/,"https://www.furukawa-ftm.com/bousai/product/denki/spot_wy/"],
+[/^F-IMY/,"https://www.furukawa-ftm.com/bousai/product/denki/ichijikan_imy/"],
+[/^F-IPIPE/,"https://www.furukawa-ftm.com/bousai/product/denki/ichijikan_pipe/"],
+[/^F-PK25/,"https://www.furukawa-ftm.com/bousai/product/denki/ichijikan_pk25/"],
+[/^F-RPA/,"https://www.furukawa-ftm.com/bousai/product/denki/rpa/"],
 [/^F-PRW/,"https://www.furukawa-ftm.com/bousai/product/denki/puchiroku_pw/","","eol"],
 [/^F-PR/,"https://www.furukawa-ftm.com/bousai/product/denki/puchiroku_npr/"],
 [/^F-SPOT/,"https://www.furukawa-ftm.com/bousai/product/denki/ichijikan_spot/"],
@@ -925,20 +994,24 @@ var KM_PG=[[/^F-RXMB/,"https://www.furukawa-ftm.com/bousai/product/denki/rxmb/"]
 [/^I-IKD/,"https://www.inaba.co.jp/abaniact/taikax/products/ikd-n/"],
 [/^I-IKX/,"https://www.inaba.co.jp/abaniact/taikax/products/ikx/"],
 [/^I-IRBS/,"https://www.inaba-denko.com/ja/taikax","シリーズのページ"],
+[/^I-IK[GS]/,"https://www.inaba.co.jp/abaniact/taikax/uploads/taikax_denki_2024-25.pdf","メーカーのカタログ(PDF)"],
 [/^S-PF/,"https://www.sekisui.co.jp/fp/products/pfcd.html"],
 [/^S-NEO/,"https://www.sekisui.co.jp/fp/products/neo.html"],
 [/^M-TS/,"https://www.mirai.co.jp/product/taika/detail-taikasule.html","","old"]];
 KM_MK.forEach(function(m){for(var i=0;i<KM_PG.length;i++){var g=KM_PG[i];if(g[0].test(m.k)){m.pg=g[1];if(g[2])m.pgl=g[2];if(g[3])m.st=g[3];return}}m.pg=m.url;m.pgl="メーカーの工法ページ"});
 /* 使えるスリーブ: n 穴のみ(スリーブなし)、s 鋼製スリーブ、v 塩ビスリーブ。メーカーの資料で確認できたものだけ入れる。
    書いていない工法は穴のみ(安全側)。区画で違うときは {w:..,h:..} */
-var KM_SL={"S-NEO-W":"nsv","S-NEO-F":"nsv","N-1158":"nv","N-1160":"nv","F-SPOT-W":{w:"n",h:"s"},"F-PRW-W":{w:"n",h:"s"}};
+var KM_SL={"S-NEO-W":"nsv","S-NEO-F":"nsv","S-NEO-W2":"ns","N-1158":"nv","N-1160":"nv","F-SPOT-W":{w:"n",h:"s"},"F-PRW-W":{w:"n",h:"s"},
+"N-0575S":"s","N-0880S":"s","N-0585S":"s","F-IPIPE-W":"s","F-IPIPE-K":"s","F-IPIPE-F":"s","F-PRW-S":"s","F-IMY-210":"ns","F-RM-FR":"ns","F-PAT-WH":{w:"n",h:"s"},"I-IKS-W":{w:"n",h:"s"}};
 KM_MK.forEach(function(m){m.sl=KM_SL[m.k]||"n"});
 var KSL_K={s:["G"],v:["VP","VU"],n:["HOLE"]},KSL_T={n:"穴のみ",s:"鋼製スリーブ",v:"塩ビスリーブ"};
+/* 貫通ごとの「使用するスリーブ」(空欄はおまかせ) */
+var KSL_SEL=[["","おまかせ(工法で使えるもの全部)"],["n","穴のみ(スリーブなし)"],["s","金属管(鋼製スリーブ)"],["v","塩ビ管(塩ビスリーブ)"]],KSL_U={n:"穴のみ(スリーブなし)",s:"金属管(鋼製スリーブ)",v:"塩ビ管(塩ビスリーブ)"};
 /* 工法で使えるスリーブ(区画 kz のとき)。工法がないときは全部 */
 function kSl(m,kz){if(!m)return "svn";if(m.k==="M2")return "s";if(m.k==="M1"||m.k==="K1"||m.k==="K2")return "sn";
 if(isUser(m)){if(m.sln==null&&m.sls==null&&m.slv==null)return "sn";return (m.sls?"s":"")+(m.slv?"v":"")+(m.sln?"n":"")||"n"}
 var v=m.sl;if(v&&typeof v==="object")v=v[kz]||"n";return v||"n"}
-function kSlKeys(m,kz){var s=kSl(m,kz),a=[];"svn".split("").forEach(function(c){if(s.indexOf(c)>=0)a=a.concat(KSL_K[c])});return a}
+function kSlKeys(m,kz,sel){var s=kSl(m,kz),a=[];"svn".split("").forEach(function(c){if(s.indexOf(c)>=0&&(!sel||sel===c))a=a.concat(KSL_K[c])});return a}
 function kSlTxt(s){return "nsv".split("").filter(function(c){return s.indexOf(c)>=0}).map(function(c){return KSL_T[c]}).join("・")}
 /* 工法の説明用(区画で違うときは区画ごと) */
 function kSlDesc(m){if(!m)return "";var v=isMK(m)?m.sl:null;if(v&&typeof v==="object"){var C=kmCond(m);return C.kz.map(function(z){return kzText(z)+"は"+kSlTxt(v[z]||"n")}).join("、")}return kSlTxt(kSl(m,""))}
@@ -947,7 +1020,9 @@ function kSlShort(K){return K==="HOLE"?"穴のみ":(STEEL.indexOf(K)>=0?"鋼製"
 var EXT_SVG='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5H2.5v7h7V7M7 2.5h2.5V5M9.5 2.5 5.5 6.5"/></svg>';
 /* メーカーのページに飛ぶボタン */
 function kmPgLink(m){if(!isMK(m)||!m.pg)return "";return '<a class="pgb" href="'+esc(m.pg)+'" target="_blank" rel="noopener">'+esc(m.pgl||"メーカーのページ")+EXT_SVG+'</a>'}
-function kmStTag(m){return m&&m.st?'<span class="sttag '+m.st+'">'+(m.st==="old"?"廃番":"在庫限り")+'</span>':""}
+function kmUse(m){return !m.st||m.st==="eol"}
+var KM_STT={old:"廃番",eol:"在庫限り",ref:"条件未登録",hyo:"消防評定"};
+function kmStTag(m){return m&&m.st?'<span class="sttag '+m.st+'">'+(KM_STT[m.st]||"")+'</span>':""}
 var RESINK=["PF","CD","VE","MFX","FEP","VP","VU","SU"];
 function kmDef(){return {k:"",name:"",no:"",kz:"wf",fr:"1",sh:"c",hole:"",amax:"",rt:"",tmin:"",m:true,r:true,c:true,pmax:"",cmax:"",memo:"",sln:true,sls:true,slv:false}}
 function normKM(a){var out=[],mx=0;(Array.isArray(a)?a:[]).forEach(function(o){var m=kmDef();o=o||{};for(var k in m){if(o[k]!=null)m[k]=typeof m[k]==="boolean"?!!o[k]:String(o[k])}if(!/^N\d+$/.test(m.k))m.k="";if(m.k)mx=Math.max(mx,+m.k.slice(1));out.push(m)});
@@ -959,7 +1034,7 @@ function isUser(m){return !!(m&&/^N\d+$/.test(m.k))}
 function kmName(m){if(!m)return "該当なし";if(isUser(m))return (String(m.name||"").trim()||"認定工法")+(String(m.no||"").trim()?"("+String(m.no).trim()+")":"");if(isMK(m))return m.pr+"("+m.no+")";return m.name}
 function kmNum(v){var x=parseFloat(String(v==null?"":v).replace(/[^\d.]/g,""));return isFinite(x)&&x>0?x:null}
 /* 認定工法の条件を、メーカー工法と登録した工法で同じ形にする */
-function kmCond(m){if(!m)return null;if(isMK(m))return {kz:m.kz,fr:1,sh:m.sh,dmax:m.dmax||null,dmaxN:m.dmaxN||null,amax:m.amax||null,rmax:m.rmax||null,fill:m.fill==null?null:m.fill,kits:m.kits||null,c:!!m.c,csq:m.csq||null,cod:m.cod||null,p:m.p,pod:m.pod||null,pn:m.pn||null,mix:m.mix!==false,tmin:m.tmin||null};
+function kmCond(m){if(!m)return null;if(isMK(m))return {kz:m.kz,fr:m.fr||1,sh:m.sh,dmax:m.dmax||null,dmaxN:m.dmaxN||null,amax:m.amax||null,rmax:m.rmax||null,fill:m.fill==null?null:m.fill,kits:m.kits||null,c:!!m.c,csq:m.csq||null,cod:m.cod||null,p:m.p,pod:m.pod||null,pn:m.pn||null,mix:m.mix!==false,tmin:m.tmin||null};
 if(!isUser(m))return null;
 var p=null;if(m.m&&m.r)p="*";else if(m.m)p=STEELK;else if(m.r){p={};RESINK.forEach(function(K){p[K]=0})}
 return {kz:m.kz==="w"?["w","h","k"]:m.kz==="f"?["f"]:["w","h","k","f"],fr:parseFloat(m.fr)||1,sh:m.sh==="r"?"r":m.sh==="cr"?"cr":"c",dmax:kmNum(m.hole),amax:kmNum(m.amax),fill:kmNum(m.rt),kits:null,c:!!m.c,csq:null,cod:kmNum(m.cmax),p:p,pod:kmNum(m.pmax),mix:true,tmin:kmNum(m.tmin)}}
@@ -969,17 +1044,18 @@ function kOpenText(C){var a=[];if(C.sh!=="r")a.push("丸穴"+(C.dmax?"φ"+C.dmax
 if(C.sh!=="c")a.push("角穴"+(C.rmax?C.rmax[0]+"×"+C.rmax[1]+"以下":"")+(C.amax?C.amax+"m²以下":""));return a.join("・")}
 /* 工法の条件の文: 適用穴径・通せる物 */
 function kKitText(C){return (C.kits||[]).map(function(k){return k[0]===k[1]?"φ"+k[0]:"φ"+k[0]+"〜"+k[1]}).join("・")}
-function kOkText(C){var ok=[];if(C.c)ok.push("ケーブル"+(C.csq?"("+C.csq+"sq以下)":"")+(C.cod?"(外径"+C.cod+"mm以下)":""));
+function kOkText(C,m){var ok=[];if(C.c)ok.push("ケーブル"+(C.csq?"("+C.csq+"sq以下)":"")+(C.cod?"(外径"+C.cod+"mm以下)":""));
 if(C.p==="*")ok.push("電線管");else if(C.p){var ks=Object.keys(C.p);ok.push(ks.map(function(K){return PIPE[K].s+(C.p[K]?C.p[K]+"以下":"")}).join("・"))}
-return (ok.join("・")||"なし")+(C.pod?"(管の外径"+C.pod+"mm以下)":"")+(C.pn?"(電線管"+C.pn+"本以下)":"")+(C.mix?"":"(ケーブルと電線管の混在不可)")}
+return (ok.join("・")||"なし")+(C.pod?"(管の外径"+C.pod+"mm以下)":"")+(C.pn?"(電線管"+C.pn+"本以下)":"")+(C.mix?"":"(ケーブルと電線管の混在不可)")+(m&&m.unk?"(種類・サイズの上限は認定書で確認)":"")}
 /* 処理方法の条件の説明 */
 function kmDesc(m){if(!m)return "";if(!isMK(m)&&!isUser(m))return m.d+"(スリーブ: "+kSlDesc(m)+")("+m.law+")";
 var C=kmCond(m),a=[];if(isMK(m))a.push(m.mk);
+if(m.st==="ref")return m.mk+" / 区画: "+kzList(C.kz)+" / 条件はこのアプリに未登録(認定書で確認)。"+String(m.memo||"")+"(出典: "+m.src+")";
 a.push("区画: "+kzList(C.kz));a.push("耐火: "+(C.fr>=2?"2時間まで":C.fr<1?"45分まで":"1時間まで"));
 a.push("開口: "+kOpenText(C));
 if(C.kits)a.push("適用穴径 "+kKitText(C));
 a.push(C.fill?"占積率 "+C.fill+"%以下":"占積率の管理なし");
-a.push("通せる物: "+kOkText(C));
+a.push("通せる物: "+kOkText(C,m));
 if(C.tmin)a.push("厚さ"+C.tmin+"mm以上");
 if(C.sh!=="r")a.push("丸穴のスリーブ: "+kSlDesc(m));
 var memo=String(m.memo||"").trim();
@@ -992,6 +1068,7 @@ function cabSq(x){var m=/([\d.]+)sq/.exec(String(x.lbl||""));return m?+m[1]:null
 function pipeNom(sz){var m=/(\d+)\D*$/.exec(String(sz||""));return m?+m[1]:null}
 /* 貫通ごとの判定(スリーブ・開口の大きさによらない理由) */
 function kRowWhy(o,m){var r=o.r,w=[];m=m||o.km;if(!m){w.push("処理方法を選んでください");return w}
+if(r.sh!=="r"&&r.sl&&kSl(m,r.kz).indexOf(r.sl)<0)w.push("この工法では"+KSL_U[r.sl]+"は使えない(使えるのは"+kSlTxt(kSl(m,r.kz))+")");
 if(m.k==="M1"){o.its.forEach(function(x){if(kCls(x)!=="m")w.push(x.lbl+"は金属管ではない(鋼製の電線管に入れるか、別の方法にする)")})}
 else if(m.k==="M2"){if(r.sh==="r")w.push("角穴には使えない(鋼製スリーブは丸穴)")}
 else if(m.k==="K1"||m.k==="K2"){o.its.forEach(function(x){if(!x.pk){w.push(x.lbl+"は直接通せない(告示1422号は管の基準。ケーブルはVE・VPの管に入れて、その管を通す物に入れる)");return}if(x.pk!=="VP"&&x.pk!=="VE"){w.push(x.lbl+"は硬質塩化ビニルの管(VP・VE)ではない");return}
@@ -999,6 +1076,8 @@ var p=pipeFind(x.pk,x.psz),od=x.od;if(!(od<90-1e-9)){w.push(x.lbl+"は外径"+n2
 if(m.k==="K2"&&x.pk==="VP")return;var t=pvcT(x.pk,p);if(!(t>=5.5-1e-9))w.push(x.lbl+"は肉厚が5.5mm未満"+(t?"("+t+"mm)":""))})}
 else{var C=kmCond(m);if(!C)return w;
 if(m.st==="old")w.push("廃番の製品で、認定が旧製品のため現在は使えない(メーカーのページで確認)");
+if(m.st==="ref"){w.push("このアプリに条件(開口・占積率・通せる物)を入れていない工法(認定書で確認して、「工法を追加」で登録すると判定できます)");return w}
+if(m.st==="hyo")w.push("日本消防設備安全センターの評定(共住区画用)で、建築基準法の防火区画の大臣認定ではない");
 if(C.kz.indexOf(r.kz)<0)w.push(kzText(r.kz)+"には使えない工法("+kzList(C.kz)+"用)");
 if(parseFloat(r.fr)>C.fr+1e-9)w.push("区画の耐火時間("+kfrText(r.fr)+")が工法の範囲("+(C.fr>=2?"2時間":C.fr<1?"45分":"1時間")+"まで)を超える");
 var sh=r.sh==="r"?"r":"c";if(C.sh!=="cr"&&C.sh!==sh)w.push((sh==="r"?"角穴":"丸穴")+"には使えない工法("+(C.sh==="r"?"角穴":"丸穴")+"用)");
@@ -1034,10 +1113,10 @@ if(C.fill&&R.fill>C.fill+1e-9)w.push("占積率"+R.fill.toFixed(1)+"%が上限"+
 function kPick(o,m,K,rt){var L=PIPE[K].l;for(var i=0;i<L.length;i++){var p=L[i],Ai=circ(p[2]);if(allowA(p[2],rt)<o.total-1e-9)continue;var f=o.total/Ai*100;if(!kSlvWhy(o,{K:K},m,p,f).length)return p}return null}
 /* メーカーの認定工法の候補(区画と開口の形が合うもの)。丸穴は並べた管種から一番細いスリーブを選ぶ */
 function kCands(o){var r=o.r,out=[];if(o.err)return out;var sh=r.sh==="r"?"r":"c";
-KM_MK.concat(PJ.km||[]).forEach(function(m){var C=kmCond(m);if(!C||m.st==="old"||C.kz.indexOf(r.kz)<0)return;if(C.sh!=="cr"&&C.sh!==sh)return;
+KM_MK.concat(PJ.km||[]).forEach(function(m){var C=kmCond(m);if(!C||!kmUse(m)||C.kz.indexOf(r.kz)<0)return;if(C.sh!=="cr"&&C.sh!==sh)return;
 var w=kRowWhy(o,m),best=null,bw=null;
 if(sh==="r"){if(o.rect&&o.rect.area){bw=kRectWhy(o,m)}else if(o.rect&&C.fill){best={need:o.total/(C.fill/100)}}}
-else{var rt=C.fill||rtOf(r)||32;kSlKeys(m,r.kz).forEach(function(K){var p=kPick(o,m,K,rt);if(p&&(!best||(pipeOD(p)||p[2])<(pipeOD(best.p)||best.p[2])))best={K:K,p:p,fill:o.total/circ(p[2])*100}});if(!best)bw=["使えるスリーブ("+kSlTxt(kSl(m,r.kz))+")で条件に合うものがない"]}
+else{var rt=C.fill||rtOf(r)||32;kSlKeys(m,r.kz,r.sl).forEach(function(K){var p=kPick(o,m,K,rt);if(p&&(!best||(pipeOD(p)||p[2])<(pipeOD(best.p)||best.p[2])))best={K:K,p:p,fill:o.total/circ(p[2])*100}});if(!best&&!(r.sl&&kSl(m,r.kz).indexOf(r.sl)<0))bw=[kNoSlv(m,r)]}
 var all=w.concat(bw||[]);out.push({m:m,ok:!all.length,why:all,best:best})});
 out.sort(function(a,b){return (b.ok-a.ok)});return out}
 /* 許容断面積 = 内断面積 × 占積率(1mm²未満切り捨て。元のExcelと同じ) */
@@ -1052,7 +1131,7 @@ function afterClose(el){if(el&&el.getBoundingClientRect().top<0)revealTop(el)}
 
 function defItem(){return {t:"IV",s:"",n:"",ty:"",sz:"",od:""}}
 function defRow(md){md=md||APPM;var r={id:nextId++,name:"",sec:"",items:[defItem()],k:(PJ&&PIPE[PJ.fk])?PJ.fk:"G",rt:"32",rtm:"",sz:"",memo:"",cl:false,c15:true,show:md==="k"?kShowDef():(Array.isArray(PJ.show)?PJ.show.slice():PK_DEF.slice())};
-if(md==="k"){r.kk=true;r.kz="w";r.fr="1";r.mt="AUTO";r.rt="k";r.c15=false;r.sh="c";r.kt="";r.rw="";r.rh="";r.items=[{t:"P:G",s:"",n:"",ty:"",sz:"",od:""}]}return r}
+if(md==="k"){r.kk=true;r.kz="w";r.fr="1";r.mt="AUTO";r.sl="";r.rt="k";r.c15=false;r.sh="c";r.kt="";r.rw="";r.rh="";r.items=[{t:"P:G",s:"",n:"",ty:"",sz:"",od:""}]}return r}
 /* 区画貫通の、スリーブ・開口に並べる管種の初めの選び方 */
 function kShowDef(){return Array.isArray(PJ.kshow)?kSvToHole(PJ.kshow).filter(function(K){return !!PIPE[K]}):["G","VP","VU","HOLE"]}
 /* 区画貫通ではボイド(抜く型枠)の代わりに「穴のみ」を使う */
@@ -1064,7 +1143,7 @@ if(it.t!=="other"&&!CAB[it.t])it.t="CVV";if(it.t!=="other"&&it.s&&!cabFind(it.t,
 function normRow(o){var r=defRow(o&&o.kk?"k":"c");o=o||{};["name","sec","k","rt","rtm","sz","memo"].forEach(function(k){if(o[k]!=null)r[k]=String(o[k])});r.cl=!!o.cl;
 /* ケーブル1本のときの1.5倍ルール(配管ごと)。前の版のデータは入っていないので、これまでどおり確認する */
 r.c15=o.c15!==false;
-if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.mt=String(o.mt||"M1");r.c15=false}
+if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.sl=["n","s","v"].indexOf(o.sl)>=0?o.sl:"";r.mt=String(o.mt||"M1");r.c15=false}
 r.items=Array.isArray(o.items)&&o.items.length?o.items.map(normItem):[defItem()];
 if(Array.isArray(o.show))r.show=(r.kk?kSvToHole(o.show):o.show).filter(function(K){return !!PIPE[K]});
 if(!PIPE[r.k])r.k="G";if(r.rt!=="48"&&r.rt!=="m"&&!(r.kk&&r.rt==="k"))r.rt="32";if(r.sz&&!pipeFind(r.k,r.sz))r.sz="";return r}
@@ -1087,7 +1166,7 @@ function rtOf(r){if(r.rt==="k"&&r.kk){var C=kmCond(kmFind(r.mt)),v=C&&C.fill;ret
 function rtText(o){return o.rt!=null?o.rt+"%":"-"}
 /* おまかせの順番: 金属管 → 告示1422号 → メーカー・登録の認定工法 → 告示+運用指針 → 鋼製スリーブ1m。同じ順位なら開口が小さい方(角穴は占積率に余裕がある方) */
 function kRank(m){return m.k==="M1"?0:m.k==="K1"?1:m.k==="K2"?3:m.k==="M2"?4:m.st==="eol"?2.5:2}
-function kProbeList(r){return KM_BI.filter(function(m){return !(m.k==="M2"&&r.sh==="r")}).concat(KM_MK.filter(function(m){return m.st!=="old"&&kmFits(r,m)}),(PJ.km||[]).filter(function(m){return kmFits(r,m)}))}
+function kProbeList(r){return KM_BI.filter(function(m){return !(m.k==="M2"&&r.sh==="r")}).concat(KM_MK.filter(function(m){return kmUse(m)&&kmFits(r,m)}),(PJ.km||[]).filter(function(m){return kmFits(r,m)}))}
 function kSize(o){if(o.r.sh==="r"){var R=o.rect;if(!R)return 1e9;return R.fill!=null?-(R.lim-R.fill):R.need}var b=null;shownPipes(o).forEach(function(q){if(q.kok){var d=pipeOD(q.p)||q.p[2];if(b==null||d<b)b=d}});return b==null?1e9:b}
 function kAuto(r){var R=r.sh==="r",res=kProbeList(r).map(function(m){var r2={};for(var k in r)r2[k]=r[k];r2.mt=m.k;var o=calcRow(r2,{probe:true});o.r=r;return {m:m,o:o}});
 var f=res.length?res[0].o:null;if(!f||f.err){var oe=f||calcRow(r,{lite:true});oe.r=r;oe.auto=true;oe.km=null;oe.kw=[];oe.cands=[];return oe}
@@ -1096,13 +1175,13 @@ var pend=R&&!(res[0].o.rect&&res[0].o.rect.area);
 function good(x){return pend?!(x.o.kw||[]).length:!!x.o.ok}
 var cands=res.map(function(x){var oo=x.o,why=(oo.kw||[]).concat(R&&!pend?(oo.rw||[]):[]),best=null;
 if(!R){shownPipes(oo).forEach(function(q){if(q.kok){var d=pipeOD(q.p)||q.p[2];if(!best||d<(pipeOD(best.p)||best.p[2]))best={K:q.K,p:q.p,fill:q.fill}}});
-if(!best&&!why.length){var u={};shownPipes(oo).forEach(function(q){(q.p?(q.kw||[]):["入らない"]).forEach(function(w){u[w]=1})});why=["使えるスリーブ("+kSlTxt(kSl(x.m,r.kz))+")で条件に合うものがない"].concat(Object.keys(u).slice(0,2))}}
+if(!best&&!why.length){var u={};shownPipes(oo).forEach(function(q){(q.p?(q.kw||[]):["入らない"]).forEach(function(w){u[w]=1})});why=[kNoSlv(x.m,r)].concat(Object.keys(u).slice(0,2))}}
 else if(pend&&oo.rect)best={need:oo.rect.need};
 return {m:x.m,ok:good(x),why:why,best:best,o:oo}});
 cands.sort(function(a,b){return (b.ok-a.ok)||kRank(a.m)-kRank(b.m)||kSize(a.o)-kSize(b.o)});
 var pick=cands[0]&&cands[0].ok?cands[0]:null,o;
 if(pick){o=pick.o}
-else{o=res[0].o;o.km=null;o.slk=kSlKeys(null);o.kw=["条件に合う処理方法が見つかりません(候補の理由を見て、通す物・開口・区画を見直してください)"];o.kok=false;o.ok=false;o.rw=[];(o.pipes||[]).forEach(function(q){q.kok=false;q.kw=[]})}
+else{o=res[0].o;o.km=null;o.slk=kSlKeys(null,null,r.sl);o.kw=["条件に合う処理方法が見つかりません(候補の理由を見て、通す物・開口・区画を見直してください)"];o.kok=false;o.ok=false;o.rw=[];(o.pipes||[]).forEach(function(q){q.kok=false;q.kw=[]})}
 o.r=r;o.auto=true;o.cands=cands;return o}
 function calcRow(r,opt){opt=opt||{};
 /* 処理方法が「おまかせ」の貫通は、使える処理方法を全部試して一番よいものを選ぶ */
@@ -1134,14 +1213,15 @@ if(r.kk&&!opt.lite){o.km=kmFind(r.mt);o.kw=kRowWhy(o);var any=false;
 if(r.sh==="r"){var W=kmNum(r.rw),H=kmNum(r.rh),C1=kmCond(o.km),lim=C1&&C1.fill?C1.fill:o.rt;o.rect={w:W,h:H,lim:lim,need:o.total/(lim/100)};
 if(W&&H){o.rect.area=W*H;o.rect.fill=o.total/o.rect.area*100}else if(W){o.rect.needH=Math.ceil(o.total/(lim/100)/W/5)*5}
 o.rw=o.rect.area?kRectWhy(o):[];if(!o.rect.area)o.rw=["開口の幅と高さを入れてください"];o.kok=!o.kw.length&&!o.rw.length}
-else{var mm=o.km,geo=!!(kmCond(mm)||(mm&&mm.k==="M2"));o.slk=kSlKeys(mm,r.kz);
+else{var mm=o.km,geo=!!(kmCond(mm)||(mm&&mm.k==="M2"));o.slk=kSlKeys(mm,r.kz,r.sl);
 o.pipes.forEach(function(q){if(geo&&q.p&&kSlvWhy(o,q).length){var p2=kPick(o,mm,q.K,o.rt);if(p2){q.p=p2;q.Ai=circ(p2[2]);q.allow=allowA(p2[2],o.rt);q.fill=o.total/q.Ai*100}}
 q.kw=kSlvWhy(o,q);q.kok=!!q.p&&!o.kw.length&&!q.kw.length;if(q.kok&&o.slk.indexOf(q.K)>=0)any=true});o.kok=any}
 o.ok=o.ok&&o.kok;if(!opt.probe)o.cands=kCands(o)}
 return o}
 /* 小数2けたまで(余分な0は付けない) */
 function n2(x){return String(Math.round(x*100)/100)}
-function shownPipes(o){var a=o.r&&o.r.kk?(o.slk||kSlKeys(o.km,o.r.kz)):shownPK(o.r);return (o.pipes||[]).filter(function(q){return a.indexOf(q.K)>=0})}
+function kNoSlv(m,r){return (r.sl?KSL_U[r.sl]:"使えるスリーブ("+kSlTxt(kSl(m,r.kz))+")")+"で条件に合うものがない"}
+function shownPipes(o){var a=o.r&&o.r.kk?(o.slk||kSlKeys(o.km,o.r.kz,o.r.sl)):shownPK(o.r);return (o.pipes||[]).filter(function(q){return a.indexOf(q.K)>=0})}
 
 /* ===== 計算結果の表 ===== */
 /* たたんだときの見出しの一言: 電線管選定は断面図の管種のサイズと占積率、区画貫通は判定と一番小さいスリーブ・開口 */
@@ -1162,7 +1242,7 @@ return '<tr><td><b>'+esc(ty)+'</b></td><td>'+esc(sz)+'</td><td class="n">'+esc(x
 function fillBar(q,rt){var w=Math.min(100,q.fill);return '<span class="fb" style="--rt:'+rt+'%" aria-hidden="true"><i style="width:'+w.toFixed(1)+'%"></i></span>'}
 function kWhyAll(o,q){return (o.kw||[]).concat(q&&q.kw?q.kw:[])}
 /* 計算結果の、処理方法の判定 */
-function kHead(o){var r=o.r;return '<b>処理方法'+(o.auto?'(おまかせ)':'')+'</b> '+esc(kmName(o.km))+'<span class="dim"> ・ '+esc(kzText(r.kz))+(kmNum(r.kt)?' '+kmNum(r.kt)+'mm':'')+' ・ '+esc(kfrText(r.fr))+' ・ '+(r.sh==="r"?'角穴':'丸穴')+'</span>'}
+function kHead(o){var r=o.r;return '<b>処理方法'+(o.auto?'(おまかせ)':'')+'</b> '+esc(kmName(o.km))+'<span class="dim"> ・ '+esc(kzText(r.kz))+(kmNum(r.kt)?' '+kmNum(r.kt)+'mm':'')+' ・ '+esc(kfrText(r.fr))+' ・ '+(r.sh==="r"?'角穴':'丸穴'+(r.sl?'('+KSL_U[r.sl]+')':''))+'</span>'}
 function kJudgeBox(o){var r=o.r,w=o.kw||[],head=kHead(o);
 if(o.err)return '<div class="kjr">'+head+'</div>';
 if(w.length)return '<div class="kjr ng">'+head+'<br><span class="ng"><b>NG</b></span><ul>'+w.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+kCandHTML(o);
@@ -1751,11 +1831,11 @@ applyCP();renderCP();renderRef();
 var i=rows.indexOf(r),idx=(PJ.cp||[]).indexOf(c);CPQ_DONE={id:r.id,msg:"「"+cpName(c,idx)+(n?" "+n:"")+"」"+(fix?"の内径を"+id+"mmに直して":"(内径"+id+"mm)を追加して")+"、チェックを入れました"};
 save();renderRows();goCard(i,true);reCalcKeep();CPQ_DONE=null}
 /* 区画貫通の処理方法の選択欄 */
-function kmFits(r,m){var C=kmCond(m);if(!C)return true;var sh=r.sh==="r"?"r":"c";return C.kz.indexOf(r.kz)>=0&&(C.sh==="cr"||C.sh===sh)}
-function kmSelHTML(r){var u=PJ.km||[],cur=kmFind(r.mt),mk=KM_MK.filter(function(m){return m.st!=="old"&&kmFits(r,m)});
+function kmFits(r,m){var C=kmCond(m);if(!C)return true;var sh=r.sh==="r"?"r":"c";return C.kz.indexOf(r.kz)>=0&&(C.sh==="cr"||C.sh===sh)&&!(parseFloat(r.fr)>C.fr+1e-9)&&!(sh==="c"&&r.sl&&kSl(m,r.kz).indexOf(r.sl)<0)}
+function kmSelHTML(r){var u=PJ.km||[],cur=kmFind(r.mt),mk=KM_MK.filter(function(m){return kmUse(m)&&kmFits(r,m)});
 return '<select data-f="mt" aria-label="処理方法">'+opt("AUTO","おまかせ(使える工法を自動で提案)",r.mt)+'<optgroup label="法令による方法">'+KM_BI.map(function(m){return opt(m.k,m.name,r.mt)}).join("")+'</optgroup>'+
-'<optgroup label="メーカーの認定工法(この区画・開口に合うもの)">'+(mk.length?mk.map(function(m){return opt(m.k,m.pr+" "+m.no+(m.st==="eol"?"(在庫限り)":""),r.mt)}).join(""):'<option disabled>(合う工法がありません)</option>')+'</optgroup>'+
-(cur&&isMK(cur)&&(!kmFits(r,cur)||cur.st==="old")?'<optgroup label="'+(cur.st==="old"?'廃番(使えない)':'区画・開口に合わない')+'">'+opt(cur.k,cur.pr+" "+cur.no,r.mt)+'</optgroup>':'')+
+'<optgroup label="メーカーの認定工法(この区画・耐火時間・開口・スリーブに合うもの)">'+(mk.length?mk.map(function(m){return opt(m.k,m.pr+" "+m.no+(m.st==="eol"?"(在庫限り)":""),r.mt)}).join(""):'<option disabled>(合う工法がありません)</option>')+'</optgroup>'+
+(cur&&isMK(cur)&&(!kmFits(r,cur)||!kmUse(cur))?'<optgroup label="'+(!kmUse(cur)?KM_STT[cur.st]+'(候補に出さない)':'区画・開口・スリーブに合わない')+'">'+opt(cur.k,cur.pr+" "+cur.no,r.mt)+'</optgroup>':'')+
 '<optgroup label="登録した認定工法">'+(u.length?u.map(function(m){return opt(m.k,kmName(m),r.mt)}).join(""):'<option disabled>(上の「工法を追加」で登録)</option>')+'</optgroup>'+(cur||r.mt==="AUTO"?'':opt(r.mt,"(消えた処理方法)",r.mt))+'</select>'}
 function kSecHTML(r){var m=kmFind(r.mt),R=r.sh==="r";
 return '<div class="sec"><h3>区画と処理方法</h3><div class="g2"><div class="f"><label>区画</label><select data-f="kz">'+KM_KZ.map(function(x){return opt(x[0],x[1],r.kz)}).join("")+'</select></div>'+
@@ -1764,10 +1844,11 @@ return '<div class="sec"><h3>区画と処理方法</h3><div class="g2"><div clas
 '<div class="f"><label>開口の形</label><select data-f="sh">'+KM_SH.map(function(x){return opt(x[0],x[1],R?"r":"c")}).join("")+'</select></div>'+
 (R?'<div class="f"><label>開口の幅(mm)</label><input data-f="rw" type="text" inputmode="decimal" value="'+esc(r.rw)+'" placeholder="例: 400" autocomplete="off"></div>'+
 '<div class="f"><label>開口の高さ(mm)</label><input data-f="rh" type="text" inputmode="decimal" value="'+esc(r.rh)+'" placeholder="空欄なら必要な高さを計算" autocomplete="off"></div>':'')+'</div>'+
+(R?'':'<div class="f" style="margin-top:8px"><label>使用するスリーブ</label><select data-f="sl" aria-label="使用するスリーブ">'+KSL_SEL.map(function(x){return opt(x[0],x[1],r.sl||"")}).join("")+'</select></div>')+
 '<div class="f" style="margin-top:8px"><label>処理方法</label>'+kmSelHTML(r)+'</div>'+
 '<p class="kmd">'+kmdHTML(r)+'</p></div>'}
 function kmdHTML(r){var m=kmFind(r.mt);
-return (r.mt==="AUTO"?'通す物・区画・厚さ・開口の形から、使える処理方法を自動で選びます(金属管・告示1422号 → メーカーの認定工法で開口が一番小さいもの → 運用指針 → 鋼製スリーブ1m の順)。スリーブは、選んだ工法の認定で使えるもの(穴のみ・鋼製・塩ビ)を結果に出します。結果の候補から別の工法に決めることもできます':(m?esc(kmDesc(m))+kmStTag(m):'処理方法が見つかりません。選び直してください'))+
+return (r.mt==="AUTO"?'通す物・区画・厚さ・開口の形から、使える処理方法を自動で選びます(金属管・告示1422号 → メーカーの認定工法で開口が一番小さいもの → 運用指針 → 鋼製スリーブ1m の順)。スリーブは、選んだ工法の認定で使えるもの(穴のみ・鋼製・塩ビ)を結果に出します'+(r.sh!=="r"&&r.sl?'(「使用するスリーブ」で'+KSL_U[r.sl]+'に決めているので、それが使える工法だけ)':'')+'。結果の候補から別の工法に決めることもできます':(m?esc(kmDesc(m))+kmStTag(m):'処理方法が見つかりません。選び直してください'))+
 '<span class="kma">'+(m?kmPgLink(m):'')+'<button type="button" class="pgb sub" data-klopen>この区画の工法一覧</button></span>'}
 function rowHTML(r,pos){var K=!!r.kk;
 return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
@@ -1823,7 +1904,7 @@ var f=e.target.getAttribute("data-f"),g=e.target.getAttribute("data-g");
 if(f){r[f]=e.target.value;
 if(f==="name"){var cb=$("chips").querySelector('[data-ci="'+rows.indexOf(r)+'"] .ct');if(cb)cb.textContent=r.name||((r.kk?"貫通":"配管")+(rows.indexOf(r)+1))}
 if(f==="k"){if(r.sz&&!pipeFind(r.k,r.sz))r.sz="";rerenderCard(r)}
-else if(f==="mt"||f==="kz"||f==="fr"||f==="sh")rerenderCard(r)
+else if(f==="mt"||f==="kz"||f==="fr"||f==="sh"||f==="sl")rerenderCard(r)
 else if(f==="rt"){rerenderCard(r);if(r.rt==="m"){var mi=$("rows").querySelector('.rc[data-id="'+r.id+'"] [data-f="rtm"]');if(mi&&!String(r.rtm||"").trim())mi.focus()}}
 else if(f==="rtm"){liveCard(card,r);var w=card.querySelector(".rtw");if(w)w.textContent=rtOf(r)==null&&String(r.rtm||"").trim()!==""?"1〜100の数字を入れてください":""}
 else liveCard(card,r)}
@@ -2398,15 +2479,16 @@ function item(m){var C=kmCond(m),MK=isMK(m),U=isUser(m),d=[];
 function row(a,b){if(b)d.push('<dt>'+a+'</dt><dd>'+esc(b)+'</dd>')}
 var ttl=MK?m.pr:U?(String(m.name||"").trim()||"認定工法"):m.name,
 sub=MK?m.mk+" ・ "+m.no:U?"登録した工法"+(String(m.no||"").trim()?" ・ "+String(m.no).trim():""):m.law;
-if(C){row("区画",kzList(C.kz)+"(耐火"+frT(C)+")");row("開口",kOpenText(C)||"指定なし");if(C.kits)row("適用穴径",kKitText(C));
-row("占積率",C.fill?C.fill+"%以下":"管理なし");row("厚さ",C.tmin?C.tmin+"mm以上":"指定なし");row("通せる物",kOkText(C));if(C.sh!=="r")row("スリーブ",kSlDesc(m))}
+if(m.st==="ref"){row("区画",kzList(C.kz));row("厚さ",C.tmin?C.tmin+"mm以上(認定番号で違う)":"指定なし");row("条件","このアプリには未登録(開口・占積率・通せる物は認定書で確認。「工法を追加」で登録すると判定できます)")}
+else if(C){row("区画",kzList(C.kz)+"(耐火"+frT(C)+")");row("開口",kOpenText(C)||"指定なし");if(C.kits)row("適用穴径",kKitText(C));
+row("占積率",C.fill?C.fill+"%以下":"管理なし");row("厚さ",C.tmin?C.tmin+"mm以上":"指定なし");row("通せる物",kOkText(C,m));if(C.sh!=="r")row("スリーブ",kSlDesc(m))}
 else{row("方法",m.d);row("スリーブ",kSlDesc(m))}
 var memo=String(m.memo||"").trim(),btn=(MK?kmPgLink(m):"")+(MK&&m.url&&m.url!==m.pg?'<a class="pgb sub" href="'+esc(m.url)+'" target="_blank" rel="noopener">出典の資料'+EXT_SVG+'</a>':"");
-return '<li class="kli'+(m.st==="old"?' old':'')+'"><h3>'+esc(ttl)+kmStTag(m)+'</h3><div class="kln">'+esc(sub)+'</div><dl>'+d.join("")+'</dl>'+
+return '<li class="kli'+(m.st&&!kmUse(m)?' old':'')+'"><h3>'+esc(ttl)+kmStTag(m)+'</h3><div class="kln">'+esc(sub)+'</div><dl>'+d.join("")+'</dl>'+
 (memo?'<p class="klm">'+esc(memo)+'</p>':'')+(MK&&m.src?'<p class="klm">出典: '+esc(m.src)+'</p>':'')+(btn?'<div class="kma">'+btn+'</div>':'')+'</li>'}
 function render(){if(!el||el.hidden)return;var L=kmAll().filter(hit),G=[],by={};
 L.forEach(function(m){var g=grp(m);if(!by[g]){by[g]=[];G.push(g)}by[g].push(m)});
-var h=G.map(function(g){var a=by[g].filter(function(m){return m.st!=="old"}).concat(by[g].filter(function(m){return m.st==="old"}));
+var h=G.map(function(g){var a=by[g].filter(function(m){return kmUse(m)}).concat(by[g].filter(function(m){return !kmUse(m)&&m.st!=="old"}),by[g].filter(function(m){return m.st==="old"}));
 return '<h3 class="klg">'+esc(g==="法令"?"法令による方法":g==="登録"?"登録した認定工法(この現場)":g)+'('+a.length+')</h3><ul class="kll">'+a.map(item).join("")+'</ul>'}).join("");
 el.querySelector(".kls .in").innerHTML=(h||'<p class="klnone">条件に合う工法がありません</p>')+
 '<p class="klnt">メーカーの認定工法は、2026年11月に各メーカーのホームページ・仕様書・カタログと日建連の設備工事情報シートで調べた値です。製品の改良や認定の更新で条件が変わることがあるので、採用する前に必ず最新の認定書・施工要領書で確認してください。法令による方法は、建築基準法施行令 第129条の2の4 第1項第七号によります。</p>';
@@ -2629,7 +2711,7 @@ return L.join("\n")}
 function its(o){return o.its.map(function(x){return x.lbl+" 外径"+x.odT+"mm"+(x.fl?"(平形・短径×長径)":"")+" 1本"+f1(x.a1)+"mm² ×"+x.n+"本 = "+f1(x.sub)+"mm²"}).join(" / ")}
 function rowK(o,i){var r=o.r,L=[],W=kmNum(r.rw),H=kmNum(r.rh);
 L.push("■貫通"+(i+1)+(r.name?": "+r.name:"")+(r.sec?"(場所: "+r.sec+")":""));
-L.push("[区画] "+kzText(r.kz)+(kmNum(r.kt)?" 厚さ"+kmNum(r.kt)+"mm":"(厚さ未入力)")+" / "+kfrText(r.fr)+" / 開口: "+(r.sh==="r"?"角穴"+(W&&H?" "+W+"×"+H+"mm":"(寸法未入力)"):"丸穴"));
+L.push("[区画] "+kzText(r.kz)+(kmNum(r.kt)?" 厚さ"+kmNum(r.kt)+"mm":"(厚さ未入力)")+" / "+kfrText(r.fr)+" / 開口: "+(r.sh==="r"?"角穴"+(W&&H?" "+W+"×"+H+"mm":"(寸法未入力)"):"丸穴"+(r.sl?" / 使用するスリーブ: "+KSL_U[r.sl]:"")));
 if(o.its.length)L.push("[通す物] "+its(o));
 if(o.warn&&o.warn.length)L.push("[入力の抜け] "+o.warn.join("、"));
 if(o.err){L.push("[結果] 計算できず: "+o.err);if(r.memo)L.push("[備考] "+r.memo);return L.join("\n")}
