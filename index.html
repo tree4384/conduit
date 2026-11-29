@@ -1190,7 +1190,7 @@ if(it.t!=="other"&&!CAB[it.t])it.t="CVV";if(it.t!=="other"&&it.s&&!cabFind(it.t,
 function normRow(o){var r=defRow(o&&o.kk?"k":"c");o=o||{};["name","sec","k","rt","rtm","sz","memo"].forEach(function(k){if(o[k]!=null)r[k]=String(o[k])});r.cl=!!o.cl;
 /* ケーブル1本のときの1.5倍ルール(配管ごと)。前の版のデータは入っていないので、これまでどおり確認する */
 r.c15=o.c15!==false;
-if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.sl=["n","s","v"].indexOf(o.sl)>=0?o.sl:"";r.mt=String(o.mt||"M1");r.c15=false}
+if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.rt="k";r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.sl=["n","s","v"].indexOf(o.sl)>=0?o.sl:"";r.mt=String(o.mt||"M1");r.c15=false}
 r.items=Array.isArray(o.items)&&o.items.length?o.items.map(normItem):[defItem()];
 if(Array.isArray(o.show))r.show=(r.kk?kSvToHole(o.show):o.show).filter(function(K){return !!PIPE[K]});
 if(!PIPE[r.k])r.k="G";if(r.rt!=="48"&&r.rt!=="m"&&!(r.kk&&r.rt==="k"))r.rt="32";if(r.sz&&!pipeFind(r.k,r.sz))r.sz="";return r}
@@ -1946,11 +1946,12 @@ r.items.map(function(it,i){return itemHTML(it,i,r)}).join("")+
 '<button type="button" class="iadd" data-act="iadd">'+(K?'＋ 通す物を追加':'＋ ケーブルを追加')+'</button>'+
 '<p class="iwarn">'+esc(iwarnHTML(r))+'</p>'+
 '<div class="isum">'+isumHTML(r)+'</div></div>'+
-'<div class="sec"><h3>選定の条件</h3><div class="g2"><div class="f"><label>占積率</label><select data-f="rt">'+RT_OPTS.concat(K?[["k","工法の上限"]]:[]).map(function(x){return opt(x[0],x[1],r.rt)}).join("")+'</select></div>'+
+/* 区画貫通は占積率を処理方法の上限で決めるので、選定の条件の欄は出さない */
+(K?'':'<div class="sec"><h3>選定の条件</h3><div class="g2"><div class="f"><label>占積率</label><select data-f="rt">'+RT_OPTS.map(function(x){return opt(x[0],x[1],r.rt)}).join("")+'</select></div>'+
 (r.rt==="m"?'<div class="f"><label>手動(%)</label><div class="rtm"><input data-f="rtm" type="text" inputmode="decimal" value="'+esc(r.rtm)+'" placeholder="例: 40" aria-label="占積率(%)を手動で入力" autocomplete="off"><span>%</span></div></div>':'')+'</div>'+
 '<p class="iwarn rtw">'+(r.rt==="m"&&rtOf(r)==null&&String(r.rtm||"").trim()!==""?"1〜100の数字を入れてください":"")+'</p>'+
-(K?'':'<label class="chk c15"><input type="checkbox" data-c15'+(r.c15!==false?' checked':'')+'> <span>ケーブル1本のときは 内径 ≧ 外径×1.5 で選ぶ<small>管が短く曲がりがなく、引き替えが簡単ならOFFにできます(内線規程3165-1)</small></span></label>')+
-'</div>'+
+'<label class="chk c15"><input type="checkbox" data-c15'+(r.c15!==false?' checked':'')+'> <span>ケーブル1本のときは 内径 ≧ 外径×1.5 で選ぶ<small>管が短く曲がりがなく、引き替えが簡単ならOFFにできます(内線規程3165-1)</small></span></label>'+
+'</div>')+
 (K?'':'<div class="sec"><h3>'+(K?'スリーブ・開口に使う管種(丸穴)':'結果の表と選定書に並べる管種')+'</h3>'+
 (K?'<p class="note" style="margin:6px 0 4px">ここで選んだ管種が、結果の表の「スリーブ」の候補になります。管種ごとに、通す物が全部入る一番細いサイズを出して、処理方法の条件(最大の穴径・製品の適用穴径・占積率の上限など)に合うかをOK・NGで判定します。「穴のみ」はスリーブを入れない躯体の穴(コア抜き・ボイドを抜いた穴)で、5mmきざみで入る一番小さい穴径を出します。PF・CD・VEなどはふつうスリーブに使わないので、チェックを外しておくと表がすっきりします。</p>':'')+pkHead(r,"d","電線管")+'<div class="pks">'+pkChips(PK_DEF,r)+'</div>'+pkHead(r,"o","その他の配管")+'<div class="pks">'+pkChips(PK_OTH,r)+'</div>'+cpqHTML(r)+
 (rows.length>1?'<button type="button" class="fgall" data-act="pkall" style="margin-top:8px">この選び方を全部の'+(K?'貫通':'配管')+'にする</button>':'')+'</div>')+
