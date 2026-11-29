@@ -531,9 +531,9 @@ body.km .conly{display:none!important}
 .kcd summary{cursor:pointer;color:var(--sub)}
 .kctw{margin-top:6px;overflow-x:auto}
 #rt .kct{width:100%;border-collapse:collapse;font-size:.8rem;line-height:1.4}
-#rt .kct th{text-align:left;font-weight:700;font-size:.72rem;color:var(--sub);background:transparent;padding:4px 6px;border:0;border-bottom:1px solid var(--line);white-space:normal}
-#rt .kct td,#rt .kct tbody tr:nth-child(even) td{padding:7px 6px;border:0;border-top:1px solid var(--line);vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;background:var(--card)}
-#rt .kct th+th,#rt .kct tr.kcr td+td{border-left:1px solid var(--line)}
+#rt .kct>thead>tr>th{text-align:left;font-weight:700;font-size:.72rem;color:var(--sub);background:transparent;padding:4px 6px;border:0;border-bottom:1px solid var(--line);white-space:normal}
+#rt .kct>tbody>tr>td,#rt .kct>tbody>tr:nth-child(even)>td{padding:7px 6px;border:0;border-top:1px solid var(--line);vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;background:var(--card)}
+#rt .kct>thead>tr>th+th,#rt .kct tr.kcr>td+td{border-left:1px solid var(--line)}
 #rt .kct{border:1px solid var(--line)}
 #rt .kct tr.kcr{cursor:pointer}
 #rt .kct tr.kcr:hover td,#rt .kct tr.kcr:focus-visible td{background:var(--head)}
@@ -561,13 +561,16 @@ body.km .conly{display:none!important}
 #rt .kct .kcszb{display:inline-block;margin-top:6px;font:inherit;font-size:.72rem;font-weight:700;color:var(--acc);background:var(--card);border:1px solid var(--acc);border-radius:6px;padding:4px 8px;cursor:pointer;white-space:nowrap}
 #rt .kzh{margin:8px 0 2px;font-size:.78rem;font-weight:700}
 #rt .kzw{overflow-x:auto}
-#rt table.kzt2{width:100%;border-collapse:collapse;font-size:.74rem;background:var(--card)}
-#rt table.kzt2 th,#rt table.kzt2 td,#rt table.kzt2 tbody tr:nth-child(even) td,#rt table.kzt2 tbody tr:last-child td{padding:3px 6px;border:1px solid var(--line);text-align:right;white-space:nowrap;background:var(--card)}
-#rt table.kzt2 th{background:var(--head);font-weight:600;text-align:center}
-#rt table.kzt2 td:first-child,#rt table.kzt2 tbody tr:nth-child(even) td:first-child,#rt table.kzt2 tbody tr:last-child td:first-child{text-align:left}
-#rt table.kzt2 tr.kzng td{color:var(--sub)}
-#rt table.kzt2 tbody tr.kzmin td{font-weight:700;background:var(--brh)}
-#rt .kzt{font-size:.66rem;color:var(--acc)}
+#rt .kzbox table.kzt2{width:100%;table-layout:fixed;border-collapse:collapse;border:0;font-size:.76rem;font-variant-numeric:tabular-nums;background:var(--card);border-radius:6px;overflow:hidden}
+#rt .kzbox table.kzt2 thead tr th{padding:5px 6px;border:0;border-bottom:1px solid var(--sub);background:var(--head);color:var(--sub);font-weight:600;font-size:.7rem;text-align:right;white-space:nowrap}
+#rt .kzbox table.kzt2 tbody tr td{padding:5px 6px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);text-align:right;white-space:nowrap;vertical-align:middle}
+#rt .kzbox table.kzt2 thead tr th:first-child,#rt .kzbox table.kzt2 tbody tr td:first-child{text-align:left}
+#rt .kzbox table.kzt2 tbody tr:last-child td{border-bottom:0}
+#rt .kzbox table.kzt2 thead tr th:nth-child(1){width:27%}#rt .kzbox table.kzt2 thead tr th:nth-child(2){width:16%}#rt .kzbox table.kzt2 thead tr th:nth-child(3){width:15%}#rt .kzbox table.kzt2 thead tr th:nth-child(4){width:19%}#rt .kzbox table.kzt2 thead tr th:nth-child(5){width:23%}
+#rt .kzbox table.kzt2 tbody tr.kzng td{color:var(--sub)}
+#rt .kzbox table.kzt2 tbody tr.kzng td:last-child{font-size:.68rem}
+#rt .kzbox table.kzt2 tbody tr.kzmin td{background:var(--brh);font-weight:700}
+#rt .kzbox .kzt{display:block;line-height:1.1;font-size:.66rem;color:var(--acc)}
 .kcdl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:.76rem}
 .kcdl dt{color:var(--sub);white-space:nowrap}
 .kcdl dd{margin:0}
@@ -1348,10 +1351,10 @@ return C.dmax?"最大 φ"+C.dmax+(C.dmaxN?"(穴のみφ"+C.dmaxN+")":""):"最大
 function kSizeListHTML(o,c){var m=c.m,C=kmCond(m)||{},lim=C.fill||32,h='';
 (c.opts||[]).forEach(function(x){var K=x.K;if(K==="HOLE")return;var P=PIPE[K],first=true,rows='';
 P.l.forEach(function(p){var od=pipeOD(p)||p[2];if(C.dmax&&od>C.dmax+1e-9)return;var f=o.total/circ(p[2])*100,w=kSlvWhy(o,{K:K},m,p,f),ok=f<=lim+1e-9&&!w.length,
-why=f>lim+1e-9?"占積率オーバー":w.length?(/最大φ/.test(w[0])?"開口の最大超え":/製品サイズ/.test(w[0])?"適用穴径外":/並びきらない/.test(w[0])?"入りきらない":"条件外"):"";
+why=f>lim+1e-9?"占積率超え":w.length?(/最大φ/.test(w[0])?"最大超え":/製品サイズ/.test(w[0])?"穴径外":/並びきらない/.test(w[0])?"入らない":"条件外"):"";
 var mn=ok&&first;if(ok)first=false;
-rows+='<tr class="'+(ok?'':'kzng')+(mn?' kzmin':'')+'"><td>'+esc(p[0])+(mn?' <span class="kzt">最小</span>':'')+'</td><td>'+esc(podT(p))+'</td><td>'+p[2]+'</td><td>'+f.toFixed(1)+'%</td><td>'+(ok?'OK':esc(why))+'</td></tr>'});
-h+='<p class="kzh">'+esc(kSlLbl(K))+' <span class="dim">'+esc(P.n)+'</span></p><div class="kzw"><table class="kzt2"><thead><tr><th>サイズ</th><th>外径</th><th>内径</th><th>占積率</th><th>判定</th></tr></thead><tbody>'+rows+'</tbody></table></div>'});
+rows+='<tr class="'+(ok?'':'kzng')+(mn?' kzmin':'')+'"><td>'+esc(p[0])+(mn?'<span class="kzt">最小</span>':'')+'</td><td>'+esc(podT(p))+'</td><td>'+p[2]+'</td><td>'+(f>=1000?'1000%超':f.toFixed(1)+'%')+'</td><td>'+(ok?'OK':esc(why))+'</td></tr>'});
+h+='<p class="kzh">'+esc(kSlLbl(K))+'</p><div class="kzw"><table class="kzt2"><thead><tr><th>サイズ</th><th>外径</th><th>内径</th><th>占積率</th><th>判定</th></tr></thead><tbody>'+rows+'</tbody></table></div>'});
 return '<div class="kzbox"><p class="kcm" style="margin-top:4px">'+esc(kmShort(m))+'で使えるスリーブの全サイズ(mm)。占積率は通す物の断面積の合計'+f1(o.total)+'mm²を内断面積で割った値で、上限は'+lim+'%。開口の最大を超えるサイズは出していません</p>'+h+'</div>'}
 /* 候補をタップしたときの中身: 条件の一覧・合わない理由・ボタン */
 function kCandDetail(o,c,isCur){var m=c.m,C=kmCond(m),d=[];function row(a,b){if(b)d.push('<dt>'+a+'</dt><dd>'+esc(b)+'</dd>')}
