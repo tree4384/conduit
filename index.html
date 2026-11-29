@@ -210,6 +210,7 @@ td.ng{font-weight:700}
 .fh{display:block;margin-top:2px;font-size:.7rem;font-weight:400;color:var(--sub);white-space:nowrap}
 .fh i{display:inline-block;width:2px;height:1.05em;margin-right:5px;vertical-align:-.18em;background:var(--ink)}
 .x15{display:block;white-space:nowrap;font-size:.74rem;color:var(--sub);margin-top:3px}
+.x15.kmr{white-space:normal;min-width:11em;line-height:1.35}
 .x15 b{color:var(--ink)}
 .x15 .badge{font-size:.7rem;padding:0 6px;margin-left:2px}
 .mk{color:var(--acc);font-weight:700;margin-left:2px;cursor:help}
@@ -1182,7 +1183,20 @@ cands.sort(function(a,b){return (b.ok-a.ok)||kRank(a.m)-kRank(b.m)||kSize(a.o)-k
 var pick=cands[0]&&cands[0].ok?cands[0]:null,o;
 if(pick){o=pick.o}
 else{o=res[0].o;o.km=null;o.slk=kSlKeys(null,null,r.sl);o.kw=["条件に合う処理方法が見つかりません(候補の理由を見て、通す物・開口・区画を見直してください)"];o.kok=false;o.ok=false;o.rw=[];(o.pipes||[]).forEach(function(q){q.kok=false;q.kw=[]})}
+if(pick&&!R&&!r.sl)kAddSlv(o,cands);
 o.r=r;o.auto=true;o.cands=cands;return o}
+/* おまかせ(処理方法・スリーブとも)のとき: おすすめの工法で使えない(またはOKにならない)スリーブの種類は、
+   ほかに使える工法の中から一番細く収まるもの(同じ順位なら外径が小さい方)を、工法名つきで結果に足す */
+function kAddSlv(o,cands){var main=(o.slk||[]).slice(),keys=kSlKeys(null,null,""),out=[],add=false;
+keys.forEach(function(K){var mq=main.indexOf(K)>=0?(o.pipes||[]).filter(function(x){return x.K===K})[0]:null;
+if(mq&&mq.kok){out.push(mq);return}
+var bc=null,bq=null,bd=0;cands.forEach(function(c){if(!c.ok||!c.o||c.m===o.km||(c.o.slk||[]).indexOf(K)<0)return;
+var q=(c.o.pipes||[]).filter(function(x){return x.K===K})[0];if(!q||!q.kok||!q.p)return;var d=pipeOD(q.p)||q.p[2];
+if(!bc||kRank(c.m)<kRank(bc.m)||(kRank(c.m)===kRank(bc.m)&&d<bd)){bc=c;bq=q;bd=d}});
+if(bq){var n={};for(var k in bq)n[k]=bq[k];n.km=bc.m;n.lim=bc.o.rt;out.push(n);add=true}else if(mq)out.push(mq)});
+if(!add)return;o.pipes=out;o.slk=out.map(function(q){return q.K});o.comp=true}
+/* 工法の短い名前(結果の表のスリーブ欄に添える) */
+function kmShort(m){return isMK(m)?m.pr+" "+m.no:kmName(m)}
 function calcRow(r,opt){opt=opt||{};
 /* 処理方法が「おまかせ」の貫通は、使える処理方法を全部試して一番よいものを選ぶ */
 if(r.kk&&r.mt==="AUTO"&&!opt.lite&&!opt.probe)return kAuto(r);
@@ -1257,8 +1271,8 @@ var ok=C.filter(function(c){return c.ok}),ng=C.filter(function(c){return !c.ok})
 function li(c){var cur=o.auto?c.m===o.km:c.m.k===o.r.mt;return '<li class="'+(c.ok?'':'kng')+'">'+badge(c.ok)+' <b>'+esc(isMK(c.m)?c.m.pr:kmName(c.m))+'</b>'+kmStTag(c.m)+' <span class="dim">'+esc(isMK(c.m)?c.m.no:isUser(c.m)?"登録":"法令")+'</span>'+
 (!c.best?' <span class="dim">(占積率'+kLimT(c)+')</span>':'')+(c.best?'<br><span class="kbs">'+esc(kBestText(o,c))+'</span>':'')+(c.why.length?'<br><span class="kwy">'+esc(c.why.join("、"))+'</span>':'')+
 (cur?' <span class="kcur">'+(o.auto?'おすすめ':'選択中')+'</span>':'')+(c.ok&&!(cur&&!o.auto)?' <button type="button" class="mini" data-kmset="'+esc(c.m.k)+'">'+(cur?'この工法に決める':'この工法にする')+'</button>':'')+(isMK(c.m)?' '+kmPgLink(c.m):'')+'</li>'}
-return '<div class="kcd"><b>'+(o.auto?'処理方法の候補(おまかせで選んだ順)':'使える認定工法の候補')+'</b><span class="dim">('+(o.auto?'金属管・告示 → メーカーの認定工法(開口が小さい順) → 運用指針 → 鋼製スリーブ1mの順。':'')+'区画・開口の形・厚さ・通す物で判定。丸穴は工法で使えるスリーブから一番細いもの)</span><ul>'+ok.slice(0,3).map(li).join("")+'</ul>'+
-(ok.length>3?'<details><summary>ほかに使える工法 '+(ok.length-3)+'件</summary><ul>'+ok.slice(3).map(li).join("")+'</ul></details>':'')+
+return '<div class="kcd"><b>'+(o.auto?'処理方法の候補(おまかせで選んだ順)':'使える認定工法の候補')+'</b><span class="dim">('+(o.auto?'金属管・告示 → メーカーの認定工法(開口が小さい順) → 運用指針 → 鋼製スリーブ1mの順。':'')+'区画・開口の形・厚さ・通す物で判定。丸穴は工法で使えるスリーブから一番細いもの)</span><ul>'+ok.slice(0,o.auto?ok.length:3).map(li).join("")+'</ul>'+
+(!o.auto&&ok.length>3?'<details><summary>ほかに使える工法 '+(ok.length-3)+'件</summary><ul>'+ok.slice(3).map(li).join("")+'</ul></details>':'')+
 (ng.length?'<details><summary>条件に合わない工法 '+ng.length+'件</summary><ul>'+ng.map(li).join("")+'</ul></details>':'')+'</div>'}
 function runCalc(){
 var os=rows.map(calcRow);LASTOS=os;
@@ -1271,7 +1285,7 @@ h+='<section class="rb'+(r.rx?' rbx':'')+'" data-oi="'+i+'"><div class="rbh" tit
 var memo=memoOf(o);
 if(o.its.length)h+=cabTable(o);
 if(KK)h+=kJudgeBox(o);
-function kT(q,a){return tl([nm,r.sec,kzText(r.kz),kfrText(r.fr),kmName(o.km),cabT].concat(a).concat([q?(q.kok?"OK":"NG"):(o.err?"":(o.kok?"OK":"NG")),(q?kWhyAll(o,q):(o.kw||[]).concat(o.rw||[])).concat(memo?[memo]:[]).join(" / ")]))}
+function kT(q,a){return tl([nm,r.sec,kzText(r.kz),kfrText(r.fr),kmName(q&&q.km||o.km),cabT].concat(a).concat([q?(q.kok?"OK":"NG"):(o.err?"":(o.kok?"OK":"NG")),(q?kWhyAll(o,q):(o.kw||[]).concat(o.rw||[])).concat(memo?[memo]:[]).join(" / ")]))}
 if(o.err){h+='<p class="rbe ng">'+esc(o.err)+'</p>';tsv.push(KK?kT(null,["","","","","","","","","","",""]):tl([nm,r.sec,cabT,"","","","","","","","","","","",memo]))}
 else if(KK&&r.sh==="r"){var R=o.rect,lim=R.lim;
 h+='<div class="tw"><table><thead><tr><th class="c1">開口</th><th>幅×高さ(mm)</th><th>判定</th><th style="text-align:left">占積率<span class="fh"><i></i>縦線＝上限 '+n2(lim)+'%</span></th><th>貫通穴面積<br>(m²)</th><th>必要な面積<br>(m²)</th></tr></thead><tbody>';
@@ -1282,13 +1296,13 @@ tsv.push(kT(null,[o.cnt,f1(o.total),n2(lim),"角穴",R.area?n2(R.w)+"×"+n2(R.h)
 if(memo)h+='<p class="note rbn">'+esc(memo)+'</p>'}
 else{
 var ps=shownPipes(o),any15=false,fk=figK(o);
-h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、通す物が入る一番細いサイズ。「穴のみ」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th><th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準 '+o.rt+'%</span></th><th>外径<br>(mm)</th>'+(KK?'<th>貫通穴面積<br>(mm²)</th>':'')+'<th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th></tr></thead><tbody>';
+h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.comp?"スリーブの種類ごとに使える工法(おすすめの"+kmName(o.km)+"で使えないスリーブは、ほかに使える工法の中から一番細く収まるもの。工法名をスリーブの下に表示)":o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、通す物が入る一番細いサイズ。「穴のみ」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th><th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準 '+o.rt+'%</span></th><th>外径<br>(mm)</th>'+(KK?'<th>貫通穴面積<br>(mm²)</th>':'')+'<th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th></tr></thead><tbody>';
 if(!ps.length)h+='<tr><td colspan="'+(KK?8:7)+'" class="dim">並べる管種が選ばれていません('+(KK?'処理方法を選び直してください':'配管の「並べる管種」で選んでください')+')</td></tr>';
 ps.forEach(function(q){var P=PIPE[q.K];
 if(!q.p){h+='<tr><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K)):pn(q.K))+'</td><td class="ng" colspan="'+(KK?8:6)+'" style="text-align:left">入らない(最大の'+esc(P.l[P.l.length-1][0])+'でも不足)</td></tr>';tsv.push(KK?kT(q,[o.cnt,f1(o.total),o.rt,kSlLbl(q.K),"入らない","","","","",""]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,"入らない","","","","","","",memo]));return}
 if(q.by15)any15=true;
-h+='<tr data-fk="'+q.K+'"'+(q.K===fk?' class="fsel"':'')+' title="タップで断面図をこの管種に切り替え"><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K)):pn(q.K))+'</td><td><b>'+esc(q.p[0])+'</b>'+(q.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td>'+(KK?'<td title="'+esc(kWhyAll(o,q).join(" / "))+'">'+badge(q.kok)+'</td>':'')+'<td class="fc"><span class="fv">'+q.fill.toFixed(1)+'%</span>'+fillBar(q,o.rt)+(o.chk15?'<span class="x15" title="内径 ÷ ケーブル外径">1.5倍 '+badge(q.x15>=1.5-1e-9)+' <b>'+q.x15.toFixed(2)+'</b>倍</span>':'')+'</td><td>'+esc(podT(q.p))+'</td>'+(KK?'<td>'+mm2T(holeA(q))+'</td>':'')+'<td>'+q.p[2]+'</td><td>'+q.Ai.toFixed(1)+'</td><td>'+q.allow+'</td></tr>';
-tsv.push(KK?kT(q,[o.cnt,f1(o.total),o.rt,kSlLbl(q.K),q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1)]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1),o.chk15?q.x15.toFixed(2):"",memo]))});
+h+='<tr data-fk="'+q.K+'"'+(q.K===fk?' class="fsel"':'')+' title="タップで断面図をこの管種に切り替え"><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K))+(q.km?'<span class="x15 kmr">'+esc(kmShort(q.km))+'</span>':''):pn(q.K))+'</td><td><b>'+esc(q.p[0])+'</b>'+(q.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td>'+(KK?'<td title="'+esc(kWhyAll(o,q).join(" / "))+'">'+badge(q.kok)+'</td>':'')+'<td class="fc"><span class="fv">'+q.fill.toFixed(1)+'%</span>'+fillBar(q,q.lim||o.rt)+(q.lim&&q.lim!==o.rt?'<span class="x15">上限 '+q.lim+'%</span>':'')+(o.chk15?'<span class="x15" title="内径 ÷ ケーブル外径">1.5倍 '+badge(q.x15>=1.5-1e-9)+' <b>'+q.x15.toFixed(2)+'</b>倍</span>':'')+'</td><td>'+esc(podT(q.p))+'</td>'+(KK?'<td>'+mm2T(holeA(q))+'</td>':'')+'<td>'+q.p[2]+'</td><td>'+q.Ai.toFixed(1)+'</td><td>'+q.allow+'</td></tr>';
+tsv.push(KK?kT(q,[o.cnt,f1(o.total),q.lim||o.rt,kSlLbl(q.K),q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1)]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1),o.chk15?q.x15.toFixed(2):"",memo]))});
 h+='</tbody></table></div>';
 if(KK){var sw=ps.filter(function(q){return q.p&&q.kw&&q.kw.length});if(sw.length)h+='<p class="note rbn">'+sw.map(function(q){return '<b>'+esc(q.p[0])+'</b>: '+esc(q.kw.join("、"))}).join("<br>")+'</p>'}
 if(any15)h+='<p class="note rbn">* はケーブル外径の1.5倍の条件で決まったサイズです。</p>';
@@ -1686,8 +1700,9 @@ var L=td('',i+1)+td('l','<b>'+esc(r.name||"")+'</b>'+(r.sec?'<span class="s2">'+
 td('l',its.length?lines(its.map(function(x){return esc(x.lbl)})):"-")+
 td('n',its.length?lines(its.map(function(x){return x.odT})):"-")+
 td('n',its.length?lines(its.map(function(x){return x.n})):"-")+
-td('n',o.total!=null?f1(o.total):"-")+td('',o.err?"-":o.rt+"%");
+td('n',o.total!=null?f1(o.total):"-")+td('',o.err?"-":(o.comp?ps.map(function(q){return (q.lim||o.rt)+"%"}).filter(function(v,j,a){return a.indexOf(v)===j}).join("<br>"):o.rt+"%"));
 var M=td('l',esc(kmName(o.km))),Rn=td('l',esc(notes.join(" / ")));
+function mc(q){return '<td class="l">'+esc(kmName(q.km||o.km))+'</td>'}
 function prow(q){var P=PIPE[q.K],nm=r.kk?kSlShort(q.K):P.t.replace("<br>","");if(!q.p)return '<td class="l">'+nm+'</td><td class="ngc" colspan="5">入らない</td>';
 var w=q.kw&&q.kw.length?'<span class="s2">'+esc(q.kw.join("、"))+'</span>':'';
 return '<td class="l">'+nm+'</td><td><b>'+esc(q.p[0])+'</b></td><td class="n">'+mm2T(holeA(q))+'</td><td class="n">'+esc(podT(q.p))+'</td><td class="n">'+q.p[2]+'</td><td class="n">'+q.fill.toFixed(1)+'</td>'}
@@ -1695,7 +1710,7 @@ function jd(q){return '<td'+(q.kok?'':' class="ngc"')+'>'+(q.kok?'OK':'NG')+'</t
 var h='<tbody class="blk">';
 if(RC&&!o.err){var R=o.rect;h+='<tr>'+L+'<td class="l">角穴</td><td><b>'+(R.area?n2(R.w)+'×'+n2(R.h):'-')+'</b></td><td class="n">'+(R.area?mm2T(R.area)+'<span class="s2">'+(R.area/1e6).toFixed(3)+'m²</span>':'-')+'</td><td class="n">-</td><td class="n">-</td><td class="n">'+(R.area?R.fill.toFixed(1):'-')+'</td>'+M+'<td'+(o.kok?'':' class="ngc"')+'>'+(o.kok?'OK':'NG')+'</td>'+Rn+'</tr>'}
 else if(!ps.length)h+='<tr>'+L+'<td colspan="6">'+(o.err?"-":"管種が選ばれていません")+'</td>'+M+'<td>-</td>'+Rn+'</tr>';
-else ps.forEach(function(q,k){h+='<tr>'+(k===0?L:'')+prow(q)+(k===0?M:'')+jd(q)+(k===0?Rn:'')+'</tr>'});
+else ps.forEach(function(q,k){h+='<tr>'+(k===0?L:'')+prow(q)+(o.comp?mc(q):k===0?M:'')+jd(q)+(k===0?Rn:'')+'</tr>'});
 return h+'</tbody>'}
 function sheetRow(o,i){if(o.r.kk)return ksheetRow(o,i);
 var r=o.r,its=o.its,ps=o.err?[]:shownPipes(o),n=Math.max(1,ps.length),rs=n>1?' rowspan="'+n+'"':'';
@@ -1718,7 +1733,7 @@ function kCondText(){return '選定方法: 貫通ごとに、通す物(ケーブ
 /* 選定書の下に載せる処理方法の短い説明 */
 function kmBrief(m){if(!isMK(m)&&!isUser(m))return m.name+"("+m.law+"。スリーブ: "+kSlDesc(m)+")";var C=kmCond(m);
 return kmName(m)+(isMK(m)?" "+m.mk:"")+": "+kzList(C.kz)+" / "+kOpenText(C)+" / "+(C.fill?"占積率"+C.fill+"%以下":"占積率の管理なし")+(C.tmin?" / 厚さ"+C.tmin+"mm以上":"")+(C.sh!=="r"?" / 丸穴のスリーブ: "+kSlDesc(m):"")+(isMK(m)?"(出典: "+m.src+")":"")}
-function kFootHTML(){var used={};LASTOS.forEach(function(o){if(o.km)used[o.km.k]=o.km});
+function kFootHTML(){var used={};LASTOS.forEach(function(o){if(o.km)used[o.km.k]=o.km;if(o.comp)shownPipes(o).forEach(function(q){if(q.km&&q.kok)used[q.km.k]=q.km})});
 var a=Object.keys(used).map(function(k){return '<p>○'+esc(kmBrief(used[k]))+'</p>'}).join("");
 return '<div><p>○占積率 = 通す物の断面積の合計 ÷ スリーブの内断面積 × 100(ケーブルは仕上がり外径、電線管は外径の基準寸法で計算)</p><p>○すき間はモルタルその他の不燃材料で埋める(建築基準法施行令 第112条第20項)</p><p>○認定工法の条件は、製品の認定書・施工要領書で必ず確認のこと</p></div><div>'+a+'</div>'}
 function sheetShell(pg){
@@ -2429,7 +2444,7 @@ if(K&&r.sh==="r"){var R=o.rect;
 if(R&&R.area)h+='<div class="fx">S = '+F(R.w,0)+' × '+F(R.h,0)+' = <b>'+F(R.area,0)+'</b> mm² <small>'+(R.area/1e6).toFixed(3)+'m²</small></div><div class="fx">占積率 = '+F(o.total,1)+' ÷ '+F(R.area,0)+' × 100 = <b>'+R.fill.toFixed(1)+'</b>% <small>上限 '+n2(rt)+'%</small></div>';
 if(R)h+='<div class="fx">S必要 = '+F(o.total,1)+' ÷ ('+n2(rt)+' ÷ 100) = <b>'+F(R.need,0)+'</b> mm² <small>'+(R.need/1e6).toFixed(3)+'m²</small></div>'+(R.w?'<div class="fx">H必要 = '+F(R.need,0)+' ÷ '+F(R.w,0)+' → <b>'+(Math.ceil(R.need/R.w/5)*5)+'</b> mm</div>':'');
 h+=R&&R.area?'<p class="'+(o.kok?'fmok':'fmng')+'">判定 '+(o.kok?'OK':'NG')+'</p>':''}
-else{var q=pick(o);if(!q){el.innerHTML=h+'<p>入る管がありません。</p>';return}
+else{var q=pick(o);if(!q){el.innerHTML=h+'<p>入る管がありません。</p>';return}if(q.lim)rt=q.lim;
 var dd=q.p[2],nm=K?kSlLbl(q.K)+' '+q.p[0]:PIPE[q.K].s+' '+q.p[0];
 h+='<p>'+esc(nm)+'(内径 '+dd+'mm'+(pipeOD(q.p)?'・外径 '+podT(q.p)+'mm':'')+')</p>';
 if(K)h+='<div class="fx">Sh = π × ('+(pipeOD(q.p)||dd)+' ÷ 2)² = <b>'+F(holeA(q),0)+'</b> mm² <small>貫通穴面積</small></div>';
@@ -2438,7 +2453,7 @@ h+='<div class="fx">Ai = π × ('+dd+' ÷ 2)² = <b>'+F(q.Ai,1)+'</b> mm²</div>
 '<div class="fx">ΣA '+F(o.total,1)+' ≦ Aa '+q.allow+' <small>'+(o.total<=q.allow+1e-9?'入る':'入らない')+'</small></div>'+
 '<div class="fx">占積率 = '+F(o.total,1)+' ÷ '+F(q.Ai,1)+' × 100 = <b>'+q.fill.toFixed(1)+'</b>% <small>'+(K?'上限 ':'基準 ')+rt+'%</small></div>';
 if(!K&&o.chk15&&q.x15!=null)h+='<div class="fx">d ÷ D = '+dd+' ÷ '+F(o.maxOd,1)+' = <b>'+q.x15.toFixed(2)+'</b> ≧ 1.5 <small>'+(q.x15>=1.5-1e-9?'OK':'NG')+'</small></div>';
-if(K)h+='<p class="'+(q.kok?'fmok':'fmng')+'">判定 '+(q.kok?'OK':'NG')+(o.km?'('+esc(kmName(o.km))+')':'')+'</p>'}
+if(K)h+='<p class="'+(q.kok?'fmok':'fmng')+'">判定 '+(q.kok?'OK':'NG')+((q.km||o.km)?'('+esc(kmName(q.km||o.km))+')':'')+'</p>'}
 el.innerHTML=h;var s=el.querySelector("select");if(s)s.addEventListener("change",function(){sel[key]=+s.value;ex()})}
 document.getElementById("fmOpen").addEventListener("click",function(){tab(APPM==="k"?1:0);if(d.showModal)d.showModal();else d.setAttribute("open","")});
 function close(){if(d.close)d.close();else d.removeAttribute("open")}
