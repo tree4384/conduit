@@ -1210,7 +1210,7 @@ if(it.t!=="other"&&!CAB[it.t])it.t="CVV";if(it.t!=="other"&&it.s&&!cabFind(it.t,
 function normRow(o){var r=defRow(o&&o.kk?"k":"c");o=o||{};["name","sec","k","rt","rtm","sz","memo"].forEach(function(k){if(o[k]!=null)r[k]=String(o[k])});r.cl=!!o.cl;
 /* ケーブル1本のときの1.5倍ルール(配管ごと)。前の版のデータは入っていないので、これまでどおり確認する */
 r.c15=o.c15!==false;
-if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.rt="k";r.ksz={};if(o.ksz&&typeof o.ksz==="object")for(var kk in o.ksz){if(PIPE[kk]&&pipeFind(kk,String(o.ksz[kk])))r.ksz[kk]=String(o.ksz[kk])}r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.sl=["n","s","v"].indexOf(o.sl)>=0?o.sl:"";r.mt=String(o.mt||"M1");r.c15=false}
+if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.rt="k";r.ksz={};if(o.ksz&&typeof o.ksz==="object")for(var kk in o.ksz){if(PIPE[kk]&&pipeFind(kk,String(o.ksz[kk])))r.ksz[kk]=String(o.ksz[kk])}r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.sl=["n","s","v"].indexOf(o.sl)>=0?o.sl:"";r.mt=String(o.mt||"AUTO");r.c15=false}
 r.items=Array.isArray(o.items)&&o.items.length?o.items.map(normItem):[defItem()];
 if(Array.isArray(o.show))r.show=(r.kk?kSvToHole(o.show):o.show).filter(function(K){return !!PIPE[K]});
 if(!PIPE[r.k])r.k="G";if(r.rt!=="48"&&r.rt!=="m"&&!(r.kk&&r.rt==="k"))r.rt="32";if(r.sz&&!pipeFind(r.k,r.sz))r.sz="";return r}
@@ -2173,7 +2173,7 @@ function rd(k){try{var s=localStorage.getItem(k);return s?JSON.parse(s):null}cat
 function newId(){return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function siteById(id){for(var i=0;i<SITES.length;i++)if(SITES[i].id===id)return SITES[i];return null}
 function siteName(d){var n=d&&d.pj&&String(d.pj.name||"").trim();return n||"無題"}
-function snap(){return clone({v:1,pj:PJ,rows:RWS.c,krows:RWS.k})}
+function snap(){return clone({v:2,pj:PJ,rows:RWS.c,krows:RWS.k})}
 function load(d){
 d=d||{};var pj=d.pj||{};
 PJ={title:"",name:"",date:"",co:"",by:"",ppr:"a4",era:"w",r15:true,show:PK_DEF.slice(),figs:true,fk:"",cp:[],am:"c",ktitle:"",kshow:null,km:[]};
@@ -2182,7 +2182,9 @@ PJ.cp=normCP(pj.cp);applyCP();
 PJ.r15=true;PJ.figs=pj.figs!==false;if(!PIPE[PJ.fk])PJ.fk="";PJ.show=Array.isArray(pj.show)?pj.show.filter(function(K){return !!PIPE[K]}):PK_DEF.slice();
 PJ.km=normKM(pj.km);PJ.am=pj.am==="k"?"k":"c";APPM=PJ.am;PJ.kshow=Array.isArray(pj.kshow)?pj.kshow.filter(function(K){return !!PIPE[K]}):null;
 nextId=1;RWS.c=(Array.isArray(d.rows)?d.rows:[]).map(function(o){o=o||{};delete o.kk;return normRow(o)});
-RWS.k=(Array.isArray(d.krows)?d.krows:[]).map(function(o){o=o||{};o.kk=true;return normRow(o)});
+/* 前の版(v1)で保存した貫通は、処理方法を「おまかせ」に戻して読み込む(前の版の初めの値「金属管で貫通」や試しに選んだ工法が残らないように) */
+var km0=!(+d.v>=2);
+RWS.k=(Array.isArray(d.krows)?d.krows:[]).map(function(o){o=o||{};o.kk=true;var r=normRow(o);if(km0){r.mt="AUTO";r.ksz={}}return r});
 if(!RWS.c.length)RWS.c.push(defRow("c"));if(!RWS.k.length)RWS.k.push(defRow("k"));
 rows=RWS[APPM]}
 function writeLocal(){clearTimeout(lsT);lsT=null;try{localStorage.setItem(SKEY,JSON.stringify({list:SITES}));localStorage.setItem(CKEY,CUR||"")}catch(e){}}
