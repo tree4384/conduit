@@ -1319,6 +1319,7 @@ function kHead(o){var r=o.r;return '<b>処理方法'+(o.auto?'(おまかせ)':''
 function kJudgeBox(o){var r=o.r,w=o.kw||[],head=kHead(o);
 if(o.err)return '<div class="kjr">'+head+'</div>';
 if(w.length)return '<div class="kjr ng">'+head+'<br><span class="ng"><b>NG</b></span><ul>'+w.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+kCandHTML(o);
+if(o.auto&&o.kok)return '<div class="kjr ok">'+head+'<br><span class="ok"><b>OK</b></span> 使える工法があります(おすすめは上の工法)。下の一覧から工法を選んでください</div>'+kCandHTML(o);
 if(r.sh==="r")return '<div class="kjr '+(o.kok?'ok':'ng')+'">'+head+'<br>'+(o.kok?'<span class="ok"><b>OK</b></span> この開口で処理できます':'<span class="ng"><b>NG</b></span><ul>'+(o.rw||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>')+'</div>'+kCandHTML(o);
 return '<div class="kjr '+(o.kok?'ok':'ng')+'">'+head+'<br>'+(o.kok?'<span class="ok"><b>OK</b></span> 判定の欄がOKのスリーブ・開口で処理できます'+(o.km?'<br><span class="dim">この工法で使えるスリーブ: '+esc(kSlTxt(kSl(o.km,r.kz)))+'</span>':''):'<span class="ng"><b>NG</b></span> 条件に合うスリーブ・開口がありません(並べる管種を増やすか、処理方法を見直してください)')+'</div>'+kCandHTML(o)}
 /* メーカーの認定工法の候補 */
@@ -1378,15 +1379,17 @@ if(o.its.length)h+=cabTable(o);
 if(KK)h+=kJudgeBox(o);
 function kT(q,a){return tl([nm,r.sec,kzText(r.kz),kfrText(r.fr),kmName(q&&q.km||o.km),cabT].concat(a).concat([q?(q.kok?"OK":"NG"):(o.err?"":(o.kok?"OK":"NG")),(q?kWhyAll(o,q):(o.kw||[]).concat(o.rw||[])).concat(memo?[memo]:[]).join(" / ")]))}
 if(o.err){h+='<p class="rbe ng">'+esc(o.err)+'</p>';tsv.push(KK?kT(null,["","","","","","","","","","",""]):tl([nm,r.sec,cabT,"","","","","","","","","","","",memo]))}
-else if(KK&&r.sh==="r"){var R=o.rect,lim=R.lim;
+else if(KK&&r.sh==="r"){var R=o.rect,lim=R.lim,h0=h.length;
 h+='<div class="tw"><table><thead><tr><th class="c1">開口</th><th>幅×高さ(mm)</th><th>判定</th><th style="text-align:left">占積率<span class="fh"><i></i>縦線＝上限 '+n2(lim)+'%</span></th><th>貫通穴面積<br>(m²)</th><th>必要な面積<br>(m²)</th></tr></thead><tbody>';
 if(R.area)h+='<tr><td class="c1">角穴</td><td><b>'+n2(R.w)+'×'+n2(R.h)+'</b></td><td title="'+esc((o.kw||[]).concat(o.rw||[]).join(" / "))+'">'+badge(o.kok)+'</td><td class="fc"><span class="fv">'+R.fill.toFixed(1)+'%</span>'+fillBar({fill:R.fill},lim)+'</td><td>'+(R.area/1e6).toFixed(3)+'<span class="x15">'+mm2T(R.area)+'mm²</span></td><td>'+(R.need/1e6).toFixed(3)+'<span class="x15">'+mm2T(R.need)+'mm²</span></td></tr>';
 else h+='<tr><td class="c1">角穴</td><td colspan="5" style="text-align:left">'+(R.w?'幅'+n2(R.w)+'mmなら、高さ<b>'+R.needH+'mm</b>以上(必要な面積 '+(R.need/1e6).toFixed(3)+'m²)':'必要な面積 <b>'+(R.need/1e6).toFixed(3)+'m²</b>('+mm2T(R.need)+'mm²)以上。幅と高さを入れると判定します')+'</td></tr>';
 h+='</tbody></table></div>';
 tsv.push(kT(null,[o.cnt,f1(o.total),n2(lim),"角穴",R.area?n2(R.w)+"×"+n2(R.h):"","","",R.area?f1(R.area):"",f1(R.need),R.area?R.fill.toFixed(1):""]));
+/* おまかせのときは、開口の表は工法を選んでから出す */
+if(r.mt==="AUTO")h=h.slice(0,h0)+'<p class="note rbn kauto">一覧で工法を「選ぶ」と、その工法のスリーブ・開口の表と断面図が出ます。</p>';
 if(memo)h+='<p class="note rbn">'+esc(memo)+'</p>'}
 else{
-var ps=shownPipes(o),any15=false,fk=figK(o);
+var ps=shownPipes(o),any15=false,fk=figK(o),h0=h.length;
 h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.comp?"スリーブの種類ごとに使える工法(おすすめの"+kmName(o.km)+"で使えないスリーブは、ほかに使える工法の中から一番細く収まるもの。工法名をスリーブの下に表示)":o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、通す物が入る一番細いサイズ。「穴のみ」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th><th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準 '+o.rt+'%</span></th><th>外径<br>(mm)</th>'+(KK?'<th>貫通穴面積<br>(mm²)</th>':'')+'<th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th></tr></thead><tbody>';
 if(!ps.length)h+='<tr><td colspan="'+(KK?8:7)+'" class="dim">並べる管種が選ばれていません('+(KK?'処理方法を選び直してください':'配管の「並べる管種」で選んでください')+')</td></tr>';
 ps.forEach(function(q){var P=PIPE[q.K];
@@ -1397,10 +1400,10 @@ tsv.push(KK?kT(q,[o.cnt,f1(o.total),q.lim||o.rt,kSlLbl(q.K),q.p[0],podT(q.p),q.p
 h+='</tbody></table></div>';
 if(KK){var sw=ps.filter(function(q){return q.p&&q.kw&&q.kw.length});if(sw.length)h+='<p class="note rbn">'+sw.map(function(q){return '<b>'+esc(q.p[0])+'</b>: '+esc(q.kw.join("、"))}).join("<br>")+'</p>'}
 if(any15)h+='<p class="note rbn">* はケーブル外径の1.5倍の条件で決まったサイズです。</p>';
+/* 区画貫通でおまかせのときは、スリーブ・開口の表と断面図は工法を選んでから出す */
+if(KK&&r.mt==="AUTO")h=h.slice(0,h0)+'<p class="note rbn kauto">一覧で工法を「選ぶ」と、その工法のスリーブ・開口の表と断面図が出ます。</p>';
 if(memo)h+='<p class="note rbn">'+esc(memo)+'</p>';
-/* 区画貫通は、処理方法を選んだ(おまかせでない)ときだけ、その工法の断面図を出す */
-if(!KK||r.mt!=="AUTO")h+='<div class="fg'+(r.fc!==false?' fgcl':'')+'">'+figInner(o)+'</div>';
-else h+='<p class="note rbn">一覧で工法を「選ぶ」と、その工法のスリーブ・開口の断面図が出ます。</p>'}
+if(!KK||r.mt!=="AUTO")h+='<div class="fg'+(r.fc!==false?' fgcl':'')+'">'+figInner(o)+'</div>'}
 h+='</section>'});
 $("rt").innerHTML=h||'<p class="note">'+(KK?'貫通':'配管')+'がありません</p>';LASTTSV=tsv.join("\n");
 $("rt").classList.remove("stale");$("pv").classList.remove("stale");$("stale").hidden=true;
