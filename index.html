@@ -728,6 +728,11 @@ body.km .conly{display:none!important}
 .cpkc .cpki:hover{background:var(--card)}
 .cpkc .cpki[aria-current="true"]{background:var(--head)}
 .cpk1{flex:none;margin:6px 0 4px}
+.cpk2.md{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.cpkm .cpki small{color:var(--sub)}
+.cpkm .cpki[aria-current="true"]{background:var(--acc);color:var(--on-acc);font-weight:700}
+.cpkm .cpki[aria-current="true"] small{color:inherit;opacity:.85}
+.cpkm .cpki.has:not([aria-current="true"]){box-shadow:inset 3px 0 0 var(--acc);font-weight:700}
 /* 番号・区間のボタンと、文字を入れる画面 */
 .nmx{display:flex;align-items:center;gap:8px;min-width:0;min-height:3.1rem;padding:6px 12px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
 .nml{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
@@ -2230,8 +2235,12 @@ document.body.appendChild(el);
 el.addEventListener("click",function(e){if(e.target.closest("[data-pkx]")){pkClose();return}
 if(e.target.closest("[data-pkb]")){if(PKS.st>0){PKS.st--;pkRender()}else pkClose();return}
 var j=e.target.closest("[data-pj]");if(j&&!j.disabled){PKS.st=+j.getAttribute("data-pj");pkRender();return}
+/* 左の太さを押したら、右にその太さの心数を出す(1種類しかなければそのまま本数へ) */
+var gb=e.target.closest("[data-pg]");if(gb){var gk=gb.getAttribute("data-pg"),GG=pkGroups(PKS.t),g1=GG.filter(function(x){return x.k===gk})[0];if(!g1)return;
+if(g1.L.length===1){PKS.s=cabKey(g1.L[0]);PKS.sg=gk;PKS.st=2;pkRender();return}
+PKS.sg=gk;Array.prototype.forEach.call(el.querySelectorAll("[data-pg]"),function(x){x.setAttribute("aria-current",String(x===gb))});var dd=el.querySelector(".cpkd");dd.innerHTML=pkDetail(PKS,GG);dd.scrollTop=0;return}
 var b=e.target.closest("[data-pv]");if(!b)return;var v=b.getAttribute("data-pv"),k=v.slice(0,1);v=v.slice(2);
-if(k==="t"){if(v!==PKS.t)PKS.s="";PKS.t=v;if(v==="other"){pkDone();return}PKS.st=1;pkRender()}
+if(k==="t"){if(v!==PKS.t){PKS.s="";PKS.sg=null}PKS.t=v;if(v==="other"){pkDone();return}PKS.st=1;pkRender()}
 else if(k==="s"){PKS.s=v;PKS.st=2;pkRender()}
 else{PKS.n=v;pkDone()}});
 el.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();pkClose()}})}
@@ -2242,8 +2251,7 @@ var pK=itPK(P.t);
 if(P.st===0){var grp=function(lbl,L){return '<p class="cpkg">'+esc(lbl)+'</p><div class="cpkgl">'+L.join("")+'</div>'};
 var pg=grp("電線管",PK_IN.map(function(K){return pkItem("t:P:"+K,PIPE[K].n.replace(/\(.*\)$/,""),"",P.t==="P:"+K)}));
 h=(P.kk?pg:"")+CT_GROUPS.map(function(g){return grp(g[0],g[1].map(function(k){return pkItem("t:"+k,CT_LBL[k]||k,"",P.t===k)}))}).join("")+(!P.kk?pg:"")+grp("その他",[pkItem("t:other",CT_LBL.other,"種別・サイズ・外径を自分で入力",false)])}
-else if(P.st===1){h=pkSplit(pK?PIPE[pK].l.map(function(p){return {k:p[0],h:pkItem("s:"+p[0],p[0],"外径"+podT(p)+"mm・内径"+p[2]+"mm",P.s===p[0])}}):
-(CAB[P.t]||[]).map(function(c){return {k:c[0],h:pkItem("s:"+cabKey(c),c[0]+(c[1]?"-"+c[1]:""),isFlat(c)?c[2]+"×"+c[3]+"mm":"φ"+c[2]+"mm",P.s===cabKey(c))}}))}
+else if(P.st===1){h=(pK&&pkSplit(PIPE[pK].l.map(function(p){return {k:p[0],h:pkItem("s:"+p[0],p[0],"外径"+podT(p)+"mm・内径"+p[2]+"mm",P.s===p[0])}})))||pkSizeHTML(P)}
 else{var L=[];for(var k=1;k<=20;k++)L.push(String(k));if(P.n&&L.indexOf(P.n)<0)L.push(P.n);
 h='<div class="cpkn">'+L.map(function(v){return '<button type="button" data-pv="n:'+esc(v)+'"'+(P.n===v?' aria-current="true"':'')+'>'+esc(v)+'</button>'}).join("")+'</div>'}
 $("cpkT").textContent=P.st===0?nm+"の種類":P.st===1?"サイズを選ぶ":"本数を選ぶ";
@@ -2258,9 +2266,20 @@ var n=IT.length,b=-1,bd=1e9;for(var i=1;i<n;i++){if(IT[i].k===IT[i-1].k)continue
 var col=function(A){var a=A[0].k,z=A[A.length-1].k;return '<div class="cpkc"><p class="cpkch">'+esc(a===z?a:a+" 〜 "+z)+'</p>'+A.map(function(x){return x.h}).join("")+'</div>'};
 return '<div class="cpk2">'+col(IT.slice(0,b))+col(IT.slice(b))+'</div>'}
 /* 選択中の項目が見えるようにスクロール(2列のときは、その列の中で) */
-function pkScrollIn(l){l.scrollTop=0;Array.prototype.forEach.call(l.querySelectorAll(".cpkc"),function(c){c.scrollTop=0});
-var cur=l.querySelector('.cpki[aria-current="true"]');if(!cur)return;var box=cur.closest(".cpkc")||l;
-var d=cur.getBoundingClientRect().top-box.getBoundingClientRect().top;box.scrollTop=Math.max(0,d-box.clientHeight/2+cur.offsetHeight/2)}
+function pkScrollIn(l){l.scrollTop=0;var B=l.querySelectorAll(".cpkc");B=B.length?Array.prototype.slice.call(B):[l];
+B.forEach(function(box){box.scrollTop=0;var cur=box.querySelector('.cpki[aria-current="true"]');if(!cur)return;
+var d=cur.getBoundingClientRect().top-box.getBoundingClientRect().top;box.scrollTop=Math.max(0,d-box.clientHeight/2+cur.offsetHeight/2)})}
+/* ケーブルのサイズ: 心数がいくつもある種類は「左で太さ → 右で心数」。心数がないもの(IVなど)は左右2列 */
+function pkGroups(t){var G=[],ix={};(CAB[t]||[]).forEach(function(c){var k=c[0];if(!(k in ix)){ix[k]=G.length;G.push({k:k,L:[]})}G[ix[k]].L.push(c)});return G}
+function pkCItem(c,P,short){return pkItem("s:"+cabKey(c),short?(c[1]||c[0]):c[0]+(c[1]?"-"+c[1]:""),isFlat(c)?c[2]+"×"+c[3]+"mm":"φ"+c[2]+"mm",P.s===cabKey(c))}
+function pkSizeHTML(P){var G=pkGroups(P.t);
+if(!G.some(function(g){return g.L.length>1}))return pkSplit((CAB[P.t]||[]).map(function(c){return {k:c[0],h:pkCItem(c,P)}}));
+if(!P.sg||!G.some(function(g){return g.k===P.sg})){P.sg=G[0].k;G.forEach(function(g){if(g.L.some(function(c){return cabKey(c)===P.s}))P.sg=g.k})}
+return '<div class="cpk2 md"><div class="cpkc cpkm"><p class="cpkch">太さ</p>'+G.map(function(g){var on=g.k===P.sg,has=g.L.some(function(c){return cabKey(c)===P.s});
+return '<button type="button" class="cpki'+(has?' has':'')+'" data-pg="'+esc(g.k)+'" aria-current="'+on+'"><span>'+esc(g.k)+'<small>'+(g.L.length>1?g.L.length+"種":esc(g.L[0][1]||""))+'</small></span></button>'}).join("")+
+'</div><div class="cpkc cpkd">'+pkDetail(P,G)+'</div></div>'}
+function pkDetail(P,G){var g=(G||pkGroups(P.t)).filter(function(x){return x.k===P.sg})[0];if(!g)return "";
+return '<p class="cpkch">'+esc(g.k)+' の心数</p>'+g.L.map(function(c){return pkCItem(c,P,true)}).join("")}
 function pkScroll(){if(PKS&&PKS.st<2)pkScrollIn($("cpkL"))}
 function pkClose(){var el=$("cpk");if(!el||el.hidden)return;el.classList.remove("on");document.documentElement.classList.remove("cpkon");var bk=PKS&&PKS.back;PKS=null;setTimeout(function(){el.hidden=true},rmotion()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
 function pkDone(){var P=PKS,r=rowById(P.rid);if(!r){pkClose();return}
