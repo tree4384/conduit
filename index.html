@@ -768,6 +768,20 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .inf[aria-expanded="true"]{background:var(--head);color:var(--acc)}
 .c15 small{flex-basis:100%;font-size:.76rem;color:var(--sub);line-height:1.5;padding:8px 10px;background:var(--bg);border-radius:8px}
 .c15 small[hidden]{display:none}
+/* 2026-12 件名などを計算書の欄の中へ */
+.pjbox{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pjbox>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;min-height:2.75rem}
+.pjbox>summary::-webkit-details-marker{display:none}
+.pjbt{font-weight:700;font-size:.88rem;flex:none;color:var(--ink)}
+.pjsum{flex:1;min-width:0;font-size:.8rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.pjsum.emp{color:var(--acc)}
+.pjbox>summary svg{flex:none;width:18px;height:18px;color:var(--sub);transition:transform .15s}
+.pjbox[open]>summary svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.pjbox>summary svg{transition:none}}
+.pjbox .pjnote{margin:0 12px 8px}
+.pjbox .pjcard{margin:0 10px 10px}
+.pjbox .pjgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pjbox .pjn,.pjbox .pjcard .f:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -786,16 +800,6 @@ html.cpkon,html.cpkon body{overflow:hidden}
 <main>
 <header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">配管区画選定</h1>
 <p class="lead">配管ごとにケーブルと本数を入れて「計算する」を押すと、管種ごとの太さと占積率が出ます。断面図と選定書(PDF・Excel)、断面図のDXFも作れます。</p></header>
-<section class="card pjcard">
-<div class="pjgrid">
-<div class="f pjn"><label for="pjName">件名(建物名称)</label><input id="pjName" placeholder="例: ○○ビル新築工事"></div>
-<div class="f"><label for="pjDate">作成日</label><input id="pjDate" placeholder="空欄で今日"></div>
-<div class="f"><label for="pjCo">会社名</label><input id="pjCo"></div>
-<div class="f"><label for="pjBy">担当者</label><input id="pjBy"></div>
-<div class="f"><label for="ppr">PDFの用紙</label><select id="ppr"><option value="a4">A4 横</option><option value="a3">A3 横</option></select></div>
-<div class="f"><label for="pera">日付の書き方</label><select id="pera"><option value="w">和暦(令和)</option><option value="s">西暦</option></select></div>
-</div>
-</section>
 <div class="mtab" id="mtab" role="group" aria-label="選定の種類"><button type="button" data-m="c" aria-pressed="true">電線管選定</button><button type="button" data-m="k" aria-pressed="false">区画貫通選定</button></div>
 <div class="klbar konly"><button type="button" class="klb" data-klopen><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h9.5a2 2 0 0 1 2 2V17H6a2 2 0 0 1-2-2z"/><path d="M4 15a2 2 0 0 1 2-2h9.5M7.5 7h5M7.5 10h3"/></svg>工法一覧</button></div>
 <div class="layout"><div class="colL">
@@ -858,6 +862,16 @@ html.cpkon,html.cpkon body{overflow:hidden}
 <details class="card rcard outc" id="outC" open>
 <summary><h2><span id="ttl">電線管選定書</span>(PDF・Excel)</h2></summary>
 <div class="outset"><div class="f ttl"><label for="pjTitle">題名(タップで編集できます)</label><input id="pjTitle" placeholder="電線管選定書" autocomplete="off"></div><div class="f"><label for="outFont">出力のフォント(PDF・Excel)</label><select id="outFont" class="outfsel"></select></div></div>
+<details class="pjbox" id="pjbox"><summary><span class="pjbt">計算書に載せる情報</span><span class="pjsum" id="pjSum"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><p class="note pjnote">件名・作成日・会社名・担当者は、PDF・Excelの計算書の上の欄に載ります。</p><div class="pjcard">
+<div class="pjgrid">
+<div class="f pjn"><label for="pjName">件名(建物名称)</label><input id="pjName" placeholder="例: ○○ビル新築工事"></div>
+<div class="f"><label for="pjDate">作成日</label><input id="pjDate" placeholder="空欄で今日"></div>
+<div class="f"><label for="pjCo">会社名</label><input id="pjCo"></div>
+<div class="f"><label for="pjBy">担当者</label><input id="pjBy"></div>
+<div class="f"><label for="ppr">PDFの用紙</label><select id="ppr"><option value="a4">A4 横</option><option value="a3">A3 横</option></select></div>
+<div class="f"><label for="pera">日付の書き方</label><select id="pera"><option value="w">和暦(令和)</option><option value="s">西暦</option></select></div>
+</div>
+</div></details>
 <div class="pvbar">
 <span class="pvbtns"><button type="button" class="btn pri" id="pdf">PDFを保存</button><button type="button" class="btn" id="xlsx">Excelで保存</button><button type="button" class="btn" id="dxf">DXFで保存</button><button type="button" class="btn" id="zoom">拡大して見る</button></span>
 </div>
@@ -2313,6 +2327,12 @@ var ttT=0;
 $("pjTitle").addEventListener("input",function(){setTitle($("pjTitle").value);$("ttl").textContent=docTitle();save();clearTimeout(ttT);ttT=setTimeout(renderPreview,250)});
 $("pjTitle").addEventListener("change",function(){if(!$("pjTitle").value.trim()){setTitle("");$("pjTitle").value=docTitle();save();renderPreview()}});
 function syncPJ(){$("pjTitle").value=docTitle();$("ttl").textContent=docTitle();PJF.forEach(function(p){$(p[0]).value=PJ[p[1]]||""});$("ppr").value=PAPER[PJ.ppr]?PJ.ppr:"a4";$("pera").value=PJ.era==="s"?"s":"w";$("pfig").checked=PJ.figs!==false;renderCP();renderRef()}
+/* 件名・作成日などは、計算書(PDF・Excel)の欄の中に置く。たたんだときは中身を短く出す */
+function pjSumUpd(){var el=$("pjSum");if(!el)return;var a=[];["pjName","pjCo","pjBy"].forEach(function(id){var v=$(id).value.trim();if(v)a.push(v)});
+el.textContent=a.length?a.join(" ・ "):"件名など未入力";el.classList.toggle("emp",!$("pjName").value.trim())}
+$("pjbox").addEventListener("input",pjSumUpd);$("pjbox").addEventListener("change",pjSumUpd);
+var _syncPJ=syncPJ;syncPJ=function(){_syncPJ.apply(this,arguments);pjSumUpd()};
+window.addEventListener("load",pjSumUpd);
 $("pfig").addEventListener("change",function(){PJ.figs=$("pfig").checked;save();renderPreview()});
 
 /* 電線管の内径と許容断面積の表 */
