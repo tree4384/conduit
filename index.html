@@ -706,6 +706,14 @@ body.km .conly{display:none!important}
 .itx.emp .itl{color:var(--acc);font-weight:700}
 .itn{height:2.75rem;font:inherit;font-size:.95rem;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
 .itn.emp{color:var(--acc);font-size:.85rem}
+/* 区画貫通の条件・処理方法のボタン */
+.kzx,.kmx{width:100%;margin-top:10px}
+.kmx .nml small{order:-1}
+.kzg{margin-top:10px}
+.kmbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.kmbar .inf{margin-left:auto}
+.kmd[hidden]{display:none}
+.gpn{margin:4px 12px;font-size:.8rem;color:var(--sub)}
 /* 横に並べた「選定の条件・並べる管種・メモ」 */
 .opt{margin-top:20px}
 .optb{display:grid;gap:6px}
@@ -2212,18 +2220,55 @@ return '<select data-f="mt" aria-label="処理方法">'+opt("AUTO","おまかせ
 (cur&&isMK(cur)&&(!kmFits(r,cur)||!kmUse(cur))?'<optgroup label="'+(!kmUse(cur)?KM_STT[cur.st]+'(候補に出さない)':'区画・開口・スリーブに合わない')+'">'+opt(cur.k,cur.pr+" "+cur.no,r.mt)+'</optgroup>':'')+
 '<optgroup label="登録した認定工法">'+(u.length?u.map(function(m){return opt(m.k,kmName(m),r.mt)}).join(""):'<option disabled>(上の「工法を追加」で登録)</option>')+'</optgroup>'+(cur||r.mt==="AUTO"?'':opt(r.mt,"(消えた処理方法)",r.mt))+'</select>'}
 function kSecHTML(r){var m=kmFind(r.mt),R=r.sh==="r";
-return '<div class="sec"><h3>区画と処理方法</h3><div class="g2"><div class="f"><label>区画</label><select data-f="kz">'+KM_KZ.map(function(x){return opt(x[0],x[1],r.kz)}).join("")+'</select></div>'+
-'<div class="f"><label>区画の厚さ(mm)</label><input data-f="kt" type="text" inputmode="decimal" value="'+esc(r.kt)+'" placeholder="例: 150" autocomplete="off"></div>'+
-'<div class="f"><label>耐火時間</label><select data-f="fr">'+KM_FR.map(function(x){return opt(x[0],x[1],r.fr)}).join("")+'</select></div>'+
-'<div class="f"><label>開口の形</label><select data-f="sh">'+KM_SH.map(function(x){return opt(x[0],x[1],R?"r":"c")}).join("")+'</select></div>'+
+/* 区画・耐火時間・開口の形・スリーブは1つのボタンにまとめて、押すと下から 区画 → 耐火時間 → 開口の形 → スリーブ と続けて選ぶ */
+var slL=(KSL_SEL.filter(function(x){return x[0]===(r.sl||"")})[0]||KSL_SEL[0])[1].replace(/\(.*\)$/,"");
+return '<div class="sec"><h3>区画と処理方法</h3>'+
+'<button type="button" class="nmx kzx" data-act="kzp" aria-label="区画・耐火時間・開口の形・スリーブを選ぶ"><span class="nml"><b>'+esc(kzText(r.kz))+' ・ '+esc(kfrText(r.fr))+'</b><small>'+(R?'角穴':'丸穴 ・ スリーブ: '+esc(slL))+'</small></span>'+TX_CHR+'</button>'+
+'<div class="g2 kzg"><div class="f"><label>区画の厚さ(mm)</label><input data-f="kt" type="text" inputmode="decimal" value="'+esc(r.kt)+'" placeholder="例: 150" autocomplete="off"></div>'+
 (R?'<div class="f"><label>開口の幅(mm)</label><input data-f="rw" type="text" inputmode="decimal" value="'+esc(r.rw)+'" placeholder="例: 400" autocomplete="off"></div>'+
 '<div class="f"><label>開口の高さ(mm)</label><input data-f="rh" type="text" inputmode="decimal" value="'+esc(r.rh)+'" placeholder="空欄なら必要な高さを計算" autocomplete="off"></div>':'')+'</div>'+
-(R?'':'<div class="f" style="margin-top:8px"><label>使用するスリーブ</label><select data-f="sl" aria-label="使用するスリーブ">'+KSL_SEL.map(function(x){return opt(x[0],x[1],r.sl||"")}).join("")+'</select></div>')+
-'<div class="f" style="margin-top:8px"><label>処理方法</label>'+kmSelHTML(r)+'</div>'+
-'<p class="kmd">'+kmdHTML(r)+'</p></div>'}
-function kmdHTML(r){var m=kmFind(r.mt);
-return (r.mt==="AUTO"?'通す物・区画・厚さ・開口の形から、使える処理方法を自動で選びます(金属管・告示1422号 → メーカーの認定工法で開口が一番小さいもの → 運用指針 → 鋼製スリーブ1m の順)。スリーブは、選んだ工法の認定で使えるもの(穴のみ・鋼製・塩ビ)を結果に出します'+(r.sh!=="r"&&r.sl?'(「使用するスリーブ」で'+KSL_U[r.sl]+'に決めているので、それが使える工法だけ)':'')+'。結果の候補から別の工法に決めることもできます':(m?esc(kmDesc(m))+kmStTag(m):'処理方法が見つかりません。選び直してください'))+
-'<span class="kma">'+(m?kmPgLink(m):'')+'<button type="button" class="pgb sub" data-klopen>この区画の工法一覧</button></span>'}
+'<button type="button" class="nmx kmx" data-act="kmp" aria-label="処理方法を選ぶ"><span class="nml"><small>処理方法</small><b>'+esc(kmLbl(r))+'</b></span>'+TX_CHR+'</button>'+
+'<div class="kmbar">'+(m?kmPgLink(m):'')+'<button type="button" class="pgb sub" data-klopen>この区画の工法一覧</button><button type="button" class="inf" data-act="kmdi" aria-expanded="false" aria-label="処理方法の説明">i</button></div>'+
+'<p class="kmd" hidden>'+kmdTxt(r)+'</p></div>'}
+function kmLbl(r){if(r.mt==="AUTO")return "おまかせ(使える工法を自動で提案)";var m=kmFind(r.mt);if(!m)return "(消えた処理方法)";return isMK(m)?m.pr+" "+m.no:kmName(m)}
+/* 処理方法の選択肢は、いままでのプルダウンと同じものを並べる */
+function kmGroups(r){var t=document.createElement("div");t.innerHTML=kmSelHTML(r);var sel=t.firstChild,G=[],top=[];
+Array.prototype.forEach.call(sel.children,function(c){if(c.tagName==="OPTGROUP"){var it=[];Array.prototype.forEach.call(c.children,function(o){it.push([o.value,o.textContent,"",o.disabled])});G.push({g:c.label,it:it})}else top.push([c.value,c.textContent,"",c.disabled])});
+if(top.length)G.unshift({g:"",it:top});return G}
+function kzPick(r,card){var KZ=function(v){return kzText(v)};
+gpOpen({names:["区画","耐火時間","開口の形","スリーブ"],vals:[r.kz||"w",String(r.fr||"1"),r.sh==="r"?"r":"c",r.sl||""],
+count:function(v){return v[2]==="r"?3:4},title:["区画を選ぶ","耐火時間を選ぶ","開口の形を選ぶ","使用するスリーブ"],
+crumb:function(k,v){return k===0?KZ(v):k===1?kfrText(v):k===2?(v==="r"?"角穴":"丸穴"):(KSL_SEL.filter(function(x){return x[0]===v})[0]||KSL_SEL[0])[1].replace(/\(.*\)$/,"")},
+sub:function(k,v){return k===0?"":[KZ(v[0]),k>1?kfrText(v[1]):"",k>2?(v[2]==="r"?"角穴":"丸穴"):""].filter(Boolean).join(" ・ ")},
+list:function(k){return [{g:"",it:(k===0?KM_KZ:k===1?KM_FR:k===2?KM_SH:KSL_SEL).map(function(x){return [x[0],x[1],""]})}]},
+done:function(v){r.kz=v[0];r.fr=v[1];r.sh=v[2];if(v[2]!=="r")r.sl=v[3];rerenderCard(r);mark();save()}})}
+function kmPick(r){gpOpen({names:["処理方法"],vals:[r.mt||"AUTO"],title:["処理方法を選ぶ"],sub:function(){return kzText(r.kz)+" ・ "+kfrText(r.fr)+" ・ "+(r.sh==="r"?"角穴":"丸穴")},
+crumb:function(k,v){return kmLbl({mt:v})},list:function(){return kmGroups(r)},done:function(v){r.mt=v[0];rerenderCard(r);mark();save()}})}
+/* ===== 下から出る選択画面(何段かを続けて選ぶ。区画貫通の条件・処理方法用) ===== */
+var GPS=null;
+function gpOpen(cfg){GPS=cfg;cfg.st=0;cfg.has=cfg.vals.map(function(){return true});cfg.back=document.activeElement;
+var el=$("cgp");if(!el){el=document.createElement("div");el.id="cgp";el.className="cpk";el.hidden=true;
+el.innerHTML='<div class="cpkbg" data-gpx></div><div class="cpks" role="dialog" aria-modal="true" aria-labelledby="cgpT" tabindex="-1"><div class="cpkh"><button type="button" class="cpkb" data-gpb aria-label="戻る">'+TX_BK+'</button><div class="cpkt"><b id="cgpT"></b><span id="cgpS"></span></div><button type="button" class="cpkb" data-gpx aria-label="閉じる">'+TX_X+'</button></div><div class="cpkst" id="cgpSt"></div><div class="cpkl" id="cgpL"></div></div>';
+document.body.appendChild(el);
+el.addEventListener("click",function(e){var P=GPS;if(!P)return;if(e.target.closest("[data-gpx]")){gpClose();return}
+if(e.target.closest("[data-gpb]")){if(P.st>0){P.st--;gpRender()}else gpClose();return}
+var j=e.target.closest("[data-gj]");if(j&&!j.disabled){P.st=+j.getAttribute("data-gj");gpRender();return}
+var b=e.target.closest("[data-gv]");if(!b||b.disabled)return;P.vals[P.st]=b.getAttribute("data-gv");P.has[P.st]=true;
+var n=P.count?P.count(P.vals):P.names.length;if(P.st<n-1){P.st++;gpRender()}else{var d=P.done,v=P.vals.slice();gpClose();d(v)}});
+el.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();gpClose()}})}
+gpRender();el.hidden=false;pkScrollIn($("cgpL"));document.documentElement.classList.add("cpkon");requestAnimationFrame(function(){el.classList.add("on");el.querySelector(".cpks").focus({preventScroll:true})})}
+function gpRender(){var P=GPS,k=P.st,n=P.count?P.count(P.vals):P.names.length,cur=P.vals[k],h="";
+var CK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
+P.list(k,P.vals).forEach(function(g){if(g.g)h+='<p class="cpkg">'+esc(g.g)+'</p>';h+='<div class="cpkls">'+(g.it.length?g.it.map(function(x){var on=String(x[0])===String(cur)&&!x[3];
+return x[3]?'<p class="gpn">'+esc(x[1])+'</p>':'<button type="button" class="cpki" data-gv="'+esc(x[0])+'"'+(on?' aria-current="true"':'')+'><span>'+esc(x[1])+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</span>'+(on?CK:'')+'</button>'}).join(""):'')+'</div>'});
+$("cgpT").textContent=P.title[k];$("cgpS").textContent=P.sub?P.sub(k,P.vals):"";
+var st=$("cgpSt");st.hidden=n<2;st.style.gridTemplateColumns="repeat("+n+",minmax(0,1fr))";
+st.innerHTML=P.names.slice(0,n).map(function(x,j){return '<button type="button" data-gj="'+j+'"'+(j===k?' aria-current="step"':'')+'><small>'+x+'</small><span>'+esc(P.crumb(j,P.vals[j],P.vals))+'</span></button>'}).join("");
+$("cgpL").innerHTML=h;pkScrollIn($("cgpL"))}
+function gpClose(){var el=$("cgp");if(!el||el.hidden)return;el.classList.remove("on");document.documentElement.classList.remove("cpkon");var bk=GPS&&GPS.back;GPS=null;setTimeout(function(){el.hidden=true},rmotion()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
+function kmdTxt(r){var m=kmFind(r.mt);
+return (r.mt==="AUTO"?'通す物・区画・厚さ・開口の形から、使える処理方法を自動で選びます(金属管・告示1422号 → メーカーの認定工法で開口が一番小さいもの → 運用指針 → 鋼製スリーブ1m の順)。スリーブは、選んだ工法の認定で使えるもの(穴のみ・鋼製・塩ビ)を結果に出します'+(r.sh!=="r"&&r.sl?'(「使用するスリーブ」で'+KSL_U[r.sl]+'に決めているので、それが使える工法だけ)':'')+'。結果の候補から別の工法に決めることもできます':(m?esc(kmDesc(m))+kmStTag(m):'処理方法が見つかりません。選び直してください'))}
+function kmdHTML(r){var m=kmFind(r.mt);return kmdTxt(r)+'<span class="kma">'+(m?kmPgLink(m):'')+'<button type="button" class="pgb sub" data-klopen>この区画の工法一覧</button></span>'}
 function rowHTML(r,pos){var K=!!r.kk;
 return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
 '<div class="rh">'+nmxHTML(r.name,r.sec,K?'貫通番号':'配管番号',K?'場所':'区間・用途')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
@@ -2438,6 +2483,9 @@ closeMenus();
 if(act==="tx"){nameEdit(r);return}
 if(act==="rtmadd"){r.rt="m";rerenderCard(r);var mi=$("rows").querySelector('.rc[data-id="'+r.id+'"] [data-f="rtm"]');if(mi)mi.focus();mark();save();return}
 if(act==="rtmx"){r.rt="32";r.rtm="";if(r.ft>1)r.ft=0;rerenderCard(r);mark();save();return}
+if(act==="kzp"){kzPick(r,card);return}
+if(act==="kmp"){kmPick(r);return}
+if(act==="kmdi"){var kd=card.querySelector(".kmd"),o2=kd.hidden;kd.hidden=!o2;b.setAttribute("aria-expanded",String(o2));return}
 if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="pksec"){pkSecSet(!PKSEC);if(PKSEC)revealTop(b);return}
 if(act==="cdsec"){cdSecSet(!CDSEC);if(CDSEC)revealTop(b);return}
@@ -2522,7 +2570,7 @@ f("pmax","管の最大外径(mm)","空欄なら見ない",1)+f("cmax","ケーブ
 '<div class="f" style="margin-top:6px"><label>施工の条件メモ</label><input data-km="'+i+'" data-kf="memo" value="'+esc(m.memo)+'" placeholder="例: 両面に耐火パテ厚さ○mm" autocomplete="off"></div></div>'}
 function renderKMRef(){if(typeof KL!=="undefined"&&KL)KL.refresh()}
 function renderKM(){renderKMRef();var el=$("kmList");if(!el)return;var L=PJ.km||[];el.innerHTML=L.length?L.map(kmItemHTML).join(""):'<p class="note">まだ登録していません</p>'}
-function kmChanged(){save();var keep=CUR_I;Array.prototype.forEach.call($("rows").querySelectorAll(".rc"),function(c){var r=rowById(c.getAttribute("data-id"));if(r&&r.kk){var sel=c.querySelector('[data-f="mt"]');if(sel){var t=document.createElement("div");t.innerHTML=kmSelHTML(r);sel.replaceWith(t.firstChild)}var d=c.querySelector(".kmd");if(d)d.innerHTML=kmdHTML(r);c.querySelector(".sum").innerHTML=sumText(r,rows.indexOf(r))}});mark()}
+function kmChanged(){save();var keep=CUR_I;Array.prototype.forEach.call($("rows").querySelectorAll(".rc"),function(c){var r=rowById(c.getAttribute("data-id"));if(r&&r.kk)rerenderCard(r)});mark()}
 $("kmList").addEventListener("input",function(e){var t=e.target,i=t.getAttribute("data-km");if(i==null)return;var m=(PJ.km||[])[+i];if(!m)return;var k=t.getAttribute("data-kf");
 m[k]=t.type==="checkbox"?t.checked:t.value;if(k==="name"||k==="no"){var h=t.closest(".kmi").querySelector(".kmh b");if(h)h.textContent=kmName(m)}kmChanged()});
 $("kmList").addEventListener("change",function(e){var t=e.target;if(t.tagName!=="SELECT"&&t.type!=="checkbox")return;var i=t.getAttribute("data-km");if(i==null)return;var m=(PJ.km||[])[+i];if(!m)return;m[t.getAttribute("data-kf")]=t.type==="checkbox"?t.checked:t.value;kmChanged()});
