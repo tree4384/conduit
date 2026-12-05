@@ -198,6 +198,9 @@ td.ng{font-weight:700}
 #rt .ck thead th{font-size:.72rem;font-weight:600;color:var(--sub);background:var(--head);border-bottom:1px solid var(--line)}
 #rt .ck .n{text-align:right;white-space:nowrap}
 #rt .ck td{font-size:.9rem;background:var(--card)}
+.ck .cka{display:block;font-size:.68rem;color:var(--sub);font-weight:400}
+.ck tfoot td{font-size:.85rem;background:var(--head);border-top:1px solid var(--line);color:var(--ink)}
+.ck tfoot td:first-child{font-weight:700;color:var(--sub)}
 .rbs{text-align:right;font-size:.8rem;line-height:1.45;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rbs b{font-size:1rem}
 .rbe{margin:0;font-size:.85rem}
@@ -1525,9 +1528,11 @@ function memoOf(o){var m=[];if(o.err)m.push(o.err);m=m.concat(o.warn||[],o.notes
 function rowLabel(r,i){return r.name||((r.kk?"貫通":"配管")+(i+1))}
 function tl(a){return a.map(function(x){return String(x==null?"":x).replace(/[\t\r\n]/g," ")}).join("\t")}
 /* 計算結果の表の上に出すケーブルの一覧(種別・サイズ・外径・本数) */
-function cabTable(o){return '<div class="ckw"><table class="ck"><thead><tr><th>'+(o.r.kk?'通す物':'ケーブル')+'</th><th>サイズ</th><th class="n">外径(mm)</th><th class="n">本数</th></tr></thead><tbody>'+
+function cabTable(o){return '<div class="ckw"><table class="ck"><thead><tr><th>'+(o.r.kk?'通す物':'ケーブル')+'</th><th>サイズ</th><th class="n">外径<br>(mm)</th><th class="n">本数</th><th class="n">断面積<br>(mm²)</th></tr></thead><tbody>'+
 o.its.map(function(x){var L=String(x.lbl),k=L.indexOf(" "),ty=x.cty!=null?x.cty:k>0?L.slice(0,k):L,sz=x.csz!=null?x.csz:k>0?L.slice(k+1):"-";
-return '<tr><td><b>'+esc(ty)+'</b></td><td>'+esc(sz)+'</td><td class="n">'+esc(x.odT)+'</td><td class="n"><b>'+x.n+'</b>本</td></tr>'}).join("")+'</tbody></table></div>'}
+return '<tr><td><b>'+esc(ty)+'</b></td><td>'+esc(sz)+'</td><td class="n">'+esc(x.odT)+'</td><td class="n"><b>'+x.n+'</b>本</td><td class="n"><b>'+f1(x.sub)+'</b>'+(x.n>1?'<span class="cka">1本 '+f1(x.a1)+'</span>':'')+'</td></tr>'}).join("")+'</tbody>'+
+/* ケーブルの断面積(1本ぶん × 本数)と、その合計 */
+(o.its.length>1&&o.total!=null?'<tfoot><tr><td colspan="3">合計</td><td class="n"><b>'+o.cnt+'</b>本</td><td class="n"><b>'+f1(o.total)+'</b></td></tr></tfoot>':'')+'</table></div>'}
 /* バーの全長 = 管の内断面積(100%)。塗りがケーブルの占める割合、縦線が基準 */
 function fillBar(q,rt){var w=Math.min(100,q.fill);return '<span class="fb" style="--rt:'+rt+'%" aria-hidden="true"><i style="width:'+w.toFixed(1)+'%"></i></span>'}
 function kWhyAll(o,q){return (o.kw||[]).concat(q&&q.kw?q.kw:[])}
