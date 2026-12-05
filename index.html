@@ -706,6 +706,26 @@ body.km .conly{display:none!important}
 .itx.emp .itl{color:var(--acc);font-weight:700}
 .itn{height:2.75rem;font:inherit;font-size:.95rem;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
 .itn.emp{color:var(--acc);font-size:.85rem}
+/* 番号・区間のボタンと、文字を入れる画面 */
+.nmx{display:flex;align-items:center;gap:8px;min-width:0;min-height:3.1rem;padding:6px 12px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.nml{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.nml b{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nml small{font-size:.8rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nml .ph{font-style:normal;font-weight:600;color:var(--sub);opacity:.75}
+.nmx .chr{flex:none;width:16px;height:16px;color:var(--sub)}
+.ctx .cpks{max-height:calc(100% - 8px)}
+.ctxb{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;padding:12px 14px 12px}
+.ctxi{position:relative;flex:none}
+.ctxi input{width:100%;height:3.1rem;font-size:18px!important;padding:0 2.8rem 0 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);box-sizing:border-box}
+.ctxc{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:1.9rem;height:1.9rem;border:0;border-radius:50%;background:var(--line);color:var(--sub);display:grid;place-items:center;cursor:pointer;padding:0}
+.ctxc svg{width:14px;height:14px}
+.ctxc[hidden]{display:none}
+.ctxl{padding:2px 0 8px;flex:1 1 auto;min-height:0}
+.ctxch{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px}
+.ctxp{font:inherit;font-size:.92rem;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctxp:active{background:var(--head)}
+.ctxp.arr{font-weight:700;color:var(--acc);min-width:3.2rem}
+.ctxok{width:100%;height:3rem;margin-top:6px;flex:none}
 .cpk{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;justify-content:flex-end}
 .cpk[hidden]{display:none}
 .cpkbg{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
@@ -2048,7 +2068,7 @@ if(o.its.length){a.push(esc(o.its[0].lbl)+" ×"+o.its[0].n+(o.its.length>1?" ほ
 else a.push(r.kk?"通す物未入力":"ケーブル未入力");
 if(r.kk){var mm=kmFind(r.mt);a.unshift(kzText(r.kz)+" "+kfrText(r.fr)+(r.sh==="r"?" 角穴":"")+" ・ "+esc(r.mt==="AUTO"?"おまかせ":mm?(isMK(mm)?mm.pr:kmName(mm)):"処理方法なし"))}
 if(o.total!=null)a.push('断面積計 <b>'+f1(o.total)+'</b> mm²('+rtText(o)+')');
-return (r.sec?esc(r.sec)+" ・ ":"")+a.join(" ・ ")}
+return a.join(" ・ ")}
 /* 管種のまとまり(d: 電線管、o: その他の配管)ごとの一括チェック */
 function pkGrp(g,r){return (g==="o"?PK_OTH:PK_DEF).filter(function(K){return pkModeOK(K,r)})}
 function pkAllOn(r,g){var a=shownPK(r),L=pkGrp(g,r);return L.length>0&&L.every(function(K){return a.indexOf(K)>=0})}
@@ -2102,9 +2122,8 @@ return (r.mt==="AUTO"?'通す物・区画・厚さ・開口の形から、使え
 '<span class="kma">'+(m?kmPgLink(m):'')+'<button type="button" class="pgb sub" data-klopen>この区画の工法一覧</button></span>'}
 function rowHTML(r,pos){var K=!!r.kk;
 return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
-'<div class="rh"><input data-f="name" value="'+esc(r.name)+'" placeholder="'+(K?'貫通番号(例: K-1)':'配管番号(例: P-1)')+'" aria-label="'+(K?'貫通番号':'配管番号')+'"><div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
+'<div class="rh">'+nmxHTML(r.name,r.sec,K?'貫通番号':'配管番号',K?'場所':'区間・用途')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
 '<button type="button" class="sum" data-act="open">'+sumText(r,pos-1)+'</button><div class="cbody">'+
-'<div class="g2" style="grid-template-columns:1fr"><div class="f"><label>'+(K?'場所':'区間・用途')+'</label><input data-f="sec" value="'+esc(r.sec)+'" placeholder="'+(K?'例: 3F EPS 床':'例: 計装盤 → FT-101')+'"></div></div>'+
 (K?kSecHTML(r):'')+
 '<div class="sec"><h3 class="shd"><span>'+(K?'通す物(ケーブル・電線管)':'ケーブル')+'</span><span class="isum">'+isumHTML(r)+'</span></h3>'+
 '<div class="it ith" aria-hidden="true"><span>種類</span><span>サイズ</span><span>本数</span><span></span></div>'+
@@ -2215,6 +2234,66 @@ pkClose();rerenderCard(r);mark();save();
 var card=$("rows").querySelector('.rc[data-id="'+r.id+'"]');if(!card)return;
 var f=P.t==="other"?card.querySelector('[data-i="'+i+'"][data-g="ty"]'):card.querySelectorAll('.it')[i];if(f&&f.focus)f.focus({preventScroll:true});
 if(P.t!=="other"&&f){f.classList.add("flash");setTimeout(function(){f.classList.remove("flash")},700)}}
+/* ===== 文字を入れる画面(番号 → 区間・名称)。ケーブルの選択画面と同じ見た目で、候補をタップしても入れられる ===== */
+var TXS=null;
+var TX_BK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>',TX_X='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+function txRM(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function txOpen(cfg){TXS=cfg;cfg.st=cfg.st||0;cfg.back=document.activeElement;
+var el=$("ctx");if(!el){el=document.createElement("div");el.id="ctx";el.className="cpk ctx";el.hidden=true;
+el.innerHTML='<div class="cpkbg" data-txx></div><div class="cpks" role="dialog" aria-modal="true" aria-labelledby="ctxT"><div class="cpkh"><button type="button" class="cpkb" data-txb aria-label="戻る">'+TX_BK+'</button><div class="cpkt"><b id="ctxT"></b><span id="ctxS"></span></div><button type="button" class="cpkb" data-txx aria-label="閉じる(変更しない)">'+TX_X+'</button></div><div class="cpkst" id="ctxSt"></div>'+
+'<div class="ctxb"><div class="ctxi"><input id="ctxIn" type="text" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" class="ctxc" data-txc aria-label="消す" hidden>'+TX_X+'</button></div><div class="cpkl ctxl" id="ctxL"></div><button type="button" class="btn pri ctxok" data-txok></button></div></div>';
+document.body.appendChild(el);
+el.addEventListener("click",function(e){var P=TXS;if(!P)return;var inp=$("ctxIn");
+if(e.target.closest("[data-txx]")){txClose();return}
+if(e.target.closest("[data-txb]")){P.vals[P.st]=inp.value;if(P.st>0){P.st--;txRender(true)}else txClose();return}
+if(e.target.closest("[data-txc]")){inp.value="";inp.focus();txSync();return}
+var j=e.target.closest("[data-tj]");if(j){P.vals[P.st]=inp.value;P.st=+j.getAttribute("data-tj");txRender(true);return}
+var c=e.target.closest("[data-tv]");if(c){var v=c.getAttribute("data-tv"),m=c.getAttribute("data-tm"),cur=inp.value.replace(/\s+$/,"");
+if(m==="arr")inp.value=cur+(cur?" ":"")+"→ ";
+else if(m==="ins")inp.value=!cur?v+" → ":(/→$/.test(cur)?cur+" "+v:cur+" → "+v);
+else{inp.value=v;txNext();return}
+inp.focus();txSync();return}
+if(e.target.closest("[data-txok]"))txNext()});
+$("ctxIn").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();txNext()}else if(e.key==="Escape"){e.preventDefault();txClose()}});
+$("ctxIn").addEventListener("input",txSync)}
+el.hidden=false;document.documentElement.classList.add("cpkon");txRender(true);txFit();
+if(window.visualViewport){visualViewport.addEventListener("resize",txFit);visualViewport.addEventListener("scroll",txFit)}
+requestAnimationFrame(function(){el.classList.add("on")})}
+/* iPhoneでキーボードが出ても、画面が隠れないように見えている範囲に合わせる */
+function txFit(){var el=$("ctx"),v=window.visualViewport;if(!el||el.hidden||!v)return;el.style.top=v.offsetTop+"px";el.style.height=v.height+"px";el.style.bottom="auto"}
+function txRender(focus){var P=TXS,k=P.st,inp=$("ctxIn"),last=k===P.names.length-1;
+$("ctxT").textContent=P.names[k];$("ctxS").textContent=P.sub?P.sub(k,P.vals):"";
+var st=$("ctxSt");st.style.gridTemplateColumns="repeat("+P.names.length+",minmax(0,1fr))";
+st.innerHTML=P.names.map(function(x,j){var v=j===k?"入力中":String(P.vals[j]||"").trim();return '<button type="button" data-tj="'+j+'"'+(j===k?' aria-current="step"':'')+'><small>'+esc(x)+'</small><span>'+(esc(v)||"-")+'</span></button>'}).join("");
+inp.value=P.vals[k]||"";inp.placeholder=P.ph[k]||"";inp.setAttribute("aria-label",P.names[k]);inp.setAttribute("enterkeyhint",last?"done":"next");
+var ok=document.querySelector("#ctx [data-txok]");ok.textContent=last?"決定":"次へ";
+txSync();if(focus){inp.focus({preventScroll:true});try{var n=inp.value.length;inp.setSelectionRange(n,n)}catch(e){}}}
+function txSync(){var P=TXS;if(!P)return;var inp=$("ctxIn");document.querySelector("#ctx [data-txc]").hidden=!inp.value;
+var G=P.sug(P.st,P.vals,inp.value.trim()),h="";
+G.forEach(function(g){if(!g.it.length)return;h+='<p class="cpkg">'+esc(g.g)+'</p><div class="ctxch">'+g.it.map(function(x){return '<button type="button" class="ctxp'+(x[2]==="arr"?' arr':'')+'" data-tv="'+esc(x[0])+'" data-tm="'+(x[2]||"set")+'">'+esc(x[1]||x[0])+'</button>'}).join("")+'</div>'});
+$("ctxL").innerHTML=h}
+function txNext(){var P=TXS;if(!P)return;P.vals[P.st]=$("ctxIn").value.trim();if(P.st<P.names.length-1){P.st++;txRender(true);return}
+var d=P.done,v=P.vals.slice();txClose();d(v)}
+function txClose(){var el=$("ctx");if(!el||el.hidden)return;var inp=$("ctxIn");if(inp)inp.blur();el.classList.remove("on");document.documentElement.classList.remove("cpkon");
+if(window.visualViewport){visualViewport.removeEventListener("resize",txFit);visualViewport.removeEventListener("scroll",txFit)}
+var bk=TXS&&TXS.back;TXS=null;setTimeout(function(){el.hidden=true;el.style.top="";el.style.height="";el.style.bottom=""},txRM()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
+/* 候補: 番号は、ほかの行の「文字+数字」の続き番号。区間・名称は、ほかの行で入れたもの(入力中の文字を含むもの) */
+function txNumSug(names,cur,def){var P={},used={};names.forEach(function(n){n=String(n||"").trim();if(!n)return;used[n]=1;var m=/^(.*?)(\d+)$/.exec(n);if(!m)return;var q=P[m[1]]||(P[m[1]]={p:m[1],mx:0,c:0,w:m[2].length});q.c++;if(+m[2]>q.mx){q.mx=+m[2];q.w=m[2].length}});
+var L=Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return b.c-a.c}).map(function(q){var s=String(q.mx+1);while(s.length<q.w)s="0"+s;return q.p+s});
+if(def)L.push(def);var o=[];L.forEach(function(x){if(x&&!used[x]&&x!==cur&&o.indexOf(x)<0)o.push(x)});return o.slice(0,4)}
+function txPrevSug(vals,txt){var o=[];vals.forEach(function(v){v=String(v||"").trim();if(v&&o.indexOf(v)<0&&v!==txt&&(!txt||v.indexOf(txt)>=0))o.push(v)});return o.slice(0,8)}
+function txPtSug(vals){var o=[];vals.forEach(function(v){String(v||"").split(/\s*(?:→|->|⇒|～|~)\s*/).forEach(function(w){w=w.trim();if(w&&o.indexOf(w)<0)o.push(w)})});return o.slice(0,12)}
+var TX_CHR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
+/* カード上の「番号・区間」ボタン */
+function nmxHTML(name,sub,ph1,ph2){return '<button type="button" class="nmx" data-act="tx" aria-label="'+esc(ph1)+'と'+esc(ph2)+'を入れる"><span class="nml"><b>'+(name?esc(name):'<i class="ph">'+esc(ph1)+'</i>')+'</b><small>'+(sub?esc(sub):'<i class="ph">'+esc(ph2)+'</i>')+'</small></span>'+TX_CHR+'</button>'}
+/* 配管番号(貫通番号) → 区間・用途(場所) */
+function nameEdit(r){var K=!!r.kk,i=rows.indexOf(r),oth=rows.filter(function(x){return x!==r});
+txOpen({names:[K?"貫通番号":"配管番号",K?"場所":"区間・用途"],vals:[r.name||"",r.sec||""],ph:[K?"例: K-1":"例: P-1",K?"例: 3F EPS 床":"例: 計装盤 → FT-101"],
+sub:function(k,v){return k===1&&v[0]?v[0]:""},
+sug:function(k,v,t){if(k===0)return [{g:"候補",it:txNumSug(oth.map(function(x){return x.name}),t,(K?"K-":"P-")+(i+1)).map(function(x){return [x]})}];
+var sv=oth.map(function(x){return x.sec}).reverse(),G=[{g:"前に入れた"+(K?"場所":"区間"),it:txPrevSug(sv,t).map(function(x){return [x]})}];
+if(!K)G.push({g:"盤・機器の名前(タップで → の後ろに足す)",it:[["→","→","arr"]].concat(txPtSug(sv).map(function(x){return [x,x,"ins"]}))});return G},
+done:function(v){r.name=v[0];r.sec=v[1];var cb=$("chips").querySelector('[data-ci="'+rows.indexOf(r)+'"] .ct');if(cb)cb.textContent=r.name||((K?"貫通":"配管")+(rows.indexOf(r)+1));rerenderCard(r);mark();save()}})}
 function closeMenus(){Array.prototype.forEach.call(document.querySelectorAll(".rmenu"),function(m){if(!m.hidden){m.hidden=true;var t=m.previousElementSibling;if(t)t.setAttribute("aria-expanded","false")}})}
 document.addEventListener("click",function(e){if(!e.target.closest(".rmw"))closeMenus()});
 /* 占積率の切り替えボタン */
@@ -2228,6 +2307,7 @@ var b=e.target.closest("[data-act]");if(!b)return;var card=b.closest(".rc"),r=ro
 var act=b.getAttribute("data-act"),i=rows.indexOf(r);
 if(act==="menu"){var mn=b.nextElementSibling,op=mn.hidden;closeMenus();mn.hidden=!op;b.setAttribute("aria-expanded",String(op));return}
 closeMenus();
+if(act==="tx"){nameEdit(r);return}
 if(act==="pk"){pkOpen(r,+b.getAttribute("data-i"),+b.getAttribute("data-st"));return}
 if(act==="c15i"){var sm=b.nextElementSibling,o2=sm.hidden;sm.hidden=!o2;b.setAttribute("aria-expanded",String(o2));return}
 if(act==="cpq"||act==="cpqx"){var fm=card.querySelector(".cpqf"),open=act==="cpq"&&fm.hidden;fm.hidden=!open;card.querySelector('[data-act="cpq"]').setAttribute("aria-expanded",String(open));if(open){card.querySelector(".cpqm").textContent="";var dn=card.querySelector(".cpqdone");if(dn)dn.remove();card.querySelector('[data-q="name"]').focus()}return}
