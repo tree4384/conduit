@@ -706,6 +706,28 @@ body.km .conly{display:none!important}
 .itx.emp .itl{color:var(--acc);font-weight:700}
 .itn{height:2.75rem;font:inherit;font-size:.95rem;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
 .itn.emp{color:var(--acc);font-size:.85rem}
+/* 開け閉めできる欄 */
+.sech{display:flex;align-items:center;gap:8px;width:100%;padding:6px 0;margin:-6px 0 0;font:inherit;text-align:left;border:0;background:none;color:inherit;cursor:pointer;min-height:2.75rem}
+.sect{flex:none}
+.secs{flex:1;min-width:0;font-size:.78rem;font-weight:400;letter-spacing:0;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.sech svg{flex:none;width:18px;height:18px;color:var(--acc);transition:transform .15s}
+.pksec.open .sech svg{transform:rotate(180deg)}
+.pksec.open .secs{visibility:hidden}
+.pksec:not(.open) .secb{display:none}
+@media (prefers-reduced-motion:reduce){.sech svg{transition:none}}
+/* サイズの2列表示 */
+.cpk.two .cpks{height:min(80vh,680px)}
+.cpk.two .cpkl{overflow:hidden;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding-bottom:0}
+.cpk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:8px;flex:1 1 auto;min-height:0;padding:4px 0 0}
+.cpkc{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;position:relative;padding-bottom:12px;border-radius:10px;background:var(--bg)}
+.cpkch{position:sticky;top:0;z-index:1;margin:0;padding:8px 10px 6px;font-size:.74rem;font-weight:700;color:var(--acc);background:var(--bg);border-bottom:1px solid var(--line)}
+.cpkc .cpki{min-height:2.6rem;padding:4px 8px 4px 10px;font-size:.95rem;border-radius:8px;gap:4px}
+.cpkc .cpki>span{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+.cpkc .cpki small{display:inline;font-size:.72rem;margin:0;flex:none}
+.cpkc .cpki svg{width:16px;height:16px}
+.cpkc .cpki:hover{background:var(--card)}
+.cpkc .cpki[aria-current="true"]{background:var(--head)}
+.cpk1{flex:none;margin:6px 0 4px}
 /* 番号・区間のボタンと、文字を入れる画面 */
 .nmx{display:flex;align-items:center;gap:8px;min-width:0;min-height:3.1rem;padding:6px 12px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
 .nml{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
@@ -2073,7 +2095,12 @@ return a.join(" ・ ")}
 function pkGrp(g,r){return (g==="o"?PK_OTH:PK_DEF).filter(function(K){return pkModeOK(K,r)})}
 function pkAllOn(r,g){var a=shownPK(r),L=pkGrp(g,r);return L.length>0&&L.every(function(K){return a.indexOf(K)>=0})}
 function pkHead(r,g,lbl){return '<div class="pkh"><span>'+lbl+'</span><button type="button" class="pka" data-act="pka" data-grp="'+g+'">'+(pkAllOn(r,g)?'全部はずす':'全部チェック')+'</button></div>'}
-function pkHeadSync(card,r){Array.prototype.forEach.call(card.querySelectorAll('[data-act="pka"]'),function(b){b.textContent=pkAllOn(r,b.getAttribute("data-grp"))?"全部はずす":"全部チェック"})}
+/* 「結果の表と選定書に並べる管種」は開け閉めできる(全部の配管で同じ。閉じているときは選んでいる管種を短く出す) */
+var PKSEC=false;try{PKSEC=localStorage.getItem("conduit.pksec")==="1"}catch(e){}
+function pkSecSum(r){var a=shownPK(r).map(function(K){return PIPE[K].s});return a.length?a.length+"種: "+a.join("・"):"なし"}
+function pkSecSet(v){PKSEC=v;try{localStorage.setItem("conduit.pksec",v?"1":"0")}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll(".pksec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))});fitRows()}
+function pkHeadSync(card,r){var ss=card.querySelector(".secs");if(ss)ss.textContent=pkSecSum(r);Array.prototype.forEach.call(card.querySelectorAll('[data-act="pka"]'),function(b){b.textContent=pkAllOn(r,b.getAttribute("data-grp"))?"全部はずす":"全部チェック"})}
 function pkChips(L,r){var a=shownPK(r);return L.filter(function(K){return pkModeOK(K,r)}).map(function(K){return '<label title="'+esc(PIPE[K].n)+'"><input type="checkbox" data-pkr="'+K+'"'+(a.indexOf(K)>=0?' checked':'')+'> '+esc(PIPE[K].s)+'</label>'}).join("")}
 /* 配管カードの「その他の配管」の下の追加欄。追加するとこの配管にチェックが入る */
 var CPQ_DONE=null;
@@ -2136,9 +2163,9 @@ r.items.map(function(it,i){return itemHTML(it,i,r)}).join("")+
 '<p class="iwarn rtw">'+(r.rt==="m"&&rtOf(r)==null&&String(r.rtm||"").trim()!==""?"1〜100の数字を入れてください":"")+'</p>'+
 '<div class="c15"><label class="sw"><input type="checkbox" role="switch" data-c15'+(r.c15!==false?' checked':'')+'><span class="swt" aria-hidden="true"></span><span>1本のとき 内径 ≧ 外径×1.5</span></label><button type="button" class="inf" data-act="c15i" aria-expanded="false" aria-label="説明を見る">i</button><small hidden>ケーブル1本のときは、内径が外径の1.5倍以上になるサイズで選びます。管が短く曲がりがなく、引き替えが簡単ならOFFにできます(内線規程3165-1)</small></div>'+
 '</div>')+
-(K?'':'<div class="sec"><h3>'+(K?'スリーブ・開口に使う管種(丸穴)':'結果の表と選定書に並べる管種')+'</h3>'+
+(K?'':'<div class="sec pksec'+(PKSEC?' open':'')+'"><h3><button type="button" class="sech" data-act="pksec" aria-expanded="'+PKSEC+'"><span class="sect">結果の表と選定書に並べる管種</span><span class="secs">'+esc(pkSecSum(r))+'</span>'+CHEV+'</button></h3><div class="secb">'+
 (K?'<p class="note" style="margin:6px 0 4px">ここで選んだ管種が、結果の表の「スリーブ」の候補になります。管種ごとに、通す物が全部入る一番細いサイズを出して、処理方法の条件(最大の穴径・製品の適用穴径・占積率の上限など)に合うかをOK・NGで判定します。「穴のみ」はスリーブを入れない躯体の穴(コア抜き・ボイドを抜いた穴)で、5mmきざみで入る一番小さい穴径を出します。PF・CD・VEなどはふつうスリーブに使わないので、チェックを外しておくと表がすっきりします。</p>':'')+pkHead(r,"d","電線管")+'<div class="pks">'+pkChips(PK_DEF,r)+'</div>'+pkHead(r,"o","その他の配管")+'<div class="pks">'+pkChips(PK_OTH,r)+'</div>'+cpqHTML(r)+
-(rows.length>1?'<button type="button" class="fgall" data-act="pkall" style="margin-top:8px">この選び方を全部の'+(K?'貫通':'配管')+'にする</button>':'')+'</div>')+
+(rows.length>1?'<button type="button" class="fgall" data-act="pkall" style="margin-top:8px">この選び方を全部の'+(K?'貫通':'配管')+'にする</button>':'')+'</div></div>')+
 '<div class="sec"><h3>メモ</h3><textarea data-f="memo" style="margin-top:8px" placeholder="空欄なら記載なし" aria-label="メモ">'+esc(r.memo)+'</textarea></div>'+
 '</div></article>'}
 function renderRows(){var el=$("rows");el.innerHTML=rows.map(function(r,i){return rowHTML(r,i+1)}).join("");el.classList.toggle("one",rows.length<2);renderChips()}
@@ -2215,17 +2242,26 @@ var pK=itPK(P.t);
 if(P.st===0){var grp=function(lbl,L){return '<p class="cpkg">'+esc(lbl)+'</p><div class="cpkgl">'+L.join("")+'</div>'};
 var pg=grp("電線管",PK_IN.map(function(K){return pkItem("t:P:"+K,PIPE[K].n.replace(/\(.*\)$/,""),"",P.t==="P:"+K)}));
 h=(P.kk?pg:"")+CT_GROUPS.map(function(g){return grp(g[0],g[1].map(function(k){return pkItem("t:"+k,CT_LBL[k]||k,"",P.t===k)}))}).join("")+(!P.kk?pg:"")+grp("その他",[pkItem("t:other",CT_LBL.other,"種別・サイズ・外径を自分で入力",false)])}
-else if(P.st===1){h=pK?PIPE[pK].l.map(function(p){return pkItem("s:"+p[0],p[0],"外径"+podT(p)+"mm・内径"+p[2]+"mm",P.s===p[0])}).join(""):
-(CAB[P.t]||[]).map(function(c){return pkItem("s:"+cabKey(c),c[0]+(c[1]?"-"+c[1]:""),isFlat(c)?c[2]+"×"+c[3]+"mm":"φ"+c[2]+"mm",P.s===cabKey(c))}).join("")}
+else if(P.st===1){h=pkSplit(pK?PIPE[pK].l.map(function(p){return {k:p[0],h:pkItem("s:"+p[0],p[0],"外径"+podT(p)+"mm・内径"+p[2]+"mm",P.s===p[0])}}):
+(CAB[P.t]||[]).map(function(c){return {k:c[0],h:pkItem("s:"+cabKey(c),c[0]+(c[1]?"-"+c[1]:""),isFlat(c)?c[2]+"×"+c[3]+"mm":"φ"+c[2]+"mm",P.s===cabKey(c))}}))}
 else{var L=[];for(var k=1;k<=20;k++)L.push(String(k));if(P.n&&L.indexOf(P.n)<0)L.push(P.n);
 h='<div class="cpkn">'+L.map(function(v){return '<button type="button" data-pv="n:'+esc(v)+'"'+(P.n===v?' aria-current="true"':'')+'>'+esc(v)+'</button>'}).join("")+'</div>'}
 $("cpkT").textContent=P.st===0?nm+"の種類":P.st===1?"サイズを選ぶ":"本数を選ぶ";
 $("cpkS").textContent=P.st===0?"":P.st===1?pkTL(P.t):pkTL(P.t)+" "+pkSL(P.t,P.s);
 $("cpkSt").innerHTML=T.map(function(x,k){var ok=k===0||(k===1&&P.t)||(k===2&&P.t&&P.s),v=k===0?(P.t?pkTL(P.t):""):k===1?(P.s?pkSL(P.t,P.s):""):(P.n?P.n+"本":"");
 return '<button type="button" data-pj="'+k+'"'+(ok?'':' disabled')+(k===P.st?' aria-current="step"':'')+'><small>'+x+'</small><span>'+(esc(v)||"-")+'</span></button>'}).join("");
-var l=$("cpkL");l.innerHTML=h;pkScroll()}
+var l=$("cpkL");l.innerHTML=h;$("cpk").classList.toggle("two",!!l.querySelector(".cpk2"));pkScroll()}
 /* 選択中の項目が真ん中あたりに見えるようにスクロール */
-function pkScroll(){var l=$("cpkL");l.scrollTop=0;var cur=l.querySelector('[aria-current="true"]');if(cur&&PKS&&PKS.st<2)l.scrollTop=Math.max(0,cur.offsetTop-l.clientHeight/2+cur.offsetHeight/2)}
+/* サイズが多いときは左右2列に分けて、それぞれでスクロールできるようにする。同じ太さ(38sqの1C〜4Cなど)は同じ列に入れて、だいたい半々になる所で分ける */
+function pkSplit(IT){if(IT.length<=10)return '<div class="cpkls">'+IT.map(function(x){return x.h}).join("")+'</div>';
+var n=IT.length,b=-1,bd=1e9;for(var i=1;i<n;i++){if(IT[i].k===IT[i-1].k)continue;var d=Math.abs(i-n/2);if(d<bd){bd=d;b=i}}if(b<0)b=Math.ceil(n/2);
+var col=function(A){var a=A[0].k,z=A[A.length-1].k;return '<div class="cpkc"><p class="cpkch">'+esc(a===z?a:a+" 〜 "+z)+'</p>'+A.map(function(x){return x.h}).join("")+'</div>'};
+return '<div class="cpk2">'+col(IT.slice(0,b))+col(IT.slice(b))+'</div>'}
+/* 選択中の項目が見えるようにスクロール(2列のときは、その列の中で) */
+function pkScrollIn(l){l.scrollTop=0;Array.prototype.forEach.call(l.querySelectorAll(".cpkc"),function(c){c.scrollTop=0});
+var cur=l.querySelector('.cpki[aria-current="true"]');if(!cur)return;var box=cur.closest(".cpkc")||l;
+var d=cur.getBoundingClientRect().top-box.getBoundingClientRect().top;box.scrollTop=Math.max(0,d-box.clientHeight/2+cur.offsetHeight/2)}
+function pkScroll(){if(PKS&&PKS.st<2)pkScrollIn($("cpkL"))}
 function pkClose(){var el=$("cpk");if(!el||el.hidden)return;el.classList.remove("on");document.documentElement.classList.remove("cpkon");var bk=PKS&&PKS.back;PKS=null;setTimeout(function(){el.hidden=true},rmotion()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
 function pkDone(){var P=PKS,r=rowById(P.rid);if(!r){pkClose();return}
 var i=P.i,it;if(i<0){it=defItem();r.items.push(it);i=r.items.length-1}else it=r.items[i];
@@ -2308,6 +2344,7 @@ var act=b.getAttribute("data-act"),i=rows.indexOf(r);
 if(act==="menu"){var mn=b.nextElementSibling,op=mn.hidden;closeMenus();mn.hidden=!op;b.setAttribute("aria-expanded",String(op));return}
 closeMenus();
 if(act==="tx"){nameEdit(r);return}
+if(act==="pksec"){pkSecSet(!PKSEC);if(PKSEC)revealTop(b);return}
 if(act==="pk"){pkOpen(r,+b.getAttribute("data-i"),+b.getAttribute("data-st"));return}
 if(act==="c15i"){var sm=b.nextElementSibling,o2=sm.hidden;sm.hidden=!o2;b.setAttribute("aria-expanded",String(o2));return}
 if(act==="cpq"||act==="cpqx"){var fm=card.querySelector(".cpqf"),open=act==="cpq"&&fm.hidden;fm.hidden=!open;card.querySelector('[data-act="cpq"]').setAttribute("aria-expanded",String(open));if(open){card.querySelector(".cpqm").textContent="";var dn=card.querySelector(".cpqdone");if(dn)dn.remove();card.querySelector('[data-q="name"]').focus()}return}
