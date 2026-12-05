@@ -724,9 +724,9 @@ body.km .conly{display:none!important}
 .sect{flex:none}
 .secs{flex:1;min-width:0;font-size:.78rem;font-weight:400;letter-spacing:0;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .sech svg{flex:none;width:18px;height:18px;color:var(--acc);transition:transform .15s}
-.pksec.open .sech svg{transform:rotate(180deg)}
-.pksec.open .secs{visibility:hidden}
-.pksec:not(.open) .secb{display:none}
+.pksec.open .sech svg,.cdsec.open .sech svg{transform:rotate(180deg)}
+.pksec.open .secs,.cdsec.open .secs{visibility:hidden}
+.pksec:not(.open) .secb,.cdsec:not(.open) .secb{display:none}
 @media (prefers-reduced-motion:reduce){.sech svg{transition:none}}
 /* サイズの2列表示 */
 .cpk.two .cpks{height:min(80vh,680px)}
@@ -2140,12 +2140,18 @@ return a.join(" ・ ")}
 function pkGrp(g,r){return (g==="o"?PK_OTH:PK_DEF).filter(function(K){return pkModeOK(K,r)})}
 function pkAllOn(r,g){var a=shownPK(r),L=pkGrp(g,r);return L.length>0&&L.every(function(K){return a.indexOf(K)>=0})}
 function pkHead(r,g,lbl){return '<div class="pkh"><span>'+lbl+'</span><button type="button" class="pka" data-act="pka" data-grp="'+g+'">'+(pkAllOn(r,g)?'全部はずす':'全部チェック')+'</button></div>'}
+/* 「選定の条件」も開け閉めできる(全部の配管で同じ)。閉じているときは条件を短く出す */
+var CDSEC=false;try{CDSEC=localStorage.getItem("conduit.cdsec")==="1"}catch(e){}
+function cdSecSum(r){var m=rtMan(r),a=["32%・48%"+(m!=null&&m!==32&&m!==48?"・手動"+m+"%":"")];a.push("1本のとき1.5倍 "+(r.c15!==false?"ON":"OFF"));return a.join(" ・ ")}
+function cdSecSet(v){CDSEC=v;try{localStorage.setItem("conduit.cdsec",v?"1":"0")}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll(".cdsec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))});fitRows()}
+function cdSecUpd(card,r){var ss=card&&card.querySelector(".cdsec .secs");if(ss)ss.textContent=cdSecSum(r)}
 /* 「結果の表と選定書に並べる管種」は開け閉めできる(全部の配管で同じ。閉じているときは選んでいる管種を短く出す) */
 var PKSEC=false;try{PKSEC=localStorage.getItem("conduit.pksec")==="1"}catch(e){}
 function pkSecSum(r){var a=shownPK(r).map(function(K){return PIPE[K].s});return a.length?a.length+"種: "+a.join("・"):"なし"}
 function pkSecSet(v){PKSEC=v;try{localStorage.setItem("conduit.pksec",v?"1":"0")}catch(e){}
 Array.prototype.forEach.call(document.querySelectorAll(".pksec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))});fitRows()}
-function pkHeadSync(card,r){var ss=card.querySelector(".secs");if(ss)ss.textContent=pkSecSum(r);Array.prototype.forEach.call(card.querySelectorAll('[data-act="pka"]'),function(b){b.textContent=pkAllOn(r,b.getAttribute("data-grp"))?"全部はずす":"全部チェック"})}
+function pkHeadSync(card,r){var ss=card.querySelector(".pksec .secs");if(ss)ss.textContent=pkSecSum(r);Array.prototype.forEach.call(card.querySelectorAll('[data-act="pka"]'),function(b){b.textContent=pkAllOn(r,b.getAttribute("data-grp"))?"全部はずす":"全部チェック"})}
 function pkChips(L,r){var a=shownPK(r);return L.filter(function(K){return pkModeOK(K,r)}).map(function(K){return '<label title="'+esc(PIPE[K].n)+'"><input type="checkbox" data-pkr="'+K+'"'+(a.indexOf(K)>=0?' checked':'')+'> '+esc(PIPE[K].s)+'</label>'}).join("")}
 /* 配管カードの「その他の配管」の下の追加欄。追加するとこの配管にチェックが入る */
 var CPQ_DONE=null;
@@ -2203,11 +2209,11 @@ r.items.map(function(it,i){return itemHTML(it,i,r)}).join("")+
 '<button type="button" class="iadd" data-act="iadd">'+(K?'＋ 通す物を追加':'＋ ケーブルを追加')+'</button>'+
 '<p class="iwarn">'+esc(iwarnHTML(r))+'</p></div>'+
 /* 区画貫通は占積率を処理方法の上限で決めるので、選定の条件の欄は出さない */
-(K?'':'<div class="sec"><h3>選定の条件</h3><p class="rtn">占積率は <b>32%</b>(一般)と <b>48%</b>(屈曲が少ない配管)の両方で選んで、結果と選定書に2段で出します。</p>'+
+(K?'':'<div class="sec cdsec'+(CDSEC?' open':'')+'"><h3><button type="button" class="sech" data-act="cdsec" aria-expanded="'+CDSEC+'"><span class="sect">選定の条件</span><span class="secs">'+esc(cdSecSum(r))+'</span>'+CHEV+'</button></h3><div class="secb"><p class="rtn">占積率は <b>32%</b>(一般)と <b>48%</b>(屈曲が少ない配管)の両方で選んで、結果と選定書に2段で出します。</p>'+
 (r.rt==="m"?'<div class="rtmw"><label>手動の基準</label><div class="rtm"><input data-f="rtm" type="text" inputmode="decimal" value="'+esc(r.rtm)+'" placeholder="例: 40" aria-label="手動の占積率の基準(%)" autocomplete="off"><span>%</span></div><button type="button" class="mini" data-act="rtmx">消す</button></div>':'<button type="button" class="rtadd" data-act="rtmadd">＋ 手動の基準(%)も出す</button>')+
 '<p class="iwarn rtw">'+(r.rt==="m"&&rtMan(r)==null&&String(r.rtm||"").trim()!==""?"1〜100の数字を入れてください":"")+'</p>'+
 '<div class="c15"><label class="sw"><input type="checkbox" role="switch" data-c15'+(r.c15!==false?' checked':'')+'><span class="swt" aria-hidden="true"></span><span>1本のとき 内径 ≧ 外径×1.5</span></label><button type="button" class="inf" data-act="c15i" aria-expanded="false" aria-label="説明を見る">i</button><small hidden>ケーブル1本のときは、内径が外径の1.5倍以上になるサイズで選びます。管が短く曲がりがなく、引き替えが簡単ならOFFにできます(内線規程3165-1)</small></div>'+
-'</div>')+
+'</div></div>')+
 (K?'':'<div class="sec pksec'+(PKSEC?' open':'')+'"><h3><button type="button" class="sech" data-act="pksec" aria-expanded="'+PKSEC+'"><span class="sect">結果の表と選定書に並べる管種</span><span class="secs">'+esc(pkSecSum(r))+'</span>'+CHEV+'</button></h3><div class="secb">'+
 (K?'<p class="note" style="margin:6px 0 4px">ここで選んだ管種が、結果の表の「スリーブ」の候補になります。管種ごとに、通す物が全部入る一番細いサイズを出して、処理方法の条件(最大の穴径・製品の適用穴径・占積率の上限など)に合うかをOK・NGで判定します。「穴のみ」はスリーブを入れない躯体の穴(コア抜き・ボイドを抜いた穴)で、5mmきざみで入る一番小さい穴径を出します。PF・CD・VEなどはふつうスリーブに使わないので、チェックを外しておくと表がすっきりします。</p>':'')+pkHead(r,"d","電線管")+'<div class="pks">'+pkChips(PK_DEF,r)+'</div>'+pkHead(r,"o","その他の配管")+'<div class="pks">'+pkChips(PK_OTH,r)+'</div>'+cpqHTML(r)+
 (rows.length>1?'<button type="button" class="fgall" data-act="pkall" style="margin-top:8px">この選び方を全部の'+(K?'貫通':'配管')+'にする</button>':'')+'</div></div>')+
@@ -2247,7 +2253,7 @@ if(f==="name"){var cb=$("chips").querySelector('[data-ci="'+rows.indexOf(r)+'"] 
 if(f==="k"){if(r.sz&&!pipeFind(r.k,r.sz))r.sz="";rerenderCard(r)}
 else if(f==="mt"||f==="kz"||f==="fr"||f==="sh"||f==="sl")rerenderCard(r)
 else if(f==="rt"){rerenderCard(r);if(r.rt==="m"){var mi=$("rows").querySelector('.rc[data-id="'+r.id+'"] [data-f="rtm"]');if(mi&&!String(r.rtm||"").trim())mi.focus()}}
-else if(f==="rtm"){liveCard(card,r);var w=card.querySelector(".rtw");if(w)w.textContent=rtMan(r)==null&&String(r.rtm||"").trim()!==""?"1〜100の数字を入れてください":""}
+else if(f==="rtm"){liveCard(card,r);cdSecUpd(card,r);var w=card.querySelector(".rtw");if(w)w.textContent=rtMan(r)==null&&String(r.rtm||"").trim()!==""?"1〜100の数字を入れてください":""}
 else liveCard(card,r)}
 else if(g){var i=+e.target.getAttribute("data-i"),it=r.items[i];if(!it)return;it[g]=e.target.value;
 if(g==="t"){it.s="";if(it.t!=="other"){it.ty="";it.sz="";it.od=""}rerenderCard(r);var c2=$("rows").querySelector('.rc[data-id="'+r.id+'"] [data-i="'+i+'"][data-g="'+(it.t==="other"?"ty":"s")+'"]');if(c2)c2.focus()}
@@ -2396,7 +2402,7 @@ $("rows").addEventListener("click",function(e){var b=e.target.closest("[data-rtb
 r.rt=b.getAttribute("data-rtb");rerenderCard(r);if(r.rt==="m"){var mi=$("rows").querySelector('.rc[data-id="'+r.id+'"] [data-f="rtm"]');if(mi&&!String(r.rtm||"").trim())mi.focus()}mark();save()});
 /* ケーブル1本のときの1.5倍ルール(配管ごとに切り替え) */
 $("rows").addEventListener("change",function(e){var c=e.target.closest("[data-c15]");if(!c)return;var card=c.closest(".rc"),r=card&&rowById(card.getAttribute("data-id"));if(!r)return;
-r.c15=c.checked;mark();save()});
+r.c15=c.checked;cdSecUpd(card,r);mark();save()});
 $("rows").addEventListener("click",function(e){
 var b=e.target.closest("[data-act]");if(!b)return;var card=b.closest(".rc"),r=rowById(card.getAttribute("data-id"));if(!r)return;
 var act=b.getAttribute("data-act"),i=rows.indexOf(r);
@@ -2406,6 +2412,7 @@ if(act==="tx"){nameEdit(r);return}
 if(act==="rtmadd"){r.rt="m";rerenderCard(r);var mi=$("rows").querySelector('.rc[data-id="'+r.id+'"] [data-f="rtm"]');if(mi)mi.focus();mark();save();return}
 if(act==="rtmx"){r.rt="32";r.rtm="";if(r.ft>1)r.ft=0;rerenderCard(r);mark();save();return}
 if(act==="pksec"){pkSecSet(!PKSEC);if(PKSEC)revealTop(b);return}
+if(act==="cdsec"){cdSecSet(!CDSEC);if(CDSEC)revealTop(b);return}
 if(act==="pk"){pkOpen(r,+b.getAttribute("data-i"),+b.getAttribute("data-st"));return}
 if(act==="c15i"){var sm=b.nextElementSibling,o2=sm.hidden;sm.hidden=!o2;b.setAttribute("aria-expanded",String(o2));return}
 if(act==="cpq"||act==="cpqx"){var fm=card.querySelector(".cpqf"),open=act==="cpq"&&fm.hidden;fm.hidden=!open;card.querySelector('[data-act="cpq"]').setAttribute("aria-expanded",String(open));if(open){card.querySelector(".cpqm").textContent="";var dn=card.querySelector(".cpqdone");if(dn)dn.remove();card.querySelector('[data-q="name"]').focus()}return}
