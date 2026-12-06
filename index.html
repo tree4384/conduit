@@ -742,7 +742,7 @@ body.km .conly{display:none!important}
 #rt table.tiered .fv{min-width:3.1em}
 #rt table.tiered .fb{width:2.6em;margin-left:5px}
 #rt table.tiered td.t15{font-size:.8rem;white-space:nowrap}
-#rt table.tiered td.mg{color:var(--sub)}
+#rt table.tiered td.mg{font-weight:700}
 .tlg{font-size:.76rem;line-height:1.5}
 #rt table.tiered td.t15 .badge{font-size:.68rem;padding:0 5px;margin-left:4px;border-width:1.5px}
 .rtn{margin:6px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6}
@@ -1655,9 +1655,9 @@ var c1=ti===0?'<td class="c1" rowspan="'+n+'" title="'+esc(P.n)+'">'+pn(q.K)+'</
 var lb='<td class="tlv'+(t.man?' tman':'')+'">'+(t.man?'<small>任意</small>':'')+t.rt+'%</td>';
 if(!z.p){h+='<tr class="'+cl.join(" ")+'">'+c1+lb+'<td class="ng" colspan="'+(c15?8:7)+'" style="text-align:left">収容不可(最大の'+esc(P.l[P.l.length-1][0])+'でも不足)</td></tr>';tsv.push(tl([nm,r.sec,cabT,o.cnt,f1(o.total),t.rt,P.n,"収容不可","","","","","","",memo]));return}
 if(z.by15)any15=true;
-h+='<tr class="'+cl.join(" ")+'" data-fk="'+q.K+'" data-ft="'+ti+'" title="タップで断面図をこのサイズに切り替え">'+c1+lb+'<td><b>'+esc(z.p[0])+'</b>'+(z.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td><td class="fc"><span class="fv">'+z.fill.toFixed(1)+'%</span>'+fillBar(z,t.rt)+'</td>'+(c15?'<td class="t15" title="内径 ÷ ケーブル外径">'+(t.o.chk15?'<b>'+z.x15.toFixed(2)+'</b>'+badge(z.x15>=1.5-1e-9):'<span class="dim">―</span>')+'</td>':'')+'<td>'+esc(podT(z.p))+'</td><td>'+z.p[2]+'</td><td>'+z.Ai.toFixed(1)+'</td><td>'+z.allow+'</td><td class="mg">'+(z.allow-o.total).toFixed(1)+'</td></tr>';
+h+='<tr class="'+cl.join(" ")+'" data-fk="'+q.K+'" data-ft="'+ti+'" title="タップで断面図をこのサイズに切り替え">'+c1+lb+'<td><b>'+esc(z.p[0])+'</b>'+(z.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td><td class="fc"><span class="fv">'+z.fill.toFixed(1)+'%</span>'+fillBar(z,t.rt)+'</td>'+(c15?'<td class="t15" title="内径 ÷ ケーブル外径">'+(t.o.chk15?'<b>'+z.x15.toFixed(2)+'</b>'+badge(z.x15>=1.5-1e-9):'<span class="dim">―</span>')+'</td>':'')+'<td>'+esc(podT(z.p))+'</td><td>'+z.p[2]+'</td><td>'+z.Ai.toFixed(1)+'</td><td>'+z.allow+'</td><td class="mg">'+f1(o.total)+'</td></tr>';
 tsv.push(tl([nm,r.sec,cabT,o.cnt,f1(o.total),t.rt,P.n,z.p[0],podT(z.p),z.p[2],z.Ai.toFixed(1),z.allow,z.fill.toFixed(1),t.o.chk15?z.x15.toFixed(2):"",memo]))})}
-h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.comp?"スリーブの種類ごとに使える工法(おすすめの"+kmName(o.km)+"で使えないスリーブは、ほかに使える工法の中から一番細く収まるもの。工法名をスリーブの下に表示)":o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、貫通物が入る一番細いサイズ。'+(r.mt!=="AUTO"?'サイズの欄で、判定がOKになるサイズに選び直せます(断面図・選定書もそのサイズになります)。':'')+'「躯体開口」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table'+(KK?'':' class="tiered"')+'><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th>'+(KK?'':'<th>基準</th>')+'<th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準'+(KK?' '+o.rt+'%':'')+'</span></th>'+(c15?'<th>1.5倍<br><span class="fh">内径÷外径</span></th>':'')+(KK?'<th>外径<br>(mm)</th><th>貫通穴面積<br>(mm²)</th><th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th>':'<th>管の外径<br><span class="fh">mm</span></th><th>管の内径<br><span class="fh">mm</span></th><th>管の内断面積<br><span class="fh">π/4×内径²(mm²)</span></th><th>許容断面積<br><span class="fh">内断面積×基準%(mm²)</span></th><th>余裕<br><span class="fh">許容−ケーブル計(mm²)</span></th>')+'</tr></thead><tbody>';
+h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.comp?"スリーブの種類ごとに使える工法(おすすめの"+kmName(o.km)+"で使えないスリーブは、ほかに使える工法の中から一番細く収まるもの。工法名をスリーブの下に表示)":o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、貫通物が入る一番細いサイズ。'+(r.mt!=="AUTO"?'サイズの欄で、判定がOKになるサイズに選び直せます(断面図・選定書もそのサイズになります)。':'')+'「躯体開口」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table'+(KK?'':' class="tiered"')+'><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th>'+(KK?'':'<th>基準</th>')+'<th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準'+(KK?' '+o.rt+'%':'')+'</span></th>'+(c15?'<th>1.5倍<br><span class="fh">内径÷外径</span></th>':'')+(KK?'<th>外径<br>(mm)</th><th>貫通穴面積<br>(mm²)</th><th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th>':'<th>管の外径<br><span class="fh">mm</span></th><th>管の内径<br><span class="fh">mm</span></th><th>管の内断面積<br><span class="fh">π/4×内径²(mm²)</span></th><th>許容断面積<br><span class="fh">内断面積×基準%(mm²)</span></th><th>使用断面積<br><span class="fh">ケーブルの合計(mm²)</span></th>')+'</tr></thead><tbody>';
 if(!ps.length)h+='<tr><td colspan="'+(KK?8:8+(c15?1:0))+'" class="dim">比較管種が選ばれていません('+(KK?'処理方法を選び直してください':'配管の「比較管種」で選んでください')+')</td></tr>';
 ps.forEach(function(q){var P=PIPE[q.K];
 if(!KK){tierRows(q);return}
@@ -1667,7 +1667,7 @@ h+='<tr'+(KK&&r.mt==="AUTO"?'':' data-fk="'+q.K+'"'+(q.K===fk?' class="fsel"':''
 tsv.push(KK?kT(q,[o.cnt,f1(o.total),q.lim||o.rt,kSlLbl(q.K),q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1)]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1),o.chk15?q.x15.toFixed(2):"",memo]))});
 h+='</tbody></table></div>';
 if(KK){var sw=ps.filter(function(q){return q.p&&q.kw&&q.kw.length});if(sw.length)h+='<p class="note rbn">'+sw.map(function(q){return '<b>'+esc(q.p[0])+'</b>: '+esc(q.kw.join("、"))}).join("<br>")+'</p>'}
-if(!KK&&ps.length)h+='<p class="note rbn tlg"><b>ケーブル断面積の合計 '+f1(o.total)+'mm²</b>が、管の<b>許容断面積</b>(管の内側の面積 × 基準%)以下になる一番細いサイズです。余裕はあと何mm²入るか。</p>';
+if(!KK&&ps.length)h+='<p class="note rbn tlg"><b>使用断面積</b>(ケーブル断面積の合計 '+f1(o.total)+'mm²)が、管の<b>許容断面積</b>(管の内断面積 × 基準%)以下になる一番細いサイズです。</p>';
 if(any15)h+='<p class="note rbn">* はケーブル外径の1.5倍の条件で決まったサイズです。</p>';
 /* 区画貫通で自動選定のときは、スリーブ・開口の表と断面図は工法を選んでから出す */
 if(KK&&r.mt==="AUTO")h=h.slice(0,h0)+'<p class="note rbn kauto">一覧で工法を「選ぶ」と、その工法のスリーブ・開口の表と断面図が出ます。</p>';
