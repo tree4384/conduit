@@ -1,7 +1,7 @@
 {
-  "name": "配管区画選定",
-  "short_name": "配管区画",
-  "description": "ケーブルと本数から電線管の太さを選定し、区画貫通のスリーブ・開口と処理方法(認定工法)も選定。選定書をPDF・Excelで出力します。",
+  "name": "配管選定",
+  "short_name": "配管選定",
+  "description": "ケーブルと本数から電線管の太さを選定。断面図と電線管選定書をPDF・Excel、断面図をDXFで出力します。",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,23 @@
   "background_color": "#eef2f6",
   "theme_color": "#166a5c",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
