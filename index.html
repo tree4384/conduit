@@ -700,9 +700,18 @@ body.km .conly{display:none!important}
 .sec h3 .isum i{font-style:normal;margin:0 6px;opacity:.5}
 .it{border-top:0;padding-top:0}
 .it+.it{margin-top:8px}
-.it.itc{display:grid;grid-template-columns:minmax(0,1fr) 4.2em 2.6em;grid-template-areas:"x n d";gap:6px;border-radius:12px}
+.it.itc{display:grid;grid-template-columns:minmax(0,1fr) 3.4em 4.4em 2.4em;grid-template-areas:"x n a d";gap:6px;border-radius:12px;align-items:stretch}
+.it.itc>.ita{grid-area:a}
+/* ケーブルの外径・1本の断面積(ボタンの中の2行目)と、本数ぶんの断面積の枠 */
+.itw{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.itw .itl{flex:none}
+.its{font-size:.72rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.ita{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:2.75rem;border:1px solid var(--line);border-radius:10px;background:var(--card);font-variant-numeric:tabular-nums;line-height:1.15}
+.ita b{font-size:.88rem}
+.ita small{font-size:.66rem;color:var(--sub)}
+.ita.emp small{font-size:.7rem}
 .it.itc>.itx{grid-area:x}
-.it.itc>.itn{grid-area:n}
+.it.itc>.itn{grid-area:n;height:auto;min-height:2.75rem}
 .it.itc>.idel{grid-area:d}
 .it.itc.flash .itx,.it.itc.flash .itn{border-color:var(--acc);box-shadow:0 0 0 2px var(--head)}
 .itx .chr{flex:none;width:16px;height:16px;color:var(--sub)}
@@ -1632,7 +1641,7 @@ if(i===0&&os.length>1)h+='<div class="rbbar"><button type="button" class="fgall"
 h+='<section class="rb'+(r.rx?' rbx':'')+'" data-oi="'+i+'"><div class="rbh" title="タップでたたむ・ひらく"><span class="rn">'+(i+1)+'</span><div class="rbt"><b>'+esc(nm)+'</b>'+(r.sec?'<span class="dim"> '+esc(r.sec)+'</span>':'')+'<span class="rbsm">'+rbSum(o,KK)+'</span></div>'+
 (o.total!=null?'<div class="rbs"><span class="dim">断面積計</span> <b>'+f1(o.total)+'</b> mm²<br><span class="dim">'+o.cnt+'本 ・ '+(KK?'上限 ':'基準 ')+rtText(o)+'</span></div>':'<div></div>')+'<button type="button" class="rbtg" data-rbtg aria-expanded="'+(!r.rx)+'" aria-label="'+esc(nm)+'をたたむ・ひらく"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button></div>';
 var memo=memoOf(o);
-if(o.its.length)h+=cabTable(o);
+if(o.its.length&&o.r.kk)h+=cabTable(o);/* 配管選定では、ケーブルの外径・断面積は入力カードに出すので、結果には出さない */
 if(KK)h+=kJudgeBox(o);
 function kT(q,a){return tl([nm,r.sec,kzText(r.kz),kfrText(r.fr),kmName(q&&q.km||o.km),cabT].concat(a).concat([q?(q.kok?"OK":"NG"):(o.err?"":(o.kok?"OK":"NG")),(q?kWhyAll(o,q):(o.kw||[]).concat(o.rw||[])).concat(memo?[memo]:[]).join(" / ")]))}
 if(o.err){h+='<p class="rbe ng">'+esc(o.err)+'</p>';tsv.push(KK?kT(null,["","","","","","","","","","",""]):tl([nm,r.sec,cabT,"","","","","","","","","","","",memo]))}
@@ -2174,10 +2183,14 @@ function nOpts(v){var a=[opt("","本数",v)];for(var k=1;k<=20;k++)a.push(opt(St
 function itLbl(it){var pK=itPK(it.t);if(pK)return PIPE[pK].s+" "+it.s;
 if(it.t==="other")return [it.ty,it.sz].filter(function(x){return String(x||"").trim()}).join(" ")+"(φ"+it.od+")";
 var c=(CAB[it.t]||[]).filter(function(c){return cabKey(c)===it.s})[0],sz=c?c[0]+(c[1]?"-"+c[1]:""):it.s;return it.t+" "+sz}
+/* 入力カードに出す、ケーブル1本の外径・断面積と、本数ぶんの断面積 */
+function itInfo(it){var hn=+it.n>0&&Math.floor(+it.n)===+it.n,x=null;try{x=readItem(Object.assign({},it,{n:hn?it.n:"1"}))}catch(e){x=null}
+if(!x||x.bad||x.a1==null)return null;return {odT:x.odT,a1:x.a1,sub:hn?x.sub:null}}
 function itemHTML(it,i,r){
-if(it.t!=="other"){var hs=!!it.s,hn=+it.n>0,nm=r.kk?"貫通物":"ケーブル";
-return '<div class="it itc"><button type="button" class="itx'+(hs?'':' emp')+'" data-act="pk" data-st="0" data-i="'+i+'" aria-label="'+nm+(i+1)+'の種別とサイズを選択"><span class="itl">'+(hs?esc(itLbl(it)):nm+'を選択')+'</span>'+CHEVR+'</button>'+
+if(it.t!=="other"){var hs=!!it.s,hn=+it.n>0,nm=r.kk?"貫通物":"ケーブル",inf=hs?itInfo(it):null;
+return '<div class="it itc"><button type="button" class="itx'+(hs?'':' emp')+'" data-act="pk" data-st="0" data-i="'+i+'" aria-label="'+nm+(i+1)+'の種別とサイズを選択"><span class="itw"><span class="itl">'+(hs?esc(itLbl(it)):nm+'を選択')+'</span>'+(inf?'<span class="its">外径 '+esc(inf.odT)+'mm</span>':'')+'</span>'+CHEVR+'</button>'+
 '<button type="button" class="itn'+(hn?'':' emp')+'" data-act="pk" data-st="'+(hs?2:0)+'" data-i="'+i+'" aria-label="'+nm+(i+1)+'の本数を選ぶ">'+(hn?'×'+esc(it.n):'本数')+'</button>'+
+'<div class="ita'+(inf&&inf.sub!=null?'':' emp')+'" title="断面積(本数ぶん)">'+(inf&&inf.sub!=null?'<b>'+f1(inf.sub)+'</b><small>mm²</small>':'<small>断面積</small>')+'</div>'+
 '<button type="button" class="idel" data-act="idel" data-i="'+i+'" aria-label="'+nm+(i+1)+'を削除"'+(r.items.length>1?'':' disabled')+'>削除</button></div>'}
 var pg='<optgroup label="電線管">'+PK_IN.map(function(K){return opt("P:"+K,PIPE[K].n.replace(/\(.*\)$/,""),it.t)}).join("")+'</optgroup>';
 var tsel='<select data-i="'+i+'" data-g="t" aria-label="ケーブル'+(i+1)+'の種類">'+(r.kk?pg:'')+CT_GROUPS.map(function(g){return '<optgroup label="'+g[0]+'">'+g[1].map(function(k){return opt(k,CT_LBL[k]||k,it.t)}).join("")+'</optgroup>'}).join("")+(!r.kk?pg:'')+'<optgroup label="その他">'+opt("other",CT_LBL.other,it.t)+'</optgroup></select>';
