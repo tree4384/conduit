@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>配管区画選定</title>
-<meta name="description" content="ケーブルと本数から電線管の太さを選定し、区画貫通のスリーブ・開口と処理方法(認定工法)も選定。選定書をPDF・Excelで出力します。">
+<title>配管選定</title>
+<meta name="description" content="ケーブルと本数から電線管の太さを選定。断面図と電線管選定書をPDF・Excel、断面図をDXFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="配管区画">
+<meta name="apple-mobile-web-app-title" content="配管選定">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#eef2f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1719" media="(prefers-color-scheme: dark)">
@@ -903,9 +903,9 @@ window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTi
 <p class="shint" id="sHint" hidden>ホーム画面に追加して使うと、保存した現場が消えにくくなります(Safariの共有ボタン →「ホーム画面に追加」)。</p>
 </aside>
 <main>
-<header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">配管区画選定</h1>
+<header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">配管選定</h1>
 <p class="lead">配管ごとにケーブルと本数を入れて「計算する」を押すと、管種ごとの太さと占積率が出ます。断面図と選定書(PDF・Excel)、断面図のDXFも作れます。</p></header>
-<div class="mtab" id="mtab" role="group" aria-label="選定の種類"><button type="button" data-m="c" aria-pressed="true">電線管選定</button><button type="button" data-m="k" aria-pressed="false">区画貫通選定</button></div>
+<div class="mtab" id="mtab" style="display:none" role="group" aria-label="選定の種類"><button type="button" data-m="c" aria-pressed="true">電線管選定</button><button type="button" data-m="k" aria-pressed="false">区画貫通選定</button></div>
 <div class="klbar konly"><button type="button" class="klb" data-klopen><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h9.5a2 2 0 0 1 2 2V17H6a2 2 0 0 1-2-2z"/><path d="M4 15a2 2 0 0 1 2-2h9.5M7.5 7h5M7.5 10h3"/></svg>工法一覧</button></div>
 <div class="layout"><div class="colL">
 
@@ -934,7 +934,7 @@ window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTi
 <p><b>管の太さ</b>は、断面積の合計が管の内断面積の32%以下になる最小の太さです(内線規程 3110-5の考え方)。管の屈曲が少なく、引き入れ・引き替えが容易な場合は48%以下で選べます。どちらで選ぶかは配管ごとに決めてください。各管の許容断面積(内断面積×32%・48%)は1mm²未満を切り捨てています。</p>
 <p><b>ケーブル1本のとき</b>の「内径 ≧ 外径 × 1.5」は、内線規程 3165節(ケーブルを管に収める場合)の考え方による確認で、いつも確認します。</p>
 <p><b>管の内径</b>は次の値です。厚鋼・薄鋼・ねじなし電線管は JIS C 8305 の外径と厚さから求めた値。VE管は JIS C 8430 の内径。PF管・CD管は JIS C 8411 製品の近似内径で、PFは安全側に PFD(複層管)の値を使っています(PFD 42は40mm、54は52mm。PFS は42・54mm)。MFXは未来工業「ミラレックスR」(PFS、JIS C 8411)のカタログ値。FEP管は JIS C 3653 附属書1相当の古河電工「エフレックス」の内径(許容差±2〜4mm)です。製品によって内径は少し違うので、使うメーカーのカタログでも確認してください。</p>
-<p class="conly"><b>電線管を管の中に入れる</b>ときは、ケーブルの種類で「電線管」を選びます。電線管は外径(JISなどの基準寸法。許容差は省略)で断面積を計算し、ケーブルと合わせて占積率を出します。電線管を含むときは、ケーブル1本のときの1.5倍の確認はしません。区画貫通の処理方法の判定は、上の「区画貫通選定」に切り替えて使います。</p>
+<p class="conly"><b>電線管を管の中に入れる</b>ときは、ケーブルの種類で「電線管」を選びます。電線管は外径(JISなどの基準寸法。許容差は省略)で断面積を計算し、ケーブルと合わせて占積率を出します。電線管を含むときは、ケーブル1本のときの1.5倍の確認はしません。区画貫通の処理方法の判定は、別アプリの「区画貫通選定」で行います。</p>
 <p class="konly"><b>区画貫通選定</b>は、貫通ごとに貫通物(ケーブル・電線管)を入れると、スリーブや開口に使う管種ごとに、占積率の基準以下で入る最小の太さを出し、選んだ処理方法の条件に合うかをOK・NGで判定します。</p>
 <p class="konly"><b>結果の表の「スリーブ」</b>は、区画に開ける穴(スリーブ・開口)です。処理方法の認定で使えるスリーブ(鋼製スリーブ・塩ビスリーブ・躯体開口)を、それぞれ貫通物が全部入る一番細いサイズで出します。鋼製スリーブは厚鋼電線管、塩ビスリーブはVP・VUの寸法で計算します。「躯体開口」はスリーブを入れない躯体の穴(コア抜きや、ボイドを抜いた穴)で、φ50〜φ300を5mmきざみで、入る一番小さい穴径を出します。ボイドは抜く型枠なので、区画貫通の候補には出しません。<b>使えるスリーブ</b>は、メーカーの資料で確認できたものだけにしています(フィブロックNEOのRC・ALC壁・床は鋼製・塩ビスリーブあり・なし、プラシールNF-12HMのPS060WL-1158・PS060FL-1160は塩ビ管スリーブあり・なし、イチジカン耐火SPOTとプチロクワイドの中空壁は鋼製スリーブ)。資料にスリーブの記載がない工法は「躯体開口」だけにしているので、スリーブを使いたいときは認定書・施工要領書で確認してください。法令による方法は、鋼製スリーブか躯体開口(防火区画のすき間は不燃材料で埋めるため、塩ビのスリーブは使いません)。判定は、処理方法の条件(最大の穴径・製品ごとの適用穴径・占積率の上限など)に合うかどうかです。たとえば製品の適用穴径がφ100〜110なら、外径114mmのVP100はNGになります。</p>
 <p class="konly"><b>金属管で貫通</b>は、建築基準法施行令 第129条の2の4 第1項第七号イ(貫通する部分と両側1m以内を不燃材料で造る)によります。貫通物がすべて鋼製の電線管(厚鋼・薄鋼・ねじなし)のときOKにします。</p>
@@ -1116,7 +1116,9 @@ var CHEV='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-widt
 var $=function(id){return document.getElementById(id)};
 var rows=[],nextId=1,LASTOS=[],LASTTSV="";
 /* 選定の種類。c: 電線管選定、k: 区画貫通選定。どちらの配管(貫通)も RWS に持ち、rows はいま見ている方 */
-var APPM="c",RWS={c:rows,k:[]};
+/* このアプリで使う選定の種類(2026-12 に配管選定と区画貫通選定を別アプリに分けた) */
+var FIXM="c";
+var APPM=FIXM,RWS={c:rows,k:[]};
 var PJ={title:"",name:"",date:"",co:"",by:"",ppr:"a4",era:"w",r15:true,show:PK_DEF.slice(),figs:true,fk:"",cp:[],am:"c",ktitle:"",kshow:null,km:[]};
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -2668,7 +2670,7 @@ PJ={title:"",name:"",date:"",co:"",by:"",ppr:"a4",era:"w",r15:true,show:PK_DEF.s
 for(var k in PJ){if(pj[k]!=null)PJ[k]=pj[k]}
 PJ.cp=normCP(pj.cp);applyCP();
 PJ.r15=true;PJ.figs=pj.figs!==false;if(!PIPE[PJ.fk])PJ.fk="";PJ.show=Array.isArray(pj.show)?pj.show.filter(function(K){return !!PIPE[K]}):PK_DEF.slice();
-PJ.km=normKM(pj.km);PJ.am=pj.am==="k"?"k":"c";APPM=PJ.am;PJ.kshow=Array.isArray(pj.kshow)?pj.kshow.filter(function(K){return !!PIPE[K]}):null;
+PJ.km=normKM(pj.km);PJ.am=FIXM;APPM=FIXM;PJ.kshow=Array.isArray(pj.kshow)?pj.kshow.filter(function(K){return !!PIPE[K]}):null;
 nextId=1;RWS.c=(Array.isArray(d.rows)?d.rows:[]).map(function(o){o=o||{};delete o.kk;return normRow(o)});
 /* 前の版(v1)で保存した貫通は、処理方法を「自動選定」に戻して読み込む(前の版の初めの値「金属管で貫通」や試しに選んだ工法が残らないように) */
 var km0=!(+d.v>=2);
@@ -3016,7 +3018,7 @@ var c=siteById(CUR);if(c){c.data=snap();c.name=siteName(c.data)}
 var list=SITES.filter(function(s){return !s.fresh}).map(function(s){return {id:s.id,name:s.name,updated:s.updated,data:s.data||{}}});
 if(!list.length){bkMsg("書き出す現場がまだありません。",true);return}
 var body=JSON.stringify({app:"cs-calc",format:1,exported:Date.now(),list:list},null,1);
-deliverFile(new Blob([body],{type:"application/json"}),"配管区画選定_現場データ_"+ymd()+".json",$("bkMsg"),true)});
+deliverFile(new Blob([body],{type:"application/json"}),"配管選定_現場データ_"+ymd()+".json",$("bkMsg"),true)});
 $("bkIn").addEventListener("click",function(){$("bkFile").value="";$("bkFile").click()});
 $("bkFile").addEventListener("change",function(){
 var f=this.files&&this.files[0];if(!f)return;
@@ -3282,7 +3284,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
 window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();
 </script>
 <script>
-/* ===== AI要約・チェック(Gemini)・配管区画選定アプリ(電線管選定)の設定 ===== */
+/* ===== AI要約・チェック(Gemini)・配管選定アプリの設定 ===== */
 /* 計算結果のカードの下の段(rfoot)に、左に「計算のしくみと根拠」、右に「AIチェック」の小さいボタンを置く。
    どちらも押すと下から出るシートで開く(ページを長くしないため) */
 function rfoot(host){var b=host&&(host.querySelector(".rbody")||host);if(!b)return null;var f=null;for(var i=0;i<b.children.length;i++)if(b.children[i].classList.contains("rfoot"))f=b.children[i];
@@ -3362,7 +3364,7 @@ sends:"配管名・貫通番号・区間や場所・備考",
 lead:"計算結果をGoogleのAI(Gemini)に送ります。",
 get empty(){return APPM==="k"?"貫通物の入力がまだないので、AIに送るものがありません。貫通物と本数を入れて「計算する」を押してください。":"ケーブルの入力がまだないので、AIに送るものがありません。ケーブルと本数を入れて「計算する」を押してください。"},
 sys:function(){return APPM==="k"?CHK_K+"\n# 要約(overview・points)の書き方\n"+PTS_K:CHK+"\n# 要約(overview・points)の書き方\n"+PTS}};
-var CHK="あなたは日本の電気工事(電線管の配管・配線)にくわしい技術者です。配管区画選定アプリの電線管選定(占積率による選定)の結果を、第三者の目でチェックし、あわせて現場の人がひと目でわかる要約も書いてください。\n"+
+var CHK="あなたは日本の電気工事(電線管の配管・配線)にくわしい技術者です。配管選定アプリ(電線管の占積率による選定)の結果を、第三者の目でチェックし、あわせて現場の人がひと目でわかる要約も書いてください。\n"+
 "# 見るところ\n"+
 "1. 入力の不自然さ: ケーブルの種類・サイズ・心数・本数の組み合わせ(例: 三相の幹線なのに本数が合わない、CVTを3本など)、「その他」で入れた外径が一般的な値から大きく外れていないか、区間・用途とケーブルの組み合わせ。\n"+
 "2. 検算: ケーブル断面積、合計、占積率、許容断面積を、下の方法で数字を当てはめて確かめる。\n"+
@@ -3372,7 +3374,7 @@ var CHK="あなたは日本の電気工事(電線管の配管・配線)にくわ
 "- ケーブル断面積は π/4×外径²(1本あたり0.1mm²に丸め)、平形は短径×長径。許容断面積は内断面積×基準の%(1mm²未満切り捨て)。\n"+
 "- 管種ごとに、基準以下で入る最小のサイズを並べている。どの管種を使うかは利用者が決める。\n"+
 "- 外径・内径はアプリの表(メーカー資料やJIS)の値。";
-var CHK_K="あなたは日本の電気工事の防火区画貫通処理にくわしい技術者です。配管区画選定アプリの区画貫通選定(ケーブル・電線管が防火区画の壁・床を貫通する部分の処理方法と、スリーブ・開口の大きさ)の結果を、第三者の目でチェックし、あわせて現場の人がひと目でわかる要約も書いてください。\n"+
+var CHK_K="あなたは日本の電気工事の防火区画貫通処理にくわしい技術者です。区画貫通選定アプリ(ケーブル・電線管が防火区画の壁・床を貫通する部分の処理方法と、スリーブ・開口の大きさ)の結果を、第三者の目でチェックし、あわせて現場の人がひと目でわかる要約も書いてください。\n"+
 "# 見るところ\n"+
 "1. 入力の不自然さ: 区画の種類(RC・ALC壁、中空壁、片壁、RC・ALC床)と厚さ、耐火時間、開口形状と寸法、貫通物の種類・サイズ・本数の組み合わせ。\n"+
 "2. 検算: 貫通物の断面積の合計、スリーブの内断面積(躯体開口は穴径、角穴は幅×高さ)、占積率、貫通穴面積を、下の方法で数字を当てはめて確かめる。\n"+
