@@ -197,6 +197,9 @@ td.ng{font-weight:700}
 .rbbar{display:flex;justify-content:flex-end;gap:14px;margin:-2px 0 8px;font-size:.8rem}
 .rbt{min-width:0;line-height:1.45}
 .rbt b{font-size:.95rem}
+/* 結果のまとまりの見出し: 長い英数字の名前でも画面を横に広げない。狭い画面(379px以下)は断面積計を名前の下の行へ(名前が縦に1文字ずつにならないように) */
+.rbt b{overflow-wrap:anywhere}
+@media (max-width:379px){.rbh{grid-template-columns:auto minmax(0,1fr) auto;row-gap:2px}.rbh>.rbs{grid-column:2/-1;grid-row:2;text-align:left;white-space:normal}.rbh>.rbs br{display:none}.rbh>.rbs>.dim:last-child{display:inline-block}.rbh>.rbs>.dim:last-child::before{content:" ・ "}}
 .ckw{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
 #rt .ck th,#rt .ck td{padding:6px 10px;text-align:left;border-right:0;white-space:normal;overflow-wrap:anywhere}
 #rt .ck thead th{font-size:.72rem;font-weight:600;color:var(--sub);background:var(--head);border-bottom:1px solid var(--line)}
@@ -205,6 +208,8 @@ td.ng{font-weight:700}
 .ck .cka{display:block;font-size:.68rem;color:var(--sub);font-weight:400}
 .ck tfoot td{font-size:.85rem;background:var(--head);border-top:1px solid var(--line);color:var(--ink)}
 .ck tfoot td:first-child{font-weight:700;color:var(--sub)}
+/* 狭い画面: 見出し(貫通物・サイズ)とサイズ(G16 など)を1文字ずつ折り返さない(2026-12-18) */
+@media (max-width:379px){#rt .ck th,#rt .ck td{padding:6px 6px}#rt .ck thead th{word-break:keep-all}#rt .ck td:nth-child(2){white-space:nowrap}}
 .rbs{text-align:right;font-size:.8rem;line-height:1.45;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rbs b{font-size:1rem}
 .rbe{margin:0;font-size:.85rem}
@@ -269,7 +274,9 @@ td.ng{font-weight:700}
 /* ===== 現場一覧(サイドバー)。広い画面は左に固定、狭い画面は引き出し ===== */
 #side{position:fixed;left:0;top:0;bottom:0;width:276px;z-index:40;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:12px;transform:translateX(-105%);transition:transform .2s ease}
 #side.open{transform:none;box-shadow:0 0 0 100vmax rgba(8,14,22,.38)}
-@media (prefers-reduced-motion:reduce){#side{transition:none}}
+/* 閉じているサイドパネルは画面の外にあるだけなので、Tab・読み上げでも届かないようにかくす(閉じる動きが終わってから。2026-12-18) */
+#side:not(.open){visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+@media (prefers-reduced-motion:reduce){#side,#side:not(.open){transition:none}}
 .shd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .shd h2{margin:0;font-size:.95rem}
 .sx{font:inherit;border:0;background:none;color:var(--sub);cursor:pointer;padding:6px 8px;border-radius:8px}
@@ -308,6 +315,7 @@ td.ng{font-weight:700}
 .sbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:1280px){
 #side{transform:none;box-shadow:none}
+#side:not(.open){visibility:visible}
 body{padding-left:calc(276px + 20px)}
 .sbtn,#sClose{display:none}
 }
@@ -1007,7 +1015,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .tabs button[aria-selected="true"]{font-weight:800}
 .chip{border-radius:11px 11px 0 0}
 @media (prefers-reduced-motion:reduce){.btn,.seg button,input,select,textarea{transition:none}.btn:active:not(:disabled),.mini:active:not(:disabled){transform:none}}
-.btns{background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:18px 18px 0 0}
+.btns:has(>#go),.btns:has(>#hgo){background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:18px 18px 0 0}
 .btns::before{display:none}
 .btn:not(.pri){background:var(--brb);border-color:transparent}
 .btn:not(.pri):hover{background:var(--brz)}
@@ -1218,6 +1226,15 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .rct .v small{font-family:var(--font);font-weight:600}
 .rct .rbar{display:none}
 .rcs b,.rcb b{font-weight:700}
+/* オン・オフのボタン(aria-pressed の .btn。写真台帳の「工事黒板」など)は、オンのときアクセント色で塗る(上の .btn:not(.pri) で白に戻らないように。2026-12-18) */
+.btn:not(.pri)[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+/* まとめの数字カード: 数字はカードの幅に合わせて小さくし、入りきらない大きい数字は「…」で切らずに折り返す。iPhone SE の幅では見出しと下の文字も折り返す(2026-12-18) */
+.kpc{container-type:inline-size}
+.kpc .v{font-size:clamp(.88rem,21cqi,1.28rem);white-space:normal;overflow-wrap:anywhere}
+@media (max-width:379px){.kpc{padding:6px 7px 7px}.kpc .k,.kpc .n{white-space:normal;overflow-wrap:anywhere;line-height:1.25}.kpc .v small{margin-left:1px}}
+/* 条件・補正・備考などの切り替えが狭い画面で重ならないように: 400px以下は「たたむ」をマークだけにする(文字は読み上げ用に残す)。iPhone SE(320)は切り替えの絵のマークも省く(2026-12-18) */
+@media (max-width:400px){.optc{padding-inline:4px}.cbody>.opt:has(+ .secx) .optb{margin-right:2.9rem}.cbody>.opt+.secx{width:2.6rem;padding:4px 0;font-size:0}.cbody>.opt+.secx::after{font-size:.85rem;margin:0}}
+@media (max-width:359px){.optc b::before{display:none}}
 @media (prefers-reduced-motion:no-preference){.gbar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
 </style>
 <style id="ds-dash-cd-css">
@@ -1240,6 +1257,23 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .pcr .gbl b.ng{color:var(--ng)}
 .rb{border-top-color:var(--line)}
 .rbh .rn{background:var(--acc);color:var(--on-acc)}
+/* 狭い画面(iPhone SE 320)ではみ出さない・切れないように(2026-12-18): 管種の名前は最低4.5文字ぶん、「48%なら…」は次の行へ。ケーブルのボタンは2行まで折り返し、断面積の枠の数字は幅に合わせる。計算結果の見出しの「収容不可・要確認」は折り返して見せる */
+.pcn{min-width:4.5em}
+@media (max-width:359px){.pct{flex-wrap:wrap;row-gap:0}.pc48{order:5;flex-basis:100%}
+.itx .itl{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;overflow-wrap:anywhere}
+.itx:has(.itw){height:auto;min-height:2.75rem;padding-block:4px}
+.itx .its{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+.ita b{font-size:clamp(.7rem,3.3vw,.88rem)}}
+@media (max-width:479px){.rst{white-space:normal;line-height:1.25}}
+@media (max-width:359px){.rst{font-size:.74rem}}
+/* まとめの数字カード: 「mm²」などの単位は途中で折り返さない、狭い画面で下の名前は2行まで。計算結果の見出しの状態は語の途中で折り返さない(2026-12-18) */
+.kpc .v small{white-space:nowrap}
+@media (max-width:479px){.rst{word-break:keep-all;overflow-wrap:anywhere}.rst>span{white-space:nowrap}}
+/* iPhone SE(320)など: 「表をコピー」はマークだけにして、見出しの状態(「収容不可 2」など)が切れないようにする */
+@media (max-width:379px){summary>#copy{font-size:0;padding-left:9px;padding-right:9px}summary>#copy::before{width:18px;height:18px;margin-right:0}}
+@media (max-width:379px){.kpc .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+/* 大きい数字(6けた以上)は字を小さくして、単位と同じ行に収める */
+.kpc .v.lg{font-size:clamp(.78rem,15cqi,1.28rem)}
 </style>
 <script id="ds-dash-js">
 /* ===== ダッシュボード風の仕組み(4つのアプリで共通の部品) ===== */
@@ -1264,20 +1298,27 @@ sync()}
 <script id="ds-dash-cd">
 /* 配管選定・区画貫通選定: 計算結果のまとめ・数字カードと、スマホ用の管種ごとの一覧(占積率と基準の線) */
 function cdNm(o,i){return (typeof rowLabel==="function"?rowLabel(o.r,i):"")||(o.r&&o.r.name)||"配管"+(i+1)}
-function cdQ(o){if(o.err)return null;try{var K=figK(o);return K?figQ(figO(o),K):null}catch(e){return null}}
-function cdSumHTML(os,KK){var n=os.length;if(!n)return "";var U=KK?"貫通":"配管",errN=0,okN=0,ngN=[],mt=null,mi=-1,mq=null,qi=-1,mf=null,fi=-1;
-os.forEach(function(o,i){if(o.err){errN++;return}if(KK){if(o.kok)okN++;else ngN.push(cdNm(o,i))}
+/* 区画貫通の自動選定: 結果にはほかの工法のスリーブ(q.km つき)も入るので、おすすめ工法のスリーブのうち一番細く収まるもの(おすすめの開口)を使う */
+function cdQ(o){if(o.err)return null;try{var O=figO(o);if(O.auto&&O.km&&O.r&&O.r.kk&&O.r.sh!=="r"){var b=null,bd=0;figPipes(O).forEach(function(q){if(q.km||q.kok===false)return;var d=(typeof pipeOD==="function"?pipeOD(q.p):0)||q.p[2]||0;if(!b||d<bd){b=q;bd=d}});if(b)return b}
+var K=figK(o);return K?figQ(O,K):null}catch(e){return null}}
+/* 断面積の合計: 大きい数字(10万mm²以上)は整数にして3けたごとにカンマ */
+function cdMm(x){return x>=1e5?Math.round(x).toLocaleString("ja-JP"):f1(x)}
+/* どの管種にも入らない配管(表がすべて「収容不可」)。選定できたとは数えない */
+function cdNoFit(o){try{return !!(o&&!o.err&&!(o.r&&o.r.kk)&&!figPipes(o).length)}catch(e){return false}}
+function cdSumHTML(os,KK){var n=os.length;if(!n)return "";var U=KK?"貫通":"配管",errN=0,nfN=0,okN=0,ngN=[],mt=null,mi=-1,mq=null,qi=-1,mf=null,fi=-1;
+os.forEach(function(o,i){if(o.err){errN++;return}if(KK){if(o.kok)okN++;else ngN.push(cdNm(o,i))}else if(cdNoFit(o))nfN++;
 if(o.total!=null&&(mt===null||o.total>mt)){mt=o.total;mi=i}
 var q=cdQ(o);if(q&&q.p){var d=(typeof pipeOD==="function"?pipeOD(q.p):0)||q.p[2]||0;if(mq===null||d>mq.d){mq={d:d,q:q};qi=i}if(mf===null||q.fill/(q.lim||o.rt||32)>mf.r){mf={r:q.fill/(q.lim||o.rt||32),q:q,rt:q.lim||o.rt};fi=i}}});
 var t='<p class="take">';
 if(KK){t+=(n===1?'判定は'+(errN?'<span class="ng">要確認</span>':okN?'<b>OK</b>':'<span class="ng">NG</span>')+'です。':(okN===n?'<b>'+n+'</b>か所すべてOKです。':'<b>'+n+'</b>か所のうち<b>'+okN+'</b>か所がOK。'+(ngN.length?'<span class="ng">NGは '+esc(ngN.join("・"))+'</span>。':'')+(errN?'<span class="ng">要確認が'+errN+'か所</span>。':'')))}
-else{t+=errN===n?'<span class="ng">まだ選定できていません</span>(ケーブルと本数を入れて「計算」)。':(errN?'<b>'+n+'</b>配管のうち<b>'+(n-errN)+'</b>配管を選定しました(<span class="ng">要確認 '+errN+'</span>)。':'<b>'+n+'</b>配管を選定しました。');
+else{var selN=n-errN-nfN,bad=[];if(nfN)bad.push('収容不可 '+nfN);if(errN)bad.push('要確認 '+errN);
+t+=errN===n?'<span class="ng">まだ選定できていません</span>(ケーブルと本数を入れて「計算」)。':!selN?(n>1?'<b>'+n+'</b>配管とも':'')+'<span class="ng">選定できませんでした('+bad.join('・')+')</span>。':(bad.length?'<b>'+n+'</b>配管のうち<b>'+selN+'</b>配管を選定しました(<span class="ng">'+bad.join('・')+'</span>)。':'<b>'+n+'</b>配管を選定しました。');
 if(mq)t+=(n>1?'いちばん太いのは「'+esc(cdNm(os[qi],qi))+'」の':'')+'<b>'+esc(mq.q.p[0])+'</b>(占積率 '+mq.q.fill.toFixed(1)+'%)。'}
 t+='</p>';
 var k='<div class="kp">';
 if(KK)k+='<div class="kpc '+(okN===n?'good':'bad')+'"><div class="k">判定</div><div class="v">'+okN+'<small>/ '+n+' OK</small></div><div class="n">'+(okN===n?'すべてOK':(ngN.length?'NG '+ngN.length:'')+(ngN.length&&errN?'・':'')+(errN?'要確認 '+errN:''))+'</div></div>';
-else k+='<div class="kpc'+(errN?' bad':' good')+'"><div class="k">選定した配管</div><div class="v">'+(n-errN)+'<small>/ '+n+'</small></div><div class="n">'+(errN?'要確認 '+errN:'すべて選定ずみ')+'</div></div>';
-k+='<div class="kpc"><div class="k">最大の断面積計</div><div class="v">'+(mt!==null?f1(mt)+'<small>mm²</small>':'-')+'</div><div class="n">'+(mi>=0?esc(cdNm(os[mi],mi)):'')+'</div></div>';
+else k+='<div class="kpc'+(errN||nfN?' bad':' good')+'"><div class="k">選定した配管</div><div class="v">'+(n-errN-nfN)+'<small>/ '+n+'</small></div><div class="n">'+(errN||nfN?[nfN?'収容不可 '+nfN:'',errN?'要確認 '+errN:''].filter(Boolean).join('・'):'すべて選定ずみ')+'</div></div>';
+var mts=mt!==null?cdMm(mt):"";k+='<div class="kpc"><div class="k">最大断面積計</div><div class="v'+(mts.length>5?' lg':'')+'">'+(mt!==null?mts+'<small>mm²</small>':'-')+'</div><div class="n">'+(mi>=0?esc(cdNm(os[mi],mi)):'')+'</div></div>';
 k+='<div class="kpc'+(mf&&mf.r>1?' bad':'')+'"><div class="k">最大の占積率</div><div class="v">'+(mf?mf.q.fill.toFixed(1)+'<small>%</small>':'-')+'</div><div class="n">'+(mf?(KK?'上限 ':'基準 ')+mf.rt+'%・'+esc(cdNm(os[fi],fi)):'')+'</div></div>';
 return '<div class="rsum">'+t+k+'</div></div>'}
 /* スマホ用: 管種ごとに1行。サイズ・占積率・基準の線。タップで断面図をその管種にする(表の行と同じ) */
@@ -1957,9 +1998,9 @@ function tl(a){return a.map(function(x){return String(x==null?"":x).replace(/[\t
 /* 計算結果の表の上に出すケーブルの一覧(種別・サイズ・外径・本数) */
 function cabTable(o){return '<div class="ckw"><table class="ck"><thead><tr><th>'+(o.r.kk?'貫通物':'ケーブル')+'</th><th>サイズ</th><th class="n">外径<br>(mm)</th><th class="n">本数</th><th class="n">断面積<br>(mm²)</th></tr></thead><tbody>'+
 o.its.map(function(x){var L=String(x.lbl),k=L.indexOf(" "),ty=x.cty!=null?x.cty:k>0?L.slice(0,k):L,sz=x.csz!=null?x.csz:k>0?L.slice(k+1):"-";
-return '<tr><td><b>'+esc(ty)+'</b></td><td>'+esc(sz)+'</td><td class="n">'+esc(x.odT)+'</td><td class="n"><b>'+x.n+'</b>本</td><td class="n"><b>'+f1(x.sub)+'</b>'+(x.n>1?'<span class="cka">1本 '+f1(x.a1)+'</span>':'')+'</td></tr>'}).join("")+'</tbody>'+
+return '<tr><td><b>'+esc(ty)+'</b></td><td>'+esc(sz)+'</td><td class="n">'+esc(x.odT)+'</td><td class="n"><b>'+x.n+'</b>本</td><td class="n"><b>'+(typeof cdMm==="function"?cdMm:f1)(x.sub)+'</b>'+(x.n>1?'<span class="cka">1本 '+f1(x.a1)+'</span>':'')+'</td></tr>'}).join("")+'</tbody>'+
 /* ケーブルの断面積(1本ぶん × 本数)と、その合計 */
-(o.its.length>1&&o.total!=null?'<tfoot><tr><td colspan="3">合計</td><td class="n"><b>'+o.cnt+'</b>本</td><td class="n"><b>'+f1(o.total)+'</b></td></tr></tfoot>':'')+'</table></div>'}
+(o.its.length>1&&o.total!=null?'<tfoot><tr><td colspan="3">合計</td><td class="n"><b>'+o.cnt+'</b>本</td><td class="n"><b>'+(typeof cdMm==="function"?cdMm:f1)(o.total)+'</b></td></tr></tfoot>':'')+'</table></div>'}
 /* バーの全長 = 管の内断面積(100%)。塗りがケーブルの占める割合、縦線が基準 */
 function fillBar(q,rt){var w=Math.min(100,q.fill);return '<span class="fb" style="--rt:'+rt+'%" aria-hidden="true"><i style="width:'+w.toFixed(1)+'%"></i></span>'}
 function kWhyAll(o,q){return (o.kw||[]).concat(q&&q.kw?q.kw:[])}
@@ -2022,7 +2063,7 @@ os.forEach(function(o,i){
 var r=o.r,nm=rowLabel(r,i),cab=o.its.map(function(x){return esc(x.lbl)+' ×'+x.n}).join("<br>"),cabT=o.its.map(function(x){return x.lbl+"×"+x.n}).join(" / ");
 if(i===0&&os.length>1)h+='<div class="rbbar"><button type="button" class="fgall" data-rball="1">全部たたむ</button><button type="button" class="fgall" data-rball="0">全部ひらく</button></div>';
 h+='<section class="rb'+(r.rx?' rbx':'')+'" data-oi="'+i+'"><div class="rbh" title="タップでたたむ・ひらく"><span class="rn">'+(i+1)+'</span><div class="rbt"><b>'+esc(nm)+'</b>'+(r.sec?'<span class="dim"> '+esc(r.sec)+'</span>':'')+'<span class="rbsm">'+rbSum(o,KK)+'</span></div>'+
-(o.total!=null?'<div class="rbs"><span class="dim">断面積計</span> <b>'+f1(o.total)+'</b> mm²<br><span class="dim">'+o.cnt+'本 ・ '+(KK?'上限 ':'基準 ')+rtText(o)+'</span></div>':'<div></div>')+'<button type="button" class="rbtg" data-rbtg aria-expanded="'+(!r.rx)+'" aria-label="'+esc(nm)+'をたたむ・ひらく"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button></div>';
+(o.total!=null?'<div class="rbs"><span class="dim">断面積計</span> <b>'+(typeof cdMm==="function"?cdMm:f1)(o.total)+'</b> mm²<br><span class="dim">'+o.cnt+'本 ・ '+(KK?'上限 ':'基準 ')+rtText(o)+'</span></div>':'<div></div>')+'<button type="button" class="rbtg" data-rbtg aria-expanded="'+(!r.rx)+'" aria-label="'+esc(nm)+'をたたむ・ひらく"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button></div>';
 var memo=memoOf(o);
 if(o.its.length&&o.r.kk)h+=cabTable(o);/* 配管選定では、ケーブルの外径・断面積は入力カードに出すので、結果には出さない */
 if(KK)h+=kJudgeBox(o);
@@ -2367,7 +2408,7 @@ if(L.it){var it=L.it,X=cx+it.x,Y=cy-it.y,sx,sy;
 if(it.h>0){sx=it.v?X+it.rr:X+it.h+it.rr;sy=Y}else{var dx=x0-X,dy=uy-Y,dl=Math.sqrt(dx*dx+dy*dy)||1;sx=X+dx/dl*it.rr;sy=Y+dy/dl*it.rr}
 ln(LL,7,sx,sy,x0,uy);ci(LL,7,sx,sy,.4)}
 ln(LL,7,x0,uy,x0+L.w+1,uy);tx(LT,7,x0+.5,L.y,H,L.t)});
-var fn=((APPM==="k"?"区画貫通断面図_":"電線管断面図_")+(r.name||"配管"+(idx+1))+"_"+p[0]).replace(/[\\\/:*?"<>|\s]/g,"")+".dxf";
+var fn=(APPM==="k"?"区画貫通断面図_":"電線管断面図_")+(String(r.name||"配管"+(idx+1)).replace(FN_NG,"").replace(/\s/g,"").slice(0,40)||(APPM==="k"?"貫通":"配管")+(idx+1))+"_"+String(p[0]).replace(FN_NG,"").replace(/\s/g,"")+"_"+ymd()+".dxf";
 return {dxf:dxfDoc(E,[[LW,7],[LP,7],[LC,5],[LL,7],[LT,7]]),fn:fn,miss:pk.miss}}
 /* ===================== 選定書・計算書(表)のDXF書き出し =====================
    PDFと同じ紙面をA3で組み、罫線は線、文字は文字のまま、縮尺1/1(mm)のDXFにする。
@@ -2421,22 +2462,23 @@ pg.remove()})}
 finally{document.body.removeChild(host)}
 return dxfDoc(E,[[LW,7],[LK,7],[LT,7]],[GAPX*pages.length-20,297])}
 /* 「DXFで保存」: 今の紙面をA3で組み直してDXFにする。title: 題名、msg: お知らせを出す場所 */
-function saveSheetDxf(build,title,msg){
+async function saveSheetDxf(build,title,msg){
+var fn=docFn(title,"dxf",true),ph=await prePick(fn);if(ph==="cancel"){msg.textContent="";return}
 function go(inG){try{
 var keep=PJ.ppr,pages;PJ.ppr="a3";try{pages=build()}finally{PJ.ppr=keep}
-var dxf=sheetsToDxf(pages),fn=String(title).replace(/[\\\/:*?"<>|]/g,"")+(PJ.name?"_"+PJ.name.replace(/[\\\/:*?"<>|\s]/g,""):"")+".dxf";
-deliverFile(new Blob([toSjis(dxf)],{type:"application/dxf"}),fn,msg,inG)}catch(e){msg.textContent="DXFを作れませんでした: "+(e&&e.message||e)}}
+deliverFile(new Blob([toSjis(sheetsToDxf(pages))],{type:"application/dxf"}),fn,msg,inG,ph)}catch(e){failPicked(msg,"DXFを作れませんでした: "+(e&&e.message||e),ph)}}
 if(window.SJIS_T){go(true);return}
 msg.textContent="準備しています…";
-sjLoad().then(function(){go(false)},function(e){msg.textContent=e.message+"。電波のあるところで一度アプリを開き直してください。"})}
+sjLoad().then(function(){go(false)},function(e){failPicked(msg,e.message+"。電波のあるところで一度アプリを開き直してください。",ph)})}
 /* 計算結果の断面図の下の「断面図をDXFで保存」 */
-function saveDxf(btn){
+async function saveDxf(btn){
 var blk=btn.closest(".rb");if(!blk)return;var i=+blk.getAttribute("data-oi"),o=LASTOS[i],msg=blk.querySelector(".fgm");if(!o||!msg)return;
-function go(inG){try{var R=figDXF(figO(o),figK(o),i);if(!R)throw new Error("断面図がありません");
-deliverFile(new Blob([toSjis(R.dxf)],{type:"application/dxf"}),R.fn,msg,inG)}catch(e){msg.textContent="DXFを作れませんでした: "+(e&&e.message||e)}}
+var R;try{R=figDXF(figO(o),figK(o),i);if(!R)throw new Error("断面図がありません")}catch(e){msg.textContent="DXFを作れませんでした: "+(e&&e.message||e);return}
+var ph=await prePick(R.fn);if(ph==="cancel"){msg.textContent="";return}
+function go(inG){try{deliverFile(new Blob([toSjis(R.dxf)],{type:"application/dxf"}),R.fn,msg,inG,ph)}catch(e){failPicked(msg,"DXFを作れませんでした: "+(e&&e.message||e),ph)}}
 if(window.SJIS_T){go(true);return}
 msg.textContent="準備しています…";
-sjLoad().then(function(){go(false)},function(e){msg.textContent=e.message+"。電波のあるところで一度アプリを開き直してください。"})}
+sjLoad().then(function(){go(false)},function(e){failPicked(msg,e.message+"。電波のあるところで一度アプリを開き直してください。",ph)})}
 /* 文字コード表は、使う前に裏で読み込んでおく(ボタンを押したらすぐ保存できるように) */
 window.addEventListener("load",function(){setTimeout(function(){sjLoad().catch(function(){})},2500)});
 
@@ -2511,7 +2553,8 @@ function buildPages(){
 var os=LASTOS,host=document.createElement("div");
 host.style.cssText="position:absolute;left:-20000px;top:0;";document.body.appendChild(host);
 var pages=[],cur=null;
-function newPage(){cur=sheetShell("0 / 0");host.appendChild(cur);pages.push(cur);return cur.querySelector("table")}
+/* 1ページできたら裏の置き場から外す(配管が多いとき、前のページまで毎回レイアウトし直して遅くならないように) */
+function newPage(){if(cur&&cur.parentNode===host)host.removeChild(cur);cur=sheetShell("0 / 0");host.appendChild(cur);pages.push(cur);return cur.querySelector("table")}
 var tb=newPage();
 if(!os.length)tb.insertAdjacentHTML("beforeend",'<tbody><tr><td colspan="'+curCols().length+'">'+(APPM==="k"?'貫通':'配管')+'がありません</td></tr></tbody>');
 function over(){var box=cur.querySelector(".tb");return box.scrollHeight>box.clientHeight+1}
@@ -2526,8 +2569,13 @@ s0=e;if(s0<N)tb=newPage()}}
 pages.forEach(function(p,k){p.querySelector(".pg").textContent=(k+1)+" / "+pages.length});
 document.body.removeChild(host);
 return pages}
-function renderPreview(){
-var pv=$("pv");pv.innerHTML="";
+/* 選定書のプレビューは、続けて呼ばれたら最後の1回だけ作る(計算・読み込み・件名の入力のたびに全ページを組み直して重くならないように)。
+   選定書(#outC)をたたんでいるときは作らない(開いたときに作る) */
+var PVT=0;
+function renderPreview(){clearTimeout(PVT);PVT=setTimeout(renderPreviewNow,80)}
+function renderPreviewNow(){clearTimeout(PVT);PVT=0;
+var pv=$("pv"),oc=$("outC");if(oc&&oc.tagName==="DETAILS"&&!oc.open){pv.innerHTML="";return}
+pv.innerHTML="";
 var pages=allPages(),P=PAPER[PJ.ppr]||PAPER.a4;
 var w=Math.min(pv.clientWidth-28,P.w);if(!(w>0))w=P.w;var sc=w/P.w;
 pages.forEach(function(p){var b=document.createElement("div");b.className="pgbox";b.tabIndex=0;b.setAttribute("role","button");b.setAttribute("aria-label",(pv.children.length+1)+"ページ目を拡大して見る");b.style.width=(P.w*sc)+"px";b.style.height=(P.h*sc)+"px";p.style.transform="scale("+sc+")";b.appendChild(p);pv.appendChild(b)})}
@@ -2538,6 +2586,8 @@ var rzT;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTim
 async function makePdf(){
 var btn=$("pdf"),msg=$("pdfmsg"),TITLE=docTitle();
 if(!window.jspdf||!window.html2canvas){msg.textContent="PDFの部品を読み込めませんでした。ページを開き直してから、もう一度押してください。";return}
+/* パソコン: 押した直後に保存場所を選んでもらってから作る(prePick) */
+var fn=docFn(TITLE,"pdf"),ph=await prePick(fn);if(ph==="cancel"){msg.textContent="";return}
 if(!$("stale").hidden)runCalc();
 btn.disabled=true;msg.textContent="PDFを作っています…";
 var host=document.createElement("div");host.style.cssText="position:absolute;left:-20000px;top:0;";document.body.appendChild(host);
@@ -2554,9 +2604,8 @@ if(k>0)pdf.addPage(PJ.ppr,"landscape");
 pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,P.mm[0],P.mm[1])}
 pdf.setProperties({title:TITLE+" "+(PJ.name||"")});
 var blob=pdf.output("blob");
-var fn=TITLE.replace(/[\\\/:*?"<>|]/g,"")+(PJ.name?"_"+PJ.name.replace(/[\\\/:*?"<>|]/g,""):"")+".pdf";
-deliverFile(blob,fn,msg,false);
-}catch(e){msg.textContent="PDFを作れませんでした: "+(e&&e.message||e)}
+deliverFile(blob,fn,msg,false,ph);
+}catch(e){failPicked(msg,"PDFを作れませんでした: "+(e&&e.message||e),ph)}
 finally{if(host.parentNode)document.body.removeChild(host);btn.disabled=false}}
 
 /* ===== 入力カード ===== */
@@ -2738,13 +2787,16 @@ var ADDB=null;
 function renderChips(){ADDB=ADDB||$("add");$("chips").innerHTML=rows.map(function(r,i){return '<button type="button" class="chip" data-ci="'+i+'" aria-current="false"><span class="cn">'+(i+1)+'</span><span class="ct">'+esc(r.name||((r.kk?"貫通":"配管")+(i+1)))+'</span></button>'}).join("");if(ADDB)$("chips").appendChild(ADDB);setActive(Math.min(CUR_I,rows.length-1))}
 function setActive(i){i=Math.max(0,i);CUR_I=i;var c=$("chips"),ch=c.querySelectorAll(".chip");
 for(var k=0;k<ch.length;k++){var on=k===i;ch[k].setAttribute("aria-current",on?"true":"false");
-if(on){var L=ch[k].offsetLeft,W=ch[k].offsetWidth;if(L<c.scrollLeft)c.scrollLeft=L-4;else if(L+W>c.scrollLeft+c.clientWidth)c.scrollLeft=L+W-c.clientWidth+4}}
+/* 選んだタブをバーのまん中へ(タブが増えて横にスライドするとき。2026-12-18) */
+if(on&&c.scrollWidth>c.clientWidth+1){var R=ch[k].getBoundingClientRect(),L=R.left-c.getBoundingClientRect().left+c.scrollLeft,W=R.width,x=Math.max(0,Math.min(c.scrollWidth-c.clientWidth,L-(c.clientWidth-W)/2));if(Math.abs(x-c.scrollLeft)>2){try{c.scrollTo({left:x,behavior:rmotion()?"auto":"smooth"})}catch(e){c.scrollLeft=x}}}}
+/* 開いていた配管のタブを覚える(再読み込みしても同じタブに戻る) */
+try{if(CUR)localStorage.setItem("cs-cur-i",JSON.stringify({sid:CUR,i:i}))}catch(e){}
 $("rcount").textContent=(i+1)+" / "+rows.length;$("rPrev").disabled=i<=0;$("rNext").disabled=i>=rows.length-1;fitRows()}
 /* 横に並んだカードの高さを、いま見ているカードに合わせる(短いカードの下に大きな空きができないように) */
 var fitRO=window.ResizeObserver?new ResizeObserver(function(){fitRows()}):null,fitEl=null;
 function fitRows(){var box=$("rows"),c=cardEls()[CUR_I];if(!c){box.style.height="";return}
 if(fitRO&&fitEl!==c){if(fitEl)fitRO.unobserve(fitEl);fitRO.observe(c);fitEl=c}
-var h=c.offsetHeight;box.style.height=h?(h+8)+"px":""}
+var h=c.offsetHeight,v=h?(h+8)+"px":"";if(box.style.height!==v)box.style.height=v}
 if(window.MutationObserver)new MutationObserver(function(){fitRows()}).observe($("rows"),{childList:true});
 function goCard(i,instant){var cs=cardEls();if(!cs.length)return;i=Math.max(0,Math.min(cs.length-1,i));setActive(i);
 $("rows").scrollTo({left:cs[i].offsetLeft,behavior:(instant||rmotion())?"auto":"smooth"});
@@ -3150,7 +3202,8 @@ rows=RWS[APPM]}
 function writeLocal(){clearTimeout(lsT);lsT=null;try{localStorage.setItem(SKEY,JSON.stringify({list:SITES}));localStorage.setItem(CKEY,CUR||"")}catch(e){}}
 function applyState(d){if(window.aiReset)aiReset();
 LASTTSV="";$("tsv").hidden=true;$("cmsg").textContent="";$("pdfmsg").textContent="";
-load(d?clone(d):null);syncPJ();syncMode();CUR_I=0;renderRows();$("rows").scrollLeft=0;setActive(0);runCalc()}
+var keep=0;try{var ki=JSON.parse(localStorage.getItem("cs-cur-i")||"null");if(ki&&ki.sid===CUR&&ki.i>0)keep=Math.floor(+ki.i)||0}catch(e){}
+load(d?clone(d):null);syncPJ();syncMode();CUR_I=0;renderRows();$("rows").scrollLeft=0;setActive(0);if(keep>0&&rows.length>1)goCard(Math.min(keep,rows.length-1),true);runCalc()}
 function siteTouch(){
 var s=siteById(CUR);if(!s)return;
 s.data=snap();s.name=siteName(s.data);s.updated=Date.now();delete s.fresh;
@@ -3445,8 +3498,8 @@ var files=[
 return zip(files)}
 return {fromPages:fromPages}})();
 
-/* ===================== ファイルの保存(PDF・バックアップ) ===================== */
-/* iPhoneなどタッチ端末は共有シート(「ファイルに保存」やLINEで送る)、パソコンは普通のダウンロード */
+/* ===================== ファイルの保存(PDF・Excel・DXF・バックアップ) ===================== */
+/* iPhoneなどタッチ端末は共有シート(「ファイルに保存」やLINEで送る)、パソコンは「名前を付けて保存」(無ければ普通のダウンロード)。配管選定・区画貫通選定で同じコード */
 function isTouch(){try{return matchMedia("(pointer:coarse)").matches}catch(e){return false}}
 function shareable(file){try{return !!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){return false}}
 function downloadBlob(blob,fn){
@@ -3455,28 +3508,60 @@ a.href=u;a.download=fn;a.rel="noopener";document.body.appendChild(a);a.click();a
 setTimeout(function(){URL.revokeObjectURL(u)},60000)}
 function shareFile(file,el){
 return navigator.share({files:[file],title:file.name}).then(function(){el.textContent="保存・共有しました: "+file.name},
-function(e){if(e&&e.name==="AbortError"){el.textContent="キャンセルしました。"}else{downloadBlob(file,file.name);el.textContent="ダウンロードしました: "+file.name}})}
-/* inGesture: ボタンを押した直後で、そのまま共有シートを開ける状態かどうか */
-function deliverFile(blob,fn,el,inGesture){
-var file=null;try{file=new File([blob],fn,{type:blob.type||"application/octet-stream"})}catch(e){}
-el.classList&&el.classList.remove("ng");
-if(isTouch()&&shareable(file)){
-if(inGesture){shareFile(file,el);return}
-/* PDFは作るのに時間がかかるので、もう一度タップしてもらってから共有シートを開く */
+function(e){if(e&&e.name==="AbortError"){el.textContent=""}else{downloadBlob(file,file.name);el.textContent="ダウンロードしました: "+file.name}})}
+/* パソコン(指で操作しない端末)で「名前を付けて保存」(showSaveFilePicker)が使えるか。パソコンでは共有(navigator.share)は使わない(Windowsの共有画面が出るため) */
+function pcPick(){return !isTouch()&&typeof window.showSaveFilePicker==="function"}
+var SAVE_TY={pdf:["PDF","application/pdf"],xlsx:["Excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],dxf:["DXF","application/dxf"],json:["データ","application/json"],csv:["CSV","text/csv"]};
+/* 保存場所を選ぶ画面を開く。戻り値: 選んだ保存先 / "cancel"(やめた) / null(使えないのでダウンロードにする) */
+function pickHandle(fn){var m=/\.(\w+)$/.exec(fn),x=m&&SAVE_TY[m[1].toLowerCase()],o={suggestedName:fn};
+if(x){var ac={};ac[x[1]]=["."+m[1].toLowerCase()];o.types=[{description:x[0]+" ファイル",accept:ac}]}
+try{return window.showSaveFilePicker(o).then(function(h){return h},function(e){return e&&e.name==="AbortError"?"cancel":null})}catch(e){return Promise.resolve(null)}}
+/* 作るのに時間がかかるもの(PDF・Excel・DXF)は、パソコンでは押した直後に保存場所を選んでもらってから作る(作り終わってからでは保存の画面を開けないため)。
+   戻り値: null(スマホなど。選ばない) / "cancel" / "dl"(ダウンロードにする) / 選んだ保存先 */
+function prePick(fn){if(!pcPick())return Promise.resolve(null);return pickHandle(fn).then(function(h){return h||"dl"})}
+/* 作れなかったとき: 先に選んだ保存先に空のファイルが残らないように消す(消せないブラウザでは知らせる) */
+function failPicked(el,t,ph){el.textContent=t;if(!ph||ph==="dl")return;
+Promise.resolve().then(function(){if(typeof ph.remove!=="function")throw 0;return ph.remove()}).catch(function(){el.textContent=t+"(選んだ保存先に空のファイルができていたら消してください)"})}
+function savePicked(h,blob,fn,el){
+return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close()})}).then(function(){el.textContent="保存しました: "+(h.name||fn)},
+function(){downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn})}
+function pickAndSave(blob,fn,el){return pickHandle(fn).then(function(h){if(h==="cancel"){el.textContent="";return}
+if(h)return savePicked(h,blob,fn,el);downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn})}
+/* ボタンを押した直後でないとき(作るのに時間がかかったとき)は、もう一度押してもらってから保存の画面を開く */
+function saveBar(el,fn,label,go){
 el.innerHTML="";var w=document.createElement("span");w.className="savebar";
 var t=document.createElement("span");t.textContent=/\.pdf$/i.test(fn)?"PDFができました。":"ファイルができました。";
-var b=document.createElement("button");b.type="button";b.className="btn pri";b.textContent="保存・共有";
-b.addEventListener("click",function(){shareFile(file,el)});
-w.appendChild(t);w.appendChild(b);el.appendChild(w);b.focus();return}
+var b=document.createElement("button");b.type="button";b.className="btn pri";b.textContent=label;
+b.addEventListener("click",go);
+w.appendChild(t);w.appendChild(b);el.appendChild(w);b.focus()}
+/* inGesture: ボタンを押した直後で、そのまま共有シート・保存の画面を開ける状態かどうか
+   ph: 先に選んでおいた保存先(prePick)。"dl" はダウンロード */
+function deliverFile(blob,fn,el,inGesture,ph){
+var file=null;try{file=new File([blob],fn,{type:blob.type||"application/octet-stream"})}catch(e){}
+el.classList&&el.classList.remove("ng");
+if(ph&&ph!=="dl")return savePicked(ph,blob,fn,el);
+if(!ph&&pcPick()){
+if(inGesture)return pickAndSave(blob,fn,el);
+saveBar(el,fn,"保存",function(){pickAndSave(blob,fn,el)});return}
+if(!ph&&isTouch()&&shareable(file)){
+if(inGesture){shareFile(file,el);return}
+/* PDFは作るのに時間がかかるので、もう一度タップしてもらってから共有シートを開く */
+saveBar(el,fn,"保存・共有",function(){shareFile(file,el)});return}
 downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn}
+/* ファイル名に使えない文字(制御文字も)を除く */
+var FN_NG=/[\\\/:*?"<>|\u0000-\u001f\u007f]/g;
+/* 保存するファイル名: 題名_件名_日付.拡張子(ファイル名に使えない文字は除く。件名は40文字まで。nosp: 空白も除く) */
+function docFn(title,ext,nosp){var j=String(PJ.name||"").replace(FN_NG,"");if(nosp)j=j.replace(/\s/g,"");j=j.trim().slice(0,40);
+return String(title||"").replace(FN_NG,"").trim()+(j?"_"+j:"")+"_"+ymd()+"."+ext}
 
 /* 選定書をExcelで保存(PDFと同じ内容) */
-function makeXlsx(){
-var msg=$("pdfmsg"),TITLE=docTitle();
+async function makeXlsx(){
+var msg=$("pdfmsg"),TITLE=docTitle(),fn=docFn(TITLE,"xlsx"),ph=await prePick(fn);
+if(ph==="cancel"){msg.textContent="";return}
 if(!$("stale").hidden)runCalc();
 try{var blob=XL.fromPages(buildPages(),{sheet:TITLE.replace(/[\[\]:*?\/\\]/g,"").slice(0,31)||"選定書",paper:PJ.ppr});
-deliverFile(blob,TITLE.replace(/[\\\/:*?"<>|]/g,"")+(PJ.name?"_"+PJ.name.replace(/[\\\/:*?"<>|]/g,""):"")+".xlsx",msg,true)}
-catch(e){msg.textContent="Excelを作れませんでした: "+(e&&e.message||e)}}
+deliverFile(blob,fn,msg,true,ph)}
+catch(e){failPicked(msg,"Excelを作れませんでした: "+(e&&e.message||e),ph)}}
 $("xlsx").addEventListener("click",makeXlsx);
 $("dxf").addEventListener("click",function(){if(!$("stale").hidden)runCalc();saveSheetDxf(buildPages,docTitle(),$("pdfmsg"))});
 
@@ -4131,8 +4216,8 @@ Array.prototype.forEach.call(document.querySelectorAll("details.rcard>summary bu
 window.resOpen=function(id){var d=document.getElementById(id);if(d&&!d.open)d.open=true};
 window.resStale=function(id){var s=document.getElementById(id);if(s)s.classList.add("stale")};
 window.resSum=function(id,os,unit,judge){var s=document.getElementById(id);if(!s)return;
-var n=os.length,ng=0,er=0;os.forEach(function(o){if(o.err)er++;else if(judge&&o.ok===false)ng++});
-var a=[n+unit];if(ng)a.push('<span class="ng">NG '+ng+'</span>');if(er)a.push('<span class="ng">要確認 '+er+'</span>');if(judge&&n&&!ng&&!er&&os.some(function(o){return o.ok===true}))a.push('<span class="ok">すべてOK</span>');
+var n=os.length,ng=0,er=0,nf=0;os.forEach(function(o){if(o.err)er++;else if(judge&&o.ok===false)ng++;else if(!judge&&window.cdNoFit&&cdNoFit(o))nf++});
+var a=[n+unit];if(ng)a.push('<span class="ng">NG '+ng+'</span>');if(nf)a.push('<span class="ng">収容不可 '+nf+'</span>');if(er)a.push('<span class="ng">要確認 '+er+'</span>');if(judge&&n&&!ng&&!er&&os.some(function(o){return o.ok===true}))a.push('<span class="ok">すべてOK</span>');
 s.innerHTML=a.join(" ・ ");s.classList.remove("stale")};
 if(window.resInit)resInit();
 })();
