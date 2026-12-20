@@ -945,6 +945,19 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .whs.w4{padding:2px 8px 0}
 .whf{padding:10px 14px 14px}
 .whf .btn{width:100%;min-height:3rem;font-size:1rem}
+/* 現場の切り替えのホイール(2026-12-20。上の現場名を押すと出る。4つのアプリで同じ .swh…) */
+.swhg{padding:0;gap:0;overflow:hidden}
+.swhg>button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--acc);font:inherit;font-weight:700;min-height:2.25rem;-webkit-tap-highlight-color:transparent}
+.swhg>button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:999px}
+.swhg>.swhn{padding:0 9px 0 12px;flex:none;border-right:1px solid var(--line)}
+.swhg>.swhb{padding:0 11px 0 9px;min-width:0}
+.swhb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.swhb svg{width:14px;height:14px;flex:none;opacity:.75}
+#cpk.swh .whi span{font-size:1rem}
+.swhbt{display:flex;gap:8px}
+.swhbt .btn{flex:1 1 0;min-width:0}
+.swhl{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:8px;padding:6px 4px;text-align:center;font:inherit;font-size:.78rem;color:var(--sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.swhl:focus-visible{outline:2px solid var(--acc);border-radius:8px}
 
 /* 縦を短く(2026-12): ケーブルの行を少し低く、「＋ 追加」はうすい文字、比較管種のチップを小さく */
 .itx{height:2.5rem}
@@ -963,10 +976,13 @@ html.cpkon,html.cpkon body{overflow:hidden}
 <script>
 /* 開いたときはいつも一番上から(前に見ていた位置を復元しない) */
 try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
-window.addEventListener("pageshow",function(){window.scrollTo(0,0)});
+/* ただし外のリンクから戻ったとき(sessionStorage cs-ret、30分まで。ds-swh)は、元の位置に戻すので上へ動かさない */
+function csRet(){try{return !!sessionStorage.getItem("cs-ret")&&Date.now()-(+sessionStorage.getItem("cs-ret-t")||0)<1800e3}catch(e){return false}}
+window.CS_RET=csRet();
+window.addEventListener("pageshow",function(){if(!csRet()&&!window.CS_RET)window.scrollTo(0,0)});
 /* 起動直後に何かの拍子で画面が動いても、まだ触っていなければ一番上に戻す */
 (function(){var t=0;function u(){t=1}["pointerdown","touchstart","keydown","wheel"].forEach(function(e){window.addEventListener(e,u,{capture:true,passive:true})});
-window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTimeout(function(){if(!t&&window.scrollY>0)window.scrollTo(0,0)},ms)})})})();
+window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTimeout(function(){if(!t&&!window.CS_RET&&window.scrollY>0)window.scrollTo(0,0)},ms)})})})();
 </script>
 <style id="ds">
 /* デザイン層(4つのアプリで共通。work/ds.py で作る。色の違いはアクセント色だけ。ここより上の見た目を上書きする) */
@@ -1375,7 +1391,7 @@ return h+'</div>'}
 <p class="shint" id="sHint" hidden>ホーム画面に追加して使うと、保存した現場が消えにくくなります(Safariの共有ボタン →「ホーム画面に追加」)。</p>
 </aside>
 <main>
-<header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">配管選定</h1>
+<header class="top"><div class="topbar"><div class="sbtn swhg"><button type="button" class="swhn" id="sOpen" aria-controls="side" aria-expanded="false" aria-label="現場一覧"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><button type="button" class="swhb" id="swhB" aria-haspopup="dialog" title="現場を選ぶ"><span id="sCur">現場一覧</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></button></div><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">配管選定</h1>
 <p class="lead">配管ごとにケーブルと本数を入れて「計算」を押すと、管種ごとの太さと占積率が出ます。断面図と選定書(PDF・Excel)、断面図のDXFも作れます。</p></header>
 <div class="mtab" id="mtab" style="display:none" role="group" aria-label="選定の種類"><button type="button" data-m="c" aria-pressed="true">電線管選定</button><button type="button" data-m="k" aria-pressed="false">区画貫通選定</button></div>
 <div class="klbar konly"><button type="button" class="klb" data-klopen><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h9.5a2 2 0 0 1 2 2V17H6a2 2 0 0 1-2-2z"/><path d="M4 15a2 2 0 0 1 2-2h9.5M7.5 7h5M7.5 10h3"/></svg>工法一覧</button></div>
@@ -2865,11 +2881,7 @@ r.show=PK.filter(function(K){var b=card.querySelector('[data-pkr="'+K+'"]');retu
 var PKS=null;
 function pkTL(t){var pK=itPK(t);return pK?PIPE[pK].n.replace(/\(.*\)$/,""):(CT_LBL[t]||t)}
 function pkSL(t,v){var pK=itPK(t);if(pK)return v;var c=(CAB[t]||[]).filter(function(c){return cabKey(c)===v})[0];return c?c[0]+(c[1]?"-"+c[1]:""):v}
-function pkOpen(r,i,st){var it=i>=0?r.items[i]:null;
-/* 種類は、サイズまで選んであるときだけ「選択中」にする(新しい行の仮の種類は出さない) */
-var ok=!!(it&&it.t!=="other"&&it.s);PKS={rid:r.id,i:i,kk:!!r.kk,t:ok?it.t:"",s:ok?it.s:"",n:it?String(it.n||""):"",st:st||0,back:document.activeElement};
-if(PKS.st>=1&&!PKS.t)PKS.st=0;if(PKS.st>=2&&!PKS.s)PKS.st=PKS.t?1:0;
-var el=$("cpk");if(!el){el=document.createElement("div");el.id="cpk";el.className="cpk";el.hidden=true;
+function pkEl(){var el=$("cpk");if(!el){el=document.createElement("div");el.id="cpk";el.className="cpk";el.hidden=true;
 el.innerHTML='<div class="cpkbg" data-pkx></div><div class="cpks" role="dialog" aria-modal="true" aria-labelledby="cpkT" tabindex="-1"><div class="cpkh"><button type="button" class="cpkb" data-pkb aria-label="戻る"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button><div class="cpkt"><b id="cpkT"></b><span id="cpkS"></span></div><button type="button" class="cpkb" data-pkx aria-label="閉じる"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="cpkst" id="cpkSt"></div><div class="cpkl" id="cpkL"></div></div>';
 document.body.appendChild(el);
 el.addEventListener("click",pkWClick);
@@ -2884,7 +2896,12 @@ var b=e.target.closest("[data-pv]");if(!b)return;var v=b.getAttribute("data-pv")
 if(k==="t"){if(v!==PKS.t){PKS.s="";PKS.sg=null}PKS.t=v;if(v==="other"){pkDone();return}PKS.st=1;pkRender()}
 else if(k==="s"){PKS.s=v;PKS.st=2;pkRender()}
 else{PKS.n=v;pkDone()}});
-el.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();pkClose()}})}
+el.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();pkClose()}})}return el}
+function pkOpen(r,i,st){var it=i>=0?r.items[i]:null;
+/* 種類は、サイズまで選んであるときだけ「選択中」にする(新しい行の仮の種類は出さない) */
+var ok=!!(it&&it.t!=="other"&&it.s);PKS={rid:r.id,i:i,kk:!!r.kk,t:ok?it.t:"",s:ok?it.s:"",n:it?String(it.n||""):"",st:st||0,back:document.activeElement};
+if(PKS.st>=1&&!PKS.t)PKS.st=0;if(PKS.st>=2&&!PKS.s)PKS.st=PKS.t?1:0;
+var el=pkEl();el.classList.remove("swh");
 if(PKW)pkWPrep(PKS);el.classList.toggle("wh",PKW);if(PKW){el.classList.remove("two");el.hidden=false;pkWRender()}else{pkRender();el.hidden=false;pkScroll()}document.documentElement.classList.add("cpkon");requestAnimationFrame(function(){el.classList.add("on");el.querySelector(".cpks").focus({preventScroll:true})})}
 function pkItem(v,lbl,sub,on){return '<button type="button" class="cpki" data-pv="'+v+'"'+(on?' aria-current="true"':'')+'><span>'+esc(lbl)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+(on?'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>':'')+'</button>'}
 /* ===== 選択画面のホイール(iPhoneの日付・都道府県の選び方のように、指で上下に回して選ぶ) =====
@@ -4262,6 +4279,70 @@ document.querySelectorAll(SEL).forEach(add);
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.open&&d.matches&&d.matches(SEL))add(d)},true)})();
 </script>
 
+<script id="ds-swh">
+/* ===== 現場の切り替えのホイール・リンクの開き方(2026-12-20 持ち主の希望。4つのアプリで同じ動き) =====
+   ①上の現場名(#swhB)を押すと「現場を選ぶ」ホイール。選択画面と同じ #cpk(pkEl・pkWRender)を使い、並びは現場一覧と同じ(新しく更新した順)。
+     「決定」で一覧と同じ openSite を通す。キャンセル・今と同じ現場は何もしない。現場が1つだけのときは一覧(サイドパネル)を開く。
+   ②ホーム画面のアプリ(standalone)では、外の https リンク(target=_blank)を同じ窓で開く(iPhone はアプリの上に重なる画面で開くので、Safari へ移らない)。
+     戻ったときに読み直されても、開いていたシート・ダイアログ・たたみの開閉・位置に戻す(sessionStorage cs-ret、30分まで)。ブラウザで開いたときは今までどおり新しいタブ。 */
+(function(){
+function swhSites(){return SITES.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)})}
+function swhOpen(){
+/* 1つだけなら一覧を開く(同じクリックで「外を押したら閉じる」が走らないよう、あとで開く) */
+if(SITES.length<2){setTimeout(openSide,0);return}
+var L=swhSites().map(function(s){return [s.id,String(s.name||"").trim()||"無題",fmtWhen(s.updated)]});
+var P={swh:true,st:0,names:["現場"],title:["現場を選ぶ"],wTitle:"現場を選ぶ",vals:[siteById(CUR)?CUR:L[0][0]],back:document.activeElement,
+list:function(){return [{g:"",it:L}]},crumb:function(k,v){return v},
+done:function(v){var id=v[0];if(id&&id!==CUR&&siteById(id))openSite(id)}};
+PKS=P;var el=pkEl();
+if(!el._swh){el._swh=1;el.addEventListener("click",function(e){if(!e.target.closest("[data-swhl]"))return;e.stopPropagation();pkClose();openSide()})}
+el.classList.add("wh","swh");el.classList.remove("two");el.hidden=false;pkWRender();
+el.querySelector(".whf").innerHTML='<div class="swhbt"><button type="button" class="btn" data-pkx>キャンセル</button><button type="button" class="btn pri whok">決定</button></div><button type="button" class="swhl" data-swhl>現場一覧(新規・複製・削除)</button>';
+$("cpkS").textContent=L.length+"件";
+document.documentElement.classList.add("cpkon");
+requestAnimationFrame(function(){el.classList.add("on");el.querySelector(".cpks").focus({preventScroll:true})})}
+window.swhOpen=swhOpen;
+$("swhB").addEventListener("click",swhOpen);
+
+/* ---- ホーム画面のアプリでは外のリンクを同じ窓で ---- */
+var SA=function(){return navigator.standalone===true||!!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)};
+var SS={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del:function(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+var RK="cs-ret",RT="cs-ret-t";
+function snapUI(){var o={sid:CUR,y:window.scrollY||0,dl:[],dt:[],q:""};
+Array.prototype.forEach.call(document.querySelectorAll("dialog[open]"),function(d){if(d.id&&d.id!=="ybDlg"){var b=d.querySelector(".fmb2")||d;o.dl.push([d.id,b.scrollTop||0])}});
+Array.prototype.forEach.call(document.querySelectorAll("details[id]"),function(d){o.dt.push([d.id,d.open?1:0])});
+var q=$("aiQ");if(q)o.q=q.value;return o}
+document.addEventListener("click",function(e){
+var a=e.target.closest&&e.target.closest('a[target="_blank"]');
+if(!a||!SA()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+var u;try{u=new URL(a.href,location.href)}catch(x){return}
+if(u.protocol!=="https:"||u.origin===location.origin)return;
+e.preventDefault();
+/* 入力は打つたびに save(siteTouch)で現場に入っている。端末への書き込み(0.3秒待ち)とクラウドへの送信をここで済ませる */
+try{if(typeof flushAll==="function")flushAll()}catch(x){}
+SS.set(RK,JSON.stringify(snapUI()));SS.set(RT,String(Date.now()));
+location.href=u.href},true);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){SS.del(RK);SS.del(RT)},1500)});
+var r=SS.get(RK),t=+SS.get(RT)||0;SS.del(RK);SS.del(RT);
+var o=null;try{o=JSON.parse(r||"null")}catch(e){}
+if(o&&Date.now()-t<1800e3&&(!o.sid||o.sid===CUR)){
+var go=function(){
+/* 先にページの位置(シートを開くとページが動かせなくなるため) */
+var y=+o.y||0;window.scrollTo(0,y);setTimeout(function(){if(Math.abs(window.scrollY-y)>2&&!document.querySelector("dialog[open]"))window.scrollTo(0,y)},300);
+(o.dt||[]).forEach(function(x){var d=$(x[0]);if(d&&d.tagName==="DETAILS"&&d.open!==!!x[1]){if(x[0]==="aiCard"&&x[1])d.setAttribute("data-init","1");d.open=!!x[1]}});
+var q=$("aiQ");if(q&&o.q)q.value=o.q;
+(o.dl||[]).forEach(function(x){var d=$(x[0]);if(!d||d.open)return;
+if(x[0]==="fmd"&&$("fmOpen"))$("fmOpen").click();
+else{if(x[0]==="aiDlg"){var c=$("aiCard");if(c&&!c.open){c.setAttribute("data-init","1");c.open=true}}
+if(d.showModal)d.showModal();else d.setAttribute("open","")}
+var b=d.querySelector(".fmb2")||d;requestAnimationFrame(function(){b.scrollTop=+x[1]||0})});
+};
+var go2=function(){go();setTimeout(function(){window.CS_RET=false},1500)};
+if(document.readyState==="complete")setTimeout(go2,0);else addEventListener("load",function(){setTimeout(go2,0)},{once:true})}
+/* 戻さないとき(古い・別の現場の印)は、起動時に一番上へ戻す処理を止めたままにしない */
+else window.CS_RET=false;
+})();
+</script>
 <script>window.YB_APP='配管選定'</script>
 <script id="ds-yb">
 /* 開発者への要望(5つのアプリで同じ中身。アプリ名は前の行の window.YB_APP)
