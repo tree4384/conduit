@@ -149,3 +149,6 @@ PY
 - 持ち主「計算アプリの Excel を出すとき、入力する部分以外は触れないようにしてほしい。パスみたいなのをつけて」。相談して、パスワードはなし(公開リポジトリなので入れても読めてしまう)で Excel の「シートの保護」だけかける。中身は計算結果の数字で、計算式は入っていない。
 - 入力できる(ロックを外した)セル: 件名の値(B2 から結合の終わりまで。空でも開ける)と、表の「備考」の列の値のセル(見出しの「備考」はロック)。ほかは全部ロック。
 - しくみ(XL.fromPages): Styles の get に ul(ロックを外す)を足し、同じ見た目の xf に applyProtection="1" と <protection locked="0"/> を付けたものを別に登録する。シートには <sheetProtection sheet="1" objects="1" scenarios="1" selectLockedCells="0" selectUnlockedCells="0" formatRows="0"/>(password なし。formatRows="0" は備考を長く書いたときに行の高さだけ広げられるように)を sheetData のすぐあと・mergeCells の前に置く(順番を変えると Excel が「修復」を出す)。件名の結合のほかのセル(C2〜)も同じ書式で書く。印刷の設定・列幅・結合・見た目と、PDF・DXF・表をコピーは変えていない。
+
+## まとめの最大の占積率(2026-12-21 夜)
+- 区画貫通選定の点検の直しで、ds-dash-cd の cdSumHTML に区画貫通の角穴(o.rect)を最大の占積率に入れるところを足した(r.kk のときだけ動く。配管選定の表示は変わらない)。mf は {r,f,rt,free}。2つのアプリで ds-dash-cd の中身は同じ。

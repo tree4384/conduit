@@ -1275,7 +1275,9 @@ function cdNoFit(o){try{return !!(o&&!o.err&&!(o.r&&o.r.kk)&&!figPipes(o).length
 function cdSumHTML(os,KK){var n=os.length;if(!n)return "";var U=KK?"貫通":"配管",errN=0,nfN=0,okN=0,ngN=[],mt=null,mi=-1,mq=null,qi=-1,mf=null,fi=-1;
 os.forEach(function(o,i){if(o.err){errN++;return}if(KK){if(o.kok)okN++;else ngN.push(cdNm(o,i))}else if(cdNoFit(o))nfN++;
 if(o.total!=null&&(mt===null||o.total>mt)){mt=o.total;mi=i}
-var q=cdQ(o);if(q&&q.p){var d=(typeof pipeOD==="function"?pipeOD(q.p):0)||q.p[2]||0;if(mq===null||d>mq.d){mq={d:d,q:q};qi=i}if(mf===null||q.fill/(q.lim||o.rt||32)>mf.r){mf={r:q.fill/(q.lim||o.rt||32),q:q,rt:q.lim||o.rt};fi=i}}});
+var q=cdQ(o);if(q&&q.p){var d=(typeof pipeOD==="function"?pipeOD(q.p):0)||q.p[2]||0;if(mq===null||d>mq.d){mq={d:d,q:q};qi=i}if(mf===null||q.fill/(q.lim||o.rt||32)>mf.r){mf={r:q.fill/(q.lim||o.rt||32),f:q.fill,rt:q.lim||o.rt};fi=i}}
+/* 区画貫通の角穴: 占積率は o.rect(断面図の管種は無い)。上限のない処理方法(free)は色を付けない */
+var Rr=o.r&&o.r.kk&&o.r.sh==="r"&&o.rect&&o.rect.area?o.rect:null;if(Rr&&(mf===null||Rr.fill/Rr.lim>mf.r)){mf={r:Rr.fill/Rr.lim,f:Rr.fill,rt:Rr.lim,free:!!Rr.free};fi=i}});
 var t='<p class="take">';
 if(KK){t+=(n===1?'判定は'+(errN?'<span class="ng">要確認</span>':okN?'<b>OK</b>':'<span class="ng">NG</span>')+'です。':(okN===n?'<b>'+n+'</b>か所すべてOKです。':'<b>'+n+'</b>か所のうち<b>'+okN+'</b>か所がOK。'+(ngN.length?'<span class="ng">NGは '+esc(ngN.join("・"))+'</span>。':'')+(errN?'<span class="ng">要確認が'+errN+'か所</span>。':'')))}
 else{var selN=n-errN-nfN,bad=[];if(nfN)bad.push('収容不可 '+nfN);if(errN)bad.push('要確認 '+errN);
@@ -1286,7 +1288,7 @@ var k='<div class="kp">';
 if(KK)k+='<div class="kpc '+(okN===n?'good':'bad')+'"><div class="k">判定</div><div class="v">'+okN+'<small>/ '+n+' OK</small></div><div class="n">'+(okN===n?'すべてOK':(ngN.length?'NG '+ngN.length:'')+(ngN.length&&errN?'・':'')+(errN?'要確認 '+errN:''))+'</div></div>';
 else k+='<div class="kpc'+(errN||nfN?' bad':' good')+'"><div class="k">選定した配管</div><div class="v">'+(n-errN-nfN)+'<small>/ '+n+'</small></div><div class="n">'+(errN||nfN?[nfN?'収容不可 '+nfN:'',errN?'要確認 '+errN:''].filter(Boolean).join('・'):'すべて選定ずみ')+'</div></div>';
 var mts=mt!==null?cdMm(mt):"";k+='<div class="kpc"><div class="k">最大断面積計</div><div class="v'+(mts.length>5?' lg':'')+'">'+(mt!==null?mts+'<small>mm²</small>':'-')+'</div><div class="n">'+(mi>=0?esc(cdNm(os[mi],mi)):'')+'</div></div>';
-k+='<div class="kpc'+(mf&&mf.r>1?' bad':'')+'"><div class="k">最大の占積率</div><div class="v">'+(mf?mf.q.fill.toFixed(1)+'<small>%</small>':'-')+'</div><div class="n">'+(mf?(KK?'上限 ':'基準 ')+mf.rt+'%・'+esc(cdNm(os[fi],fi)):'')+'</div></div>';
+k+='<div class="kpc'+(mf&&!mf.free&&mf.r>1?' bad':'')+'"><div class="k">最大の占積率</div><div class="v">'+(mf?mf.f.toFixed(1)+'<small>%</small>':'-')+'</div><div class="n">'+(mf?(mf.free?'上限なし':(KK?'上限 ':'基準 ')+mf.rt+'%')+'・'+esc(cdNm(os[fi],fi)):'')+'</div></div>';
 return '<div class="rsum">'+t+k+'</div></div>'}
 /* スマホ用: 管種ごとに1行。サイズ・占積率・基準の線。タップで断面図をその管種にする(表の行と同じ) */
 function pclHTML(o){var ps=shownPipes(o);if(!ps.length)return "";var fk=figK(o),fti=figTi(o),T=o.tiers||[{rt:o.rt,o:o}],h='<div class="pcl"><div class="pclh"><span>管種</span><span>サイズ・占積率(縦線は基準 '+T[0].rt+'%)</span></div>';
