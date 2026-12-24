@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="配管選定">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a6857" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07443a" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
@@ -335,7 +335,7 @@ body{padding-left:calc(276px + 20px)}
 .fgtg{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:2px 0;margin:0;color:var(--ink);font:inherit;cursor:pointer}
 .fgtg svg{width:16px;height:16px;color:var(--acc);transform:rotate(180deg);transition:transform .15s}
 .fg.fgcl .fgtg svg{transform:none}
-.fg.fgcl>:not(.fgh),.fg.fgcl .fgk{display:none!important}
+.fg.fgcl>:not(.fgh,.fgn),.fg.fgcl .fgk{display:none!important}
 .fg.fgcl .fgh{margin-bottom:0}
 .fgk{display:flex;flex-wrap:wrap;gap:6px}
 .fk{font:inherit;font-size:.8rem;line-height:1.4;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
@@ -937,7 +937,7 @@ window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTi
 </script>
 <style id="ds">
 /* デザイン層(4つのアプリで共通。work/ds.py で作る。色の違いはアクセント色だけ。ここより上の見た目を上書きする) */
-:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;--bg:#f2f2f7;--card:#ffffff;--ink:#1c1c1e;--sub:#6b6b73;--line:#e1e1e7;--head:#ececf1;--zb:#f7f7fa;--desk:#e5e5ea;--ok:#1d8a4b;--ng:#d4382c;--wa:#b56b00;--fill:rgba(118,118,128,.12);--inl:rgba(60,60,67,.12);--in:#f2f2f7;--thumb:#ffffff;--thumbink:var(--acc);--shade:rgba(0,0,0,.05);--sh1:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);--mat:rgba(246,246,250,.80);color-scheme:light;--acc:#0b7a65;--on-acc:#ffffff;--brb:#eef6f4;--brz:#e4f0ee;--brh:#cee4e0;--ring:rgba(11,122,101,0.22);--accsh:rgba(11,122,101,0.28)}
+:root{--plate:#0a6857;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;--bg:#f2f2f7;--card:#ffffff;--ink:#1c1c1e;--sub:#6b6b73;--line:#e1e1e7;--head:#ececf1;--zb:#f7f7fa;--desk:#e5e5ea;--ok:#1d8a4b;--ng:#d4382c;--wa:#b56b00;--fill:rgba(118,118,128,.12);--inl:rgba(60,60,67,.12);--in:#f2f2f7;--thumb:#ffffff;--thumbink:var(--acc);--shade:rgba(0,0,0,.05);--sh1:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);--mat:rgba(246,246,250,.80);color-scheme:light;--acc:#0b7a65;--on-acc:#ffffff;--brb:#eef6f4;--brz:#e4f0ee;--brh:#cee4e0;--ring:rgba(11,122,101,0.22);--accsh:rgba(11,122,101,0.28)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#1c1c1e;--ink:#f2f2f7;--sub:#9b9ba3;--line:#38383c;--head:#2c2c2e;--zb:#232326;--desk:#000000;--ok:#3fd07c;--ng:#ff6b5e;--wa:#ffb340;--fill:rgba(118,118,128,.24);--inl:rgba(255,255,255,.08);--in:#2c2c2e;--thumb:#636366;--thumbink:#ffffff;--shade:rgba(0,0,0,.3);--sh1:none;--mat:rgba(22,22,24,.78);color-scheme:dark;--acc:#45d0b2;--on-acc:#00201a;--brb:#213230;--brz:#233b37;--brh:#274e47;--ring:rgba(69,208,178,0.35);--accsh:rgba(69,208,178,0)}}
 :root[data-theme="dark"]{--bg:#000000;--card:#1c1c1e;--ink:#f2f2f7;--sub:#9b9ba3;--line:#38383c;--head:#2c2c2e;--zb:#232326;--desk:#000000;--ok:#3fd07c;--ng:#ff6b5e;--wa:#ffb340;--fill:rgba(118,118,128,.24);--inl:rgba(255,255,255,.08);--in:#2c2c2e;--thumb:#636366;--thumbink:#ffffff;--shade:rgba(0,0,0,.3);--sh1:none;--mat:rgba(22,22,24,.78);color-scheme:dark;--acc:#45d0b2;--on-acc:#00201a;--brb:#213230;--brz:#233b37;--brh:#274e47;--ring:rgba(69,208,178,0.35);--accsh:rgba(69,208,178,0)}
 :root[data-theme="light"]{--bg:#f2f2f7;--card:#ffffff;--ink:#1c1c1e;--sub:#6b6b73;--line:#e1e1e7;--head:#ececf1;--zb:#f7f7fa;--desk:#e5e5ea;--ok:#1d8a4b;--ng:#d4382c;--wa:#b56b00;--fill:rgba(118,118,128,.12);--inl:rgba(60,60,67,.12);--in:#f2f2f7;--thumb:#ffffff;--thumbink:var(--acc);--shade:rgba(0,0,0,.05);--sh1:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);--mat:rgba(246,246,250,.80);color-scheme:light;--acc:#0b7a65;--on-acc:#ffffff;--brb:#eef6f4;--brz:#e4f0ee;--brh:#cee4e0;--ring:rgba(11,122,101,0.22);--accsh:rgba(11,122,101,0.28)}
@@ -1072,165 +1072,291 @@ label.l{margin:8px 0 3px}
 .dmsec .sech{min-height:1.95rem}
 </style>
 <style id="ds-dash">
-/* ===== ダッシュボード風の見た目と仕組み(2026-12 持ち主の希望) =====
-   ライトはアイボリー、ダークは SolidCraft(CADアプリ)のような濃いスレート。
-   4つのアプリで共通。<style id="ds"> のあとに置く。アクセント色は ds のまま */
-:root{--serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",ui-serif,Georgia,serif;--rad:12px;
---bg:#faf9f5;--card:#ffffff;--ink:#141413;--sub:#6f6e69;--line:#e6e3da;--head:#f3f1ea;--zb:#f7f6f1;--desk:#efede6;
---fill:rgba(120,113,96,.10);--inl:#e6e3da;--in:#faf9f5;--thumb:#ffffff;--shade:rgba(0,0,0,.06);--sh1:none;--mat:rgba(250,249,245,.88);
---ok:#3d7a52;--ng:#b5432f;--wa:#a8660f;--grid:#ebe8df;--refl:#8a877e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13161c;--card:#1b1f27;--ink:#e7eaf0;--sub:#8d95a5;--line:#2a303b;--head:#222732;--zb:#181c24;--desk:#0f1217;
---fill:rgba(160,175,200,.10);--inl:#2e3542;--in:#151920;--thumb:#2f3644;--shade:rgba(0,0,0,.45);--sh1:none;--mat:rgba(19,22,28,.88);--ok:#5cc489;--ng:#f07a68;--wa:#e8a95a;--grid:#262c37;--refl:#b4bccb}}
-:root[data-theme="dark"]{--bg:#13161c;--card:#1b1f27;--ink:#e7eaf0;--sub:#8d95a5;--line:#2a303b;--head:#222732;--zb:#181c24;--desk:#0f1217;
---fill:rgba(160,175,200,.10);--inl:#2e3542;--in:#151920;--thumb:#2f3644;--shade:rgba(0,0,0,.45);--sh1:none;--mat:rgba(19,22,28,.88);--ok:#5cc489;--ng:#f07a68;--wa:#e8a95a;--grid:#262c37;--refl:#b4bccb}
-:root[data-theme="light"]{--bg:#faf9f5;--card:#ffffff;--ink:#141413;--sub:#6f6e69;--line:#e6e3da;--head:#f3f1ea;--zb:#f7f6f1;--desk:#efede6;
---fill:rgba(120,113,96,.10);--inl:#e6e3da;--in:#faf9f5;--thumb:#ffffff;--shade:rgba(0,0,0,.06);--sh1:none;--mat:rgba(250,249,245,.88);--ok:#3d7a52;--ng:#b5432f;--wa:#a8660f;--grid:#ebe8df;--refl:#8a877e}
+/* ===== 「銘板と計器」(2026-12-24 持ち主の頼み「本気のデザイン変更」) =====
+   4つのアプリ(電圧降下・配管選定・区画貫通選定・施工写真台帳)で中身をそろえる。違うのは ds の --acc / --plate(アプリの色)だけ。
+   銘板: 上の帯はアプリの色のべた塗り。題名は盤の銘板と同じ彫刻文字(輪郭の絵 .mei)。
+   計器: 答え(電線・管のサイズ、判定、%)だけを太い数字(--num)で大きく。ほかは静かに。
+   箱で囲まない: 狭い画面では面を画面の端まで広げ、面と面の間は地の色、面の中は細い線で分ける。
+   欄は2種類: 打ち込む欄=白い地に濃い枠、押して選ぶ欄=うすく色のついた地に矢印。 */
+@font-face{font-family:"Keiki";src:url(fonts/num.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--gnd:var(--bg);/* いちばん下の地の色。カードの中では --bg が入力欄の色に置きかわるので、地の色の帯にはこちらを使う */--num:"Keiki",var(--font);--serif:var(--num);--rad:6px;--gut:16px;
+--bg:#e7ebee;--card:#ffffff;--ink:#0f171d;--sub:#4b5862;--line:#cdd5da;--head:#eef2f4;--zb:#f5f7f8;--desk:#d6dde1;
+--fill:rgba(70,95,112,.12);--inl:#8795a0;--in:#ffffff;--thumb:#ffffff;--shade:rgba(10,20,28,.16);--sh1:none;--mat:#ffffff;
+--ok:#0f7a43;--ng:#c4281c;--wa:#955300;--on-st:#ffffff;--grid:#dce2e6;--refl:#33414b;--hd:var(--plate)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e11;--card:#141a1f;--ink:#eef3f6;--sub:#a3b0ba;--line:#2f3b44;--head:#1c242a;--zb:#181f25;--desk:#06090b;
+--fill:rgba(160,185,205,.14);--inl:#64747f;--in:#0d1215;--thumb:#33414b;--shade:rgba(0,0,0,.5);--sh1:none;--mat:#141a1f;--ok:#56cf8f;--ng:#ff8273;--wa:#f0b25c;--on-st:#071016;--grid:#27323a;--refl:#d3dde4;--hd:color-mix(in srgb,var(--plate) 66%,#05090c)}}
+:root[data-theme="dark"]{--bg:#0a0e11;--card:#141a1f;--ink:#eef3f6;--sub:#a3b0ba;--line:#2f3b44;--head:#1c242a;--zb:#181f25;--desk:#06090b;
+--fill:rgba(160,185,205,.14);--inl:#64747f;--in:#0d1215;--thumb:#33414b;--shade:rgba(0,0,0,.5);--sh1:none;--mat:#141a1f;--ok:#56cf8f;--ng:#ff8273;--wa:#f0b25c;--on-st:#071016;--grid:#27323a;--refl:#d3dde4;--hd:color-mix(in srgb,var(--plate) 66%,#05090c)}
+:root[data-theme="light"]{--bg:#e7ebee;--card:#ffffff;--ink:#0f171d;--sub:#4b5862;--line:#cdd5da;--head:#eef2f4;--zb:#f5f7f8;--desk:#d6dde1;
+--fill:rgba(70,95,112,.12);--inl:#8795a0;--in:#ffffff;--thumb:#ffffff;--shade:rgba(10,20,28,.16);--sh1:none;--mat:#ffffff;--ok:#0f7a43;--ng:#c4281c;--wa:#955300;--on-st:#ffffff;--grid:#dce2e6;--refl:#33414b;--hd:var(--plate)}
+/* 押して選ぶ欄の地の色(アプリの色をうすく) */
+:root{--pick:color-mix(in srgb,var(--acc) 9%,var(--card));--pickb:color-mix(in srgb,var(--acc) 26%,var(--card))}
+html{background:linear-gradient(var(--hd),var(--hd)) 0 0/100% env(safe-area-inset-top,0px) no-repeat var(--bg)}
 body{background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
-/* 見出し: アプリ名は明朝(ダッシュボードの題名と同じ)。カードの見出しは小さめのゴシック */
-h1{font-family:var(--serif);font-weight:400;letter-spacing:.03em}
-h2{font-weight:600;font-size:.98rem;letter-spacing:.02em}
+.card,.rc,.fmd,.cpks{--bg:var(--in)}
+/* ----- 銘板(上の帯) ----- */
+.top{position:relative;margin:-20px calc(-1*var(--gut)) 0;padding:12px var(--gut);background:var(--hd);color:#fff}
+/* 題名の帯は、広い画面でも画面の端まで伸ばす(影で塗って、上下は切り取る。横のはみ出しにはならない) */
+@media (min-width:760px){.top{box-shadow:0 0 0 100vmax var(--hd);clip-path:inset(0 -100vmax)}}
+.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:var(--hd)}
+.top h1{display:block;margin:0;font-size:0;line-height:0;min-width:0}
+.top .mei{display:block;height:clamp(28.4px,9.53vw,38.6px);width:auto;max-width:100%;fill:#fff;stroke:#fff;stroke-width:16;stroke-linejoin:round}
+.top .appi{display:none}
+.vht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top:has(>.topbar){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.top .topbar{display:contents}
+.top>h1{grid-area:1/1}
+.top .thm{grid-area:1/2;margin:0;padding:0;border:0;background:none;gap:0}
+.top .thm button{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;padding:0;font-size:0;border-radius:50%;background:none;color:#fff;opacity:.62;box-shadow:none}
+.top .thm button::before{content:"";width:1.2rem;height:1.2rem;background:currentColor;-webkit-mask:var(--ti) center/contain no-repeat;mask:var(--ti) center/contain no-repeat}
+.top .thm button[aria-pressed="true"]{background:rgba(255,255,255,.2);color:#fff;opacity:1;box-shadow:none}
+.top .thm button:hover{opacity:1;color:#fff}
+.thm [data-th="auto"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 0 1 0 17z'/%3E%3C/svg%3E")}
+.thm [data-th="light"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7'/%3E%3C/svg%3E")}
+.thm [data-th="dark"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z'/%3E%3C/svg%3E")}
+/* 現場名: 帯の中の、うすく明るい1本 */
+.top .sbtn{grid-area:2/1/auto/-1;justify-self:stretch;min-height:2.6rem;padding:0 12px;font-size:.98rem;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:6px;box-shadow:none}
+.top .sbtn svg{width:18px;height:18px;color:#fff}
+.top .sbtn>span{flex:1;text-align:left}
+.top .swhg{padding:0;overflow:hidden}
+.top .swhg>button{color:#fff;min-height:2.6rem}
+.top .swhg>.swhn{padding:0 11px 0 12px;border-right:1px solid rgba(255,255,255,.28)}
+.top .swhg>.swhb{flex:1;padding:0 12px 0 11px}
+.top .swhg>.swhb span{flex:1;color:#fff}
+.top .swhg>button:focus-visible{outline-color:#fff;border-radius:6px}
+.top .lead{grid-column:1/-1;margin:0;font-size:.8rem;line-height:1.6;color:rgba(255,255,255,.88)}
+/* 使い方の文は、「計算」を1回押したら出さない(ds-dash-js の dsLead) */
+html.used .top .lead{display:none}
+.top .sbtn:focus-visible,.top button:focus-visible{outline-color:#fff}
+/* ----- 面(カード) ----- */
+.card,.rc,.rcc{background:var(--card);border:0;border-radius:var(--rad);box-shadow:none}
+.card{padding:14px 16px;margin-bottom:8px}
+h2{font-weight:800;font-size:1.08rem;letter-spacing:.01em}
 .lead{color:var(--sub)}
-label{font-weight:500;color:var(--sub)}
-/* カード: 影なし・細い線 */
-.card,.rc,.rcc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:none}
-.rcadd{border-radius:var(--rad)}
-/* 入力欄: 背景と同じ色に細い線。押したらアクセント色のふち */
-input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{background-color:var(--in);border:1px solid var(--inl);border-radius:9px}
-input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):focus,select:focus,textarea:focus{background-color:var(--card)}
-/* ボタン: 塗りはメインのボタンだけ。ほかは細い線の角丸 */
-.btn{border-radius:10px}
-.btn.pri{box-shadow:none;letter-spacing:.08em}
-.btn:not(.pri){background:var(--card);border:1px solid var(--line)}
+label{font-weight:600;color:var(--sub)}
+.sec{border-top-color:var(--grid)}
+.sec h3{font-size:.92rem;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+/* ----- 欄 ----- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{background-color:var(--in);border:1.5px solid var(--inl);border-radius:5px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):focus,select:focus,textarea:focus{background-color:var(--in);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+input::placeholder,textarea::placeholder{color:var(--sub);opacity:.88}
+.f:not(.pjcard .f)>label:has(+input:not([type=checkbox]):not([type=radio])),.f:not(.pjcard .f)>label:has(+select),.f:not(.pjcard .f)>label:has(+.itx),.cabline .lenf>label{top:6px;font-size:.68rem}
+.f:not(.pjcard .f)>label+input:not([type=checkbox]):not([type=radio]),.f:not(.pjcard .f)>label+select,.cabline .lenf input{height:3.2rem!important;padding-top:16px!important;font-weight:700}
+.f:not(.pjcard .f)>label+.itx{min-height:3.2rem;padding-top:15px}
+.itx,.nmx,.itn{background:var(--pick);border:1.5px solid transparent;border-radius:5px}
+.f>.itx{width:100%}
+.itx .itl,.nml b{font-weight:800}.nml .ph{opacity:1}
+.ita{border:0;background:none;border-radius:0}
+.ita b{font-family:var(--num);font-size:1.02rem;font-weight:600}
+.itx:has(.itw),.it.itc>.itn,.ita{min-height:3.2rem;height:auto}
+.itx:has(.itw){padding-block:6px}
+.itw .its,.itx .its{line-height:1.3}
+.itn{font-family:var(--num);font-size:1.1rem}
+.idel{align-self:center;height:2.75rem}
+.itx>svg,.nmx .chr{color:var(--acc)}
+.itx:active,.nmx:active,.itn:active{background:var(--pickb)}
+.itx.it2{min-height:3.2rem}
+.need .itx,button.need{border-color:var(--ng)!important}
+/* ----- ボタン ----- */
+.btn{border-radius:6px;font-weight:800}
+.btn.pri{box-shadow:none;letter-spacing:.06em}
+.btn:not(.pri),.btn.sm:not(.pri),.btn.danger{background:var(--card);border:1.5px solid var(--inl)}
+.btn.sm{border-radius:6px}
 .btn:not(.pri):hover{background:var(--head)}
-.mini{border-radius:8px}
-.sbtn{background:var(--card);border:1px solid var(--line);box-shadow:none}
-.seg,.thm{background:var(--fill);border-radius:10px}
-.seg button{border-radius:8px}
-.seg button[aria-pressed="true"],.thm button[aria-pressed="true"]{box-shadow:0 0 0 1px var(--line)}
+.mini{border-radius:5px}
+.summary .mini,summary .mini{border:1.5px solid var(--inl);background:var(--card);font-weight:700;color:var(--ink)}
+.sbtn{background:var(--card);border:1.5px solid var(--inl);box-shadow:none}
+.seg,.thm{background:var(--fill);border-radius:6px}
+.seg button{border-radius:5px;font-weight:700}
+.seg button[aria-pressed="true"],.thm button[aria-pressed="true"]{box-shadow:none}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc)}
 /* 下に張り付く操作バー(「計算」のある段)だけ。写真台帳のボタンの段(.btns)はふつうのまま */
-.bar,.btns:has(>#go),.btns:has(>#hgo){background:var(--mat);border-top:1px solid var(--line)}
-.fmd,.cpks{border-radius:16px 16px 0 0}
-.rmenu{border-radius:10px;box-shadow:0 8px 24px var(--shade)}
-.badge{border-radius:999px;background:transparent!important;border:1px solid currentColor;font-weight:600}
-/* 低圧・高圧などの切り替え: タブをやめてプルダウン(ダッシュボードの「期」の選択と同じ形)。メニューは下に小さく開く */
+.bar,.btns:has(>#go),.btns:has(>#hgo){background:var(--mat);border-top:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+.btns:has(>#go),.btns:has(>#hgo){margin:0 0 8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+#go,#hgo{min-height:3.4rem;font-size:1.18rem;letter-spacing:.24em;text-indent:.12em}
+.fmd,.cpks{border-radius:10px 10px 0 0}
+#cpk .cpks{border-radius:10px}
+.rmenu{border-radius:6px;box-shadow:0 8px 24px var(--shade)}
+/* 判定の札: 塗りつぶし(遠くからでも分かるように) */
+.badge{display:inline-block;padding:2px 11px;font-family:var(--num);font-size:1rem;line-height:1.4;letter-spacing:.04em;font-weight:600;border:0;border-radius:4px;background:var(--sub);color:var(--on-st)}
+.badge.ok{background:var(--ok);color:var(--on-st)}
+.badge.ng{background:var(--ng);color:var(--on-st)}
+/* 低圧・高圧などの切り替え: プルダウン。メニューは下に小さく開く */
 .tabs{display:none}
+/* とても狭い画面: 計算書・選定書の見出しは折り返し、結果の見出しの2行目は「・」から始めない */
+@media (max-width:379px){details.outc>summary h2{flex:0 1 auto;white-space:normal;line-height:1.3;min-width:0;overflow-wrap:anywhere}.rbh>.rbs>.dim:last-child{display:block;margin:0}.rbh>.rbs>.dim:last-child::before{content:none}}
 .vsw{position:relative;display:flex;align-items:center;gap:10px;margin:2px 0 12px}
-.dsel{display:inline-flex;align-items:center;gap:8px;min-height:2.5rem;padding:0 12px 0 14px;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.dsel::after{content:"";width:.5em;height:.5em;margin-left:2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-25%) rotate(45deg);transition:transform .15s}
+.dsel{display:inline-flex;align-items:center;gap:8px;min-height:2.75rem;padding:0 12px 0 14px;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:var(--card);border:1.5px solid var(--inl);border-radius:6px;cursor:pointer}
+.dsel::after{content:"";width:.5em;height:.5em;margin-left:2px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateY(-25%) rotate(45deg);transition:transform .15s}
 .dsel[aria-expanded="true"]::after{transform:translateY(15%) rotate(-135deg)}
 .dsel .dot{width:.55em;height:.55em;border-radius:50%;background:var(--acc)}
 .vsw .vhint{font-size:.74rem;color:var(--sub)}
-.dmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:12rem;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px var(--shade)}
-.dmenu button{display:flex;align-items:center;gap:8px;width:100%;min-height:2.6rem;padding:0 12px;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:none;border:0;border-radius:8px;text-align:left;cursor:pointer}
-.dmenu button[aria-checked="true"]{color:var(--acc);background:var(--fill)}
+.dmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:12rem;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 32px var(--shade)}
+.dmenu button{display:flex;align-items:center;gap:8px;width:100%;min-height:2.75rem;padding:0 12px;font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);background:none;border:0;border-radius:4px;text-align:left;cursor:pointer}
+.dmenu button[aria-checked="true"]{color:var(--acc);background:var(--pick)}
 .dmenu button[aria-checked="true"]::after{content:"✓";margin-left:auto;font-weight:800}
-/* ===== 計算結果: まとめ・数字カード・一覧(タップで開く)・許容に対する横棒 ===== */
-.rsum{margin:0 0 10px}
-@media (min-width:701px){#rt>.rsum,#hrt>.rsum{padding:10px 12px 0}}
-.rsum .take{margin:0 0 8px;font-size:.84rem;line-height:1.7;overflow-wrap:anywhere}
+/* ===== 計算結果 ===== */
+/* まとめの文 → 計器の3つの数字(箱なし・縦の線で分ける) → 一覧(タップで開く) */
+.rsum{margin:0 0 12px}
+.rsum .take{margin:0 0 10px;font-size:.9rem;line-height:1.65}
 .rsum .take b{font-variant-numeric:tabular-nums}
-.rsum .take .ng{color:var(--ng)}
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.kpc{min-width:0;padding:7px 10px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.kpc .k{font-size:.64rem;font-weight:600;letter-spacing:.04em;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpc .v{margin:1px 0 0;font-family:var(--serif);font-size:1.28rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.kpc .v small{font-family:var(--font);font-size:.68rem;color:var(--sub);font-weight:600;margin-left:2px}
-.kpc .n{font-size:.64rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsum .take .ng{color:var(--ng);font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:8px 0;border-block:1px solid var(--line)}
+.kpc{min-width:0;padding:0 10px;container-type:inline-size;display:flex;flex-direction:column}
+.kpc:first-child{padding-left:0}
+.kpc+.kpc{border-left:1px solid var(--line)}
+.kpc .k{font-size:.7rem;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 数字は枠の幅に合わせて小さくし、入りきらない大きい数字は「…」で切らずに折り返す */
+.kpc .v{margin:auto 0 0;font-family:var(--num);font-weight:600;font-size:clamp(1.1rem,30cqi,1.9rem);line-height:1.2;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpc .v small{font-family:var(--font);font-size:.72rem;color:var(--sub);font-weight:700;margin-left:2px}
+.kpc .n{font-size:.7rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpc.good .v{color:var(--ok)}.kpc.bad .v{color:var(--ng)}
-.rcl{gap:6px!important}
-.rcc{padding:0!important;overflow:hidden}
-.rrow{display:block;width:100%;padding:9px 11px 9px;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rrow .rch{margin-bottom:3px}
-.rrow .rch .t{font-size:.9rem}
-.rrow .rch::after{content:"";flex:none;width:.45em;height:.45em;margin:0 3px 0 2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+@media (max-width:379px){.kpc{padding-inline:7px}.kpc .k,.kpc .n{white-space:normal;overflow-wrap:anywhere;line-height:1.25}.kpc .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em}.kpc .v small{margin-left:1px}}
+.take .ib{display:inline-block}
+@media (max-width:430px){.kpc .n{white-space:normal;overflow-wrap:anywhere;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em}.kpc .n .ib{display:inline-block;max-width:100%}}
+.whs:not(.w4) .whi.wt2{flex-direction:column;gap:0;line-height:1.15;font-size:1rem}.whs:not(.w4) .whi.wt2 small{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem}
+/* 一覧: 番号を1本の線でつなぐ(幹線から枝が出る単線図のように)。NG・要確認は番号も赤 */
+.rcl{gap:0!important}
+.rcc{position:relative;padding:0!important;border-radius:0;overflow:visible}
+.rcc+.rcc::after{content:"";position:absolute;left:34px;right:0;top:0;height:1px;background:var(--grid)}
+.rcc::before{content:"";position:absolute;left:calc(.8rem*.85 - 1px);top:0;bottom:0;width:2px;background:var(--line)}
+.rcc:first-child::before{top:1.3rem}
+.rcc:last-child::before{bottom:auto;height:1.3rem}
+.rcc:only-child::before{display:none}
+.rrow{position:relative;display:block;width:100%;padding:11px 0 12px;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rch .n{position:relative;font-family:var(--num);box-shadow:0 0 0 4px var(--card)}
+.rcc.bad .rch .n{background:var(--ng);color:var(--on-st)}
+.rrow .rch{margin-bottom:3px;gap:12px;align-items:flex-start}
+.rrow .rch .t{font-size:.95rem}
+.rrow .rch::after{content:"";flex:none;width:.5em;height:.5em;margin:.62em 4px 0 -2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
 .rcc.op .rrow .rch::after{transform:rotate(-135deg) translate(-1px,-1px)}
-.rmeta{display:flex;gap:4px 10px;flex-wrap:wrap;margin:0 0 0 34px;font-size:.76rem;color:var(--sub);font-variant-numeric:tabular-nums}
-.rmeta b{color:var(--ink);font-weight:700}
+/* 答え: 小さい名前の下に、計器の数字で大きく */
+.rmeta{display:flex;gap:2px 22px;flex-wrap:wrap;margin:0 0 0 34px;font-size:.7rem;font-weight:600;color:var(--sub)}
+.rmeta>span{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:4px;align-items:baseline}
+.rmeta b{grid-row:2;font-family:var(--num);font-size:1.62rem;line-height:1.15;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.rmeta small{grid-row:2;font-size:.72rem;color:var(--sub);font-weight:600}
 .rmeta .ng b{color:var(--ng)}
-.gbar{position:relative;height:8px;margin:7px 0 2px 34px;background:var(--grid);border-radius:4px}
-.gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ok)}
+.gbar{position:relative;height:10px;margin:8px 0 3px 34px;background:var(--grid);border-radius:2px}
+.gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--ok)}
 .gbar i.ng{background:var(--ng)}
 .gbar i.wa{background:var(--wa)}
-.gbar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--refl);border-radius:1px}
-.gbl{display:flex;justify-content:space-between;gap:8px;margin:0 0 0 34px;font-size:.66rem;color:var(--sub);font-variant-numeric:tabular-nums}
-.rdx2{display:none;padding:2px 11px 11px;border-top:1px dashed var(--line)}
+.gbar u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--refl);border-radius:0;box-shadow:0 0 0 1px var(--card)}
+.gbl{display:flex;justify-content:space-between;gap:8px;margin:0 0 0 34px;font-size:.74rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.rdx2{display:none;margin-left:34px;padding:0 0 14px}
 .rcc.op .rdx2{display:block}
-.rmeta small{font-size:.66rem;color:var(--sub);font-weight:600;margin-left:2px}
 /* 開いたときは、行に出ている電線・ブレーカー・電圧降下のタイルははぶく(同じことを2回出さない) */
 .rdx2 .rcg{display:none}
-.rdx2 .rcs{margin-top:9px}
+.rdx2 .rcs,.rdx2 .rcb{margin-top:6px;font-size:.8rem;line-height:1.7}
+.rdx2 .rcb{border-top:1px solid var(--grid)}
 .rdx2 .gbk{margin:8px 0 0}
 .rdx2 .gbk .gbar,.rdx2 .gbk .gbl{margin-left:0}
-/* 幹線の切り替え(タブ): フォルダの耳の形をやめて、高さのそろった1本のバーに(2026-12-10)。今の幹線はアクセント色で塗る */
-.rnav{display:flex;align-items:center;gap:4px;margin:0;padding:5px;background:var(--card);border:1px solid var(--line);border-bottom:1px solid var(--grid);border-radius:12px 12px 0 0}
-.chips{display:flex;align-items:center;gap:4px;padding:0;margin:0;scroll-padding:0 4px}
-.chip,.chips .tadd,.tadd,.nb{height:2.3rem;margin:0;box-shadow:none}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:0 12px 0 6px;border:0;border-radius:9px;background:transparent;color:var(--sub);font-weight:600;font-size:.84rem}
-.chip .cn{width:1.55em;height:1.55em;font-size:.72rem;background:var(--fill);color:var(--ink)}
-.chip[aria-current="true"]{background:var(--acc);color:var(--on-acc);font-weight:700;box-shadow:none}
-.chip[aria-current="true"] .cn{background:rgba(255,255,255,.24);color:var(--on-acc)}
-.chips .tadd,.tadd{display:inline-flex;align-items:center;gap:5px;padding:0 11px 0 9px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--acc);font-weight:700;font-size:.82rem}
-.tadd:hover{background:var(--fill)}
-.nb{width:2.3rem;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:var(--zb);color:var(--ink)}
-.nb:disabled{opacity:.3}
-/* タブのバーと幹線のカードを1枚につなげる(間はうすい線)。カードは1枚ずつぴったり(横にずらすと次の幹線) */
-#rows,#hrows{grid-auto-columns:100%;gap:0;padding-bottom:0;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;scrollbar-width:none}
-#rows::-webkit-scrollbar,#hrows::-webkit-scrollbar{display:none}
-#rows>.rc,#hrows>.rc,#rows>.rcadd,#hrows>.rcadd{border:0;border-radius:0;background:none;box-shadow:none}
-#rows>.rcadd,#hrows>.rcadd{margin:10px;border:2px dashed color-mix(in srgb,var(--acc) 35%,transparent);border-radius:10px}
-/* 「＋ ○○を追加」は文字だけだと押せるのが分かりにくいので、うすく色のついたボタンにする(2026-12-10。4つのアプリで同じ) */
-.iadd,.madd{display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%!important;min-height:2.6rem;height:auto!important;margin:8px 0 0!important;padding:0 14px!important;font-size:.85rem!important;font-weight:700;color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important;border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line))!important;border-radius:10px!important}
-.rtadd,.cpq,.kmadd{display:inline-flex!important;align-items:center;gap:5px;min-height:2.3rem;padding:0 14px!important;font-size:.82rem!important;font-weight:700;color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important;border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line))!important;border-radius:999px!important}
-.iadd:active,.madd:active,.rtadd:active,.cpq:active,.kmadd:active{transform:scale(.98)}
-/* 選定条件・比較管種・備考(電圧降下は条件・補正・備考)の切り替えに、開いているか閉じているかのマーク(閉じている=下向き、開いている=上向き)。2026-12-10 */
-.optc b::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .1em 0 .5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;vertical-align:.18em;transform:rotate(45deg);transition:transform .15s;opacity:.8}
-.optc[aria-expanded="true"] b::after{vertical-align:-.02em;transform:rotate(-135deg);opacity:1}
-/* 「たたむ」「閉じる」(.secx)も ▲ の文字をやめて、同じ開閉マーク(上向き)を文字の右に付ける(2026-12-13) */
-.secx::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .1em 0 .5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;vertical-align:-.02em;transform:rotate(-135deg);opacity:.8}
-.rct{background:var(--zb);border:1px solid var(--line);border-radius:9px;padding:6px 10px 8px}
-.rct .k{font-size:.66rem;letter-spacing:.04em;color:var(--sub)}
-.rct .v{font-family:var(--serif);font-weight:400;font-size:1.12rem;letter-spacing:.01em}
+.rcfix{border-radius:5px}
+.rct{background:var(--zb);border:0;border-radius:5px;padding:6px 10px 8px}
+.rct .k{font-size:.7rem;color:var(--sub)}
+.rct .v{font-family:var(--num);font-weight:600;font-size:1.3rem;letter-spacing:0}
 .rct .v small{font-family:var(--font);font-weight:600}
 .rct .rbar{display:none}
 .rcs b,.rcb b{font-weight:700}
-/* オン・オフのボタン(aria-pressed の .btn。写真台帳の「工事黒板」など)は、オンのときアクセント色で塗る(上の .btn:not(.pri) で白に戻らないように。2026-12-18) */
+.rdet{border-radius:6px;background:var(--pick)}
+.aib,.rfoot .aib.fmb{min-height:2.75rem;border:1.5px solid var(--inl);border-radius:6px;font-weight:700}
+/* 幹線の切り替え(タブ): 高さのそろった1本のバー。今の幹線はアプリの色で塗る */
+.rnav{display:flex;align-items:center;gap:4px;margin:0;padding:7px 8px;background:var(--card);border:0;border-bottom:1px solid var(--grid);border-radius:var(--rad) var(--rad) 0 0}
+.chips{display:flex;align-items:center;gap:4px;padding:0;margin:0;scroll-padding:0 4px}
+.chip,.chips .tadd,.tadd,.nb{height:2.6rem;margin:0;box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:0 12px 0 8px;border:0;border-radius:5px;background:transparent;color:var(--sub);max-width:12em;font-weight:700;font-size:.88rem}
+.chip .cn{width:1.7em;height:1.7em;font-family:var(--num);font-size:.8rem;background:var(--fill);color:var(--ink)}
+.chip[aria-current="true"]{background:var(--acc);color:var(--on-acc);font-weight:800;box-shadow:none}
+.chip[aria-current="true"] .cn{background:var(--on-acc);color:var(--acc)}
+.chips .tadd,.tadd{display:inline-flex;align-items:center;gap:5px;padding:0 12px 0 10px;border:1.5px solid var(--inl);border-radius:5px;background:none;color:var(--acc);font-weight:800;font-size:.86rem}
+.tadd:hover{background:var(--fill)}
+.nb{width:2.6rem;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:5px;background:var(--fill);color:var(--ink)}
+.nb:disabled{opacity:.3}
+/* タブのバーと幹線のカードを1枚につなげる(間はうすい線)。カードは1枚ずつぴったり(横にずらすと次の幹線) */
+#rows,#hrows{grid-auto-columns:100%;gap:0;padding-bottom:0;margin-bottom:0;background:var(--card);border:0;border-radius:0;scrollbar-width:none}
+#rows::-webkit-scrollbar,#hrows::-webkit-scrollbar{display:none}
+#rows>.rc,#hrows>.rc,#rows>.rcadd,#hrows>.rcadd{border:0;border-radius:0;background:none;box-shadow:none}
+#rows>.rc,#hrows>.rc{padding:12px 16px}
+#rows>.rcadd,#hrows>.rcadd{margin:10px;border:2px dashed color-mix(in srgb,var(--acc) 45%,transparent);border-radius:6px}
+/* 「＋ ○○を追加」: 文字だけだと押せるのが分かりにくいので、色のついた枠のボタンにする */
+.iadd,.madd{display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%!important;min-height:2.9rem;height:auto!important;margin:8px 0 0!important;padding:0 14px!important;font-size:.9rem!important;font-weight:800;color:var(--acc)!important;background:none!important;border:1.5px dashed color-mix(in srgb,var(--acc) 60%,var(--card))!important;border-radius:5px!important}
+.rtadd,.cpq,.kmadd{display:inline-flex!important;align-items:center;gap:5px;min-height:2.6rem;padding:0 14px!important;font-size:.86rem!important;font-weight:800;color:var(--acc)!important;background:none!important;border:1.5px dashed color-mix(in srgb,var(--acc) 60%,var(--card))!important;border-radius:5px!important}
+.iadd:active,.madd:active,.rtadd:active,.cpq:active,.kmadd:active{transform:scale(.98)}
+/* 選定条件・比較管種・備考(電圧降下は条件・補正・備考)の切り替えに、開いているか閉じているかのマーク(閉じている=下向き、開いている=上向き) */
+.optc b{font-size:.86rem}
+.optc:not([aria-expanded="true"]){min-height:2.75rem}
+.optc b::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .1em 0 .5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;vertical-align:.18em;transform:rotate(45deg);transition:transform .15s;opacity:.8}
+.optc[aria-expanded="true"] b::after{vertical-align:-.02em;transform:rotate(-135deg);opacity:1}
+.optc[aria-expanded="true"]{border-radius:5px 5px 0 0}
+.optp{border-radius:0 0 5px 5px}
+.cbody>.opt+.secx{min-height:2.75rem;margin-top:-2.75rem}
+/* 「たたむ」「閉じる」(.secx)も同じ開閉マーク(上向き)を文字の右に付ける */
+.secx::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .1em 0 .5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;vertical-align:-.02em;transform:rotate(-135deg);opacity:.8}
+/* オン・オフのボタン(aria-pressed の .btn。写真台帳の「工事黒板」など)は、オンのときアプリの色で塗る */
 .btn:not(.pri)[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-/* まとめの数字カード: 数字はカードの幅に合わせて小さくし、入りきらない大きい数字は「…」で切らずに折り返す。iPhone SE の幅では見出しと下の文字も折り返す(2026-12-18) */
-.kpc{container-type:inline-size}
-.kpc .v{font-size:clamp(.88rem,21cqi,1.28rem);white-space:normal;overflow-wrap:anywhere}
-@media (max-width:379px){.kpc{padding:6px 7px 7px}.kpc .k,.kpc .n{white-space:normal;overflow-wrap:anywhere;line-height:1.25}.kpc .v small{margin-left:1px}}
-/* 条件・補正・備考などの切り替えが狭い画面で重ならないように: 400px以下は「たたむ」をマークだけにする(文字は読み上げ用に残す)。iPhone SE(320)は切り替えの絵のマークも省く(2026-12-18) */
+/* 条件・補正・備考などの切り替えが狭い画面で重ならないように: 400px以下は「たたむ」をマークだけにする(文字は読み上げ用に残す)。iPhone SE(320)は切り替えの絵のマークも省く */
 @media (max-width:400px){.optc{padding-inline:4px}.cbody>.opt:has(+ .secx) .optb{margin-right:2.9rem}.cbody>.opt+.secx{width:2.6rem;padding:4px 0;font-size:0}.cbody>.opt+.secx::after{font-size:.85rem;margin:0}}
 @media (max-width:359px){.optc b::before{display:none}}
 @media (prefers-reduced-motion:no-preference){.gbar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+/* 根拠と規定・計算式のシート */
+.fmh h2{font-size:1.15rem}
+.fmb2 h3,.hwd .rg h3{color:var(--ink);font-weight:800}
+.fmb2 .fx,.fmb2 .mn{border:0;border-radius:4px;background:var(--zb)}
+.pjbox>summary{margin:0}
+.pjbox{border:1.5px solid var(--inl);border-radius:5px;background:var(--card)}
+.desk{border-radius:5px}
+/* 選択画面(ホイール) */
+.whm{background:var(--fill)}
+.whs:has(.whc + .whc) .whc.cur .whm{background:var(--pickb)}
+.whi.on{font-size:1.16rem}
+.whc:first-child .whm{border-radius:5px 0 0 5px}.whc:last-child .whm{border-radius:0 5px 5px 0}.whc:only-child .whm{border-radius:5px}
+/* ===== 狭い画面: 面を画面の端まで広げる ===== */
+@media (max-width:700px){
+body{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+:root{--gut:14px}
+.layout{gap:8px}
+.card,.btns:has(>#go),.btns:has(>#hgo),.rnav,#rows,#hrows{margin-inline:calc(-1*var(--gut));border-radius:0}
+.card{padding:14px}
+.ccp{padding:6px 14px}
+.btns:has(>#go),.btns:has(>#hgo){padding-inline:14px}
+#rows>.rc,#hrows>.rc{padding:12px 14px}
+}
+@media (min-width:701px){.top{margin-bottom:12px;padding-block:14px}.top .mei{height:36.3px}.top .sbtn{justify-self:start;min-width:16rem}}
+@media (min-width:1280px){.top{margin-left:-20px;padding-left:20px}}
 </style>
 <style id="ds-dash-cd-css">
-/* 配管選定・区画貫通選定: スマホでは管種ごとの1行(.pcl)で見せて、広い表はかくす(広い画面は表のまま) */
-.pcl{display:none;flex-direction:column;margin:2px 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
-.pclh{display:flex;justify-content:space-between;gap:8px;padding:6px 11px;font-size:.66rem;font-weight:600;color:var(--sub);background:var(--zb);border-bottom:1px solid var(--line)}
+/* 配管選定・区画貫通選定: スマホでは管種ごとの1行(.pcl)で見せて、広い表はかくす(広い画面は表のまま)。
+   1行の主役は管のサイズ(計器の数字)。占積率と基準の縦線を下に */
+.pcl{display:none;flex-direction:column;margin:4px 0 8px;border-block:1px solid var(--line);background:var(--card)}
+.pclh{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:.7rem;font-weight:700;color:var(--sub);border-bottom:1px solid var(--grid)}
 .pcm{display:none}
 @media (max-width:700px){.rb .tw:has(>table.tiered){display:none}.pcl{display:flex}.pcw{display:none}.pcm{display:inline}}
-.pcr{padding:7px 11px 8px;border-bottom:1px solid var(--grid);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pcr{padding:8px 0 11px;border-bottom:1px solid var(--grid);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pcr:last-child{border-bottom:0}
-.pc48{font-size:.66rem;color:var(--sub);white-space:nowrap}
+.pc48{order:5;min-width:8.2em;text-align:right;font-size:.72rem;color:var(--sub);white-space:nowrap}
 .pcb{white-space:normal;line-height:1.5;text-align:right}
 .pcb span{white-space:nowrap}
 .pcr:not([data-fk]){cursor:default}
-.pc0{margin:0;font-size:.8rem;color:var(--ng)}
-.pcr.fsel{background:color-mix(in srgb,var(--acc) 7%,transparent);box-shadow:inset 3px 0 0 var(--acc)}
+.pc0{margin:0;font-size:.84rem;color:var(--ng)}
+/* 断面図に出している管種: アプリの色の地を、面の端から端まで */
+.pcr.fsel{margin-inline:-14px;padding-inline:14px;background:var(--pick)}
 .pct{display:flex;align-items:baseline;gap:8px}
-.pcn{flex:1;min-width:0;font-size:.8rem;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pcs{font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
-.pcs.ng{font-family:var(--font);font-size:.82rem;color:var(--ng);font-weight:700}
-.pcf{min-width:3.4em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.pcr .gbar{height:6px;margin:5px 0 0}
+.pcn{flex:1;min-width:4.5em;font-size:.86rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcs{font-family:var(--num);font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--ink)}
+.pcs.ng{font-family:var(--font);font-size:.88rem;color:var(--ng);font-weight:700}
+.pcf{min-width:3.1em;text-align:right;font-family:var(--num);font-size:1.12rem;font-weight:600;font-variant-numeric:tabular-nums}
+.pcr .gbar{height:7px;margin:5px 0 0}
 .pcr .gbar u{top:-3px;bottom:-3px}
-.pcr .gbl{margin:0}
+.pcr .gbl{margin:3px 0 0}
 .pcr .gbl b.ng{color:var(--ng)}
-.rb{border-top-color:var(--line)}
+.rb+.rb{border-top:8px solid var(--gnd);margin-inline:-14px;padding:14px 14px 0}
+@media (min-width:701px){.rb+.rb{margin-inline:-16px;padding-inline:16px}}
+.rbt b{font-size:1.05rem;font-weight:800}
+.rbs b{font-family:var(--num);font-weight:600;font-size:1.25rem}
+.rn{font-family:var(--num);font-weight:600}
 .rbh .rn{background:var(--acc);color:var(--on-acc)}
-/* 狭い画面(iPhone SE 320)ではみ出さない・切れないように(2026-12-18): 管種の名前は最低4.5文字ぶん、「48%なら…」は次の行へ。ケーブルのボタンは2行まで折り返し、断面積の枠の数字は幅に合わせる。計算結果の見出しの「収容不可・要確認」は折り返して見せる */
-.pcn{min-width:4.5em}
+.isum{border-radius:5px;background:var(--zb)}
+.isum b{font-family:var(--num);font-weight:600;font-size:1.2rem}
+/* 狭い画面(iPhone SE 320)ではみ出さない・切れないように: 「48%なら…」は次の行へ。ケーブルのボタンは2行まで折り返し、断面積の枠の数字は幅に合わせる。計算結果の見出しの「収容不可・要確認」は折り返して見せる */
 @media (max-width:359px){.pct{flex-wrap:wrap;row-gap:0}.pc48{order:5;flex-basis:100%;text-align:right}
 .itx .itl{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;overflow-wrap:anywhere}
 .itx:has(.itw){height:auto;min-height:2.75rem;padding-block:4px}
@@ -1238,21 +1364,54 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .ita b{font-size:clamp(.7rem,3.3vw,.88rem)}}
 @media (max-width:479px){.rst{white-space:normal;line-height:1.25}}
 @media (max-width:359px){.rst{font-size:.74rem}}
-/* まとめの数字カード: 「mm²」などの単位は途中で折り返さない、狭い画面で下の名前は2行まで。計算結果の見出しの状態は語の途中で折り返さない(2026-12-18) */
+/* まとめの数字: 「mm²」などの単位は途中で折り返さない、狭い画面で下の名前は2行まで。計算結果の見出しの状態は語の途中で折り返さない */
 .kpc .v small{white-space:nowrap}
 @media (max-width:479px){.rst{word-break:keep-all;overflow-wrap:anywhere}.rst>span{white-space:nowrap}.rst>span.w2{white-space:normal}}
 /* iPhone SE(320)など: 「表をコピー」はマークだけにして、見出しの状態(「収容不可 2」など)が切れないようにする */
 @media (max-width:379px){summary>#copy{font-size:0;padding-left:9px;padding-right:9px}summary>#copy::before{width:18px;height:18px;margin-right:0}}
-@media (max-width:379px){.kpc .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+@media (max-width:430px){.kpc .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
 /* 選定できない配管の内わけは、切らずに3行まで見せる */
 .kpc.bad .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:normal}
 /* 320pxでも用紙の欄の名前を切らない */
 @media (max-width:359px){.pjgrid label[for="ppr"]{font-size:.62rem;letter-spacing:-.03em}}
 /* 大きい数字(6けた以上)は字を小さくして、単位と同じ行に収める */
-.kpc .v.lg{font-size:clamp(.78rem,15cqi,1.28rem)}
+.kpc .v.lg{font-size:clamp(.95rem,20cqi,1.6rem)}@media (max-width:359px){.kpc .v.lg{font-size:.95rem}}
+/* ----- 区画貫通: 工法の追加・一覧は帯のすぐ下の1段。判定は札と文、候補は罫線だけの表に ----- */
+.klbar{justify-content:stretch;margin:0 0 8px}
+.klb{flex:1;justify-content:center;min-height:2.6rem;padding:0 10px;border:1.5px solid var(--inl);border-radius:6px;font-weight:800}
+.pgb{border-radius:5px;border:1.5px solid color-mix(in srgb,var(--acc) 55%,var(--card))}
+.kjr{border:0;border-radius:5px;background:var(--zb);padding:10px 12px;color:var(--ink)!important;box-shadow:inset 4px 0 0 var(--line)}
+.kjr.ok{box-shadow:inset 4px 0 0 var(--ok)}.kjr.ng{box-shadow:inset 4px 0 0 var(--ng)}
+.kjr>.ok>b,.kjr>.ng>b{display:inline-block;margin-right:3px;padding:0 9px;border-radius:4px;font-family:var(--num);font-weight:600;font-size:.95rem;line-height:1.5;color:var(--on-st);background:var(--ok)}
+.kjr>.ng>b{background:var(--ng)}
+#rt .kcd{border:0;border-radius:0;padding:0;margin-top:12px}
+.kchow{margin:0!important;font-size:.78rem}.kchow p{margin:0 0 8px;color:var(--sub);line-height:1.6}
+.kcd>b{font-size:.95rem;font-weight:800}
+#rt .kctw.kcbox{border-width:1px 0;border-radius:0}
+#rt .kct>tbody>tr>td.kcn>b{font-size:.92rem;font-weight:800}
+#rt .kct .kco1>span:first-child{font-weight:800}
+#rt .kct .kco1 .kcp{font-family:var(--num);font-weight:600;font-size:1.06rem}
+.kcset{border-radius:5px!important;border-width:1.5px!important;min-height:2.6rem;font-weight:800}
+.kcszb{border-radius:5px!important}
+@media (max-width:700px){.klbar{margin-inline:-14px;padding:8px 14px;background:var(--card)}
+#rt .kcd,.kjr{margin-inline:-14px}.kjr{border-radius:0;padding-inline:14px}.kcd>b,.kcd>.dim,.kcd>p{margin-inline:14px}.kcd>.dim{display:block}.kcd>details{padding:0 14px}.kcd>details .kcbw{margin-inline:-14px}
+#rt .kct>thead>tr>th:first-child,#rt .kct>tbody>tr>td:first-child{padding-left:14px}#rt .kct>thead>tr>th:last-child,#rt .kct>tbody>tr>td:last-child{padding-right:14px}}
+@media (max-width:440px){.rfoot .aib,.rfoot .aib.fmb{flex:1 1 0;justify-content:center}}
+.kcd>b{display:block}#rt .kct>tbody>tr>td.kcbt,#rt .kct>tbody>tr:nth-child(even)>td.kcbt{vertical-align:middle}.kjr>.ok,.kjr>.ng{display:inline-block;margin-top:6px}
+/* 在庫限りの工法は、名前だけをうすくする(条件の文は読めるように) */
+.kli.old{opacity:1}.kli.old h3{opacity:.72}
+/* 工法名の横の札: ダークで「廃番」の白い字が薄かった。まわりの札の高さの決まりを受けないように */
+.sttag.old{color:var(--on-st)}
+.sttag.ref{min-width:0;margin-top:0;margin-bottom:0}
+/* 空の欄の「ケーブル・電線管を選択」は、ことばの切れ目で2行にする */
+.itx.emp .itl{word-break:keep-all}
+@media (max-width:359px){.itx.emp .itl:has(wbr){font-size:.74rem;letter-spacing:-.02em}}
 </style>
 <script id="ds-dash-js">
-/* ===== ダッシュボード風の仕組み(4つのアプリで共通の部品) ===== */
+/* ===== 見た目の仕組み(4つのアプリで共通の部品) ===== */
+/* 使い方の文(.lead): 「計算」を1回押した人には出さない(アプリごとに覚える) */
+(function(){var K="ds-used:"+location.pathname.replace(/index\.html$/,""),r=document.documentElement;try{if(localStorage.getItem(K))r.classList.add("used")}catch(e){}
+document.addEventListener("click",function(e){if(r.classList.contains("used")||!(e.target.closest&&e.target.closest("#go,#hgo")))return;r.classList.add("used");try{localStorage.setItem(K,"1")}catch(x){}},true)})();
 /* 許容に対する横棒: v=値、lim=許容(縦の線)。良い/悪い/注意で色を変える */
 function gbBar(v,lim,st){if(!(isFinite(v)&&isFinite(lim)&&lim>0))return "";var mx=Math.max(lim*1.25,v*1.04),w=Math.max(1.5,Math.min(100,v/mx*100)),m=lim/mx*100;return '<div class="gbar" aria-hidden="true"><i class="'+(st||"")+'" style="width:'+w.toFixed(1)+'%"></i><u style="left:'+m.toFixed(1)+'%"></u></div>'}
 /* 一覧の行を開いた/閉じた状態を、計算し直しても覚えておく */
@@ -1286,34 +1445,35 @@ function cdAlt(o,K){var T=o.tiers||[];for(var i=1;i<T.length;i++){var ps=figPipe
 function cdRt(t){return (t.man?"任意":"")+t.rt+"%"}
 function cdAltT(a){return cdRt(a.t)+'なら <b>'+esc(pl(a.q.K,a.q.p))+'</b>'}
 function cdSumHTML(os,KK){var n=os.length;if(!n)return "";var U=KK?"貫通":"配管",errN=0,nfN=0,altN=0,noN=0,altL=[],al1=null,anyW=false,okN=0,ngN=[],mt=null,mi=-1,mq=null,qi=-1,mf=null,fi=-1;
-os.forEach(function(o,i){if(o.err){errN++;if(o.warn&&o.warn.length)anyW=true;return}var A=null,st=cdState(o);if(KK){if(o.kok)okN++;else ngN.push(cdNm(o,i))}else if(st==="no")nfN++;else if(st==="none")noN++;else if(st==="alt"){altN++;A=cdAlt(o);al1=al1||A;if(altL.indexOf(cdRt(A.t))<0)altL.push(cdRt(A.t))}
+os.forEach(function(o,i){if(o.err||o.part&&(!KK||o.kok)){errN++;if(o.warn&&o.warn.length)anyW=true;return} /* o.part: 入っていない行・読めない数字がある(その分は計算に入っていない) */var A=null,st=cdState(o);if(KK){if(o.kok)okN++;else ngN.push(cdNm(o,i))}else if(st==="no")nfN++;else if(st==="none")noN++;else if(st==="alt"){altN++;A=cdAlt(o);al1=al1||A;if(altL.indexOf(cdRt(A.t))<0)altL.push(cdRt(A.t))}
 if(o.total!=null&&(mt===null||o.total>mt)){mt=o.total;mi=i}
 /* 占積率の基準は、断面図で選んでいる段(32%・48%・任意)のもの。その段で入らないときは32%のサイズ */
 var q=A?A.q:cdQ(o),lm=A?A.t.rt:q&&q.lim||figO(o).rt||32;if(!q&&st==="ok"){q=figQ(o,figK(o));lm=o.rt}
-if(q&&q.p){var d=(typeof pipeOD==="function"?pipeOD(q.p):0)||q.p[2]||0;if(!A&&(mq===null||d>mq.d)){mq={d:d,q:q,lm:lm!==o.rt&&!KK?lm:0};qi=i}if(mf===null||q.fill/lm>mf.r){mf={r:q.fill/lm,f:q.fill,rt:lm};fi=i}}
+if(q&&q.p){var d=(typeof pipeOD==="function"?pipeOD(q.p):0)||q.p[2]||0;if(!A&&(mq===null||d>mq.d)){mq={d:d,q:q,lm:lm!==o.rt&&!KK?lm:0};qi=i}if(mf===null||q.fill>mf.f){mf={r:q.fill/lm,f:q.fill,rt:lm,nl:KK&&!(kmCond(q.km||o.km)||{}).fill};fi=i}}
 /* 区画貫通の角穴: 占積率は o.rect(断面図の管種は無い)。上限のない処理方法(free)は色を付けない */
-var Rr=o.r&&o.r.kk&&o.r.sh==="r"&&o.rect&&o.rect.area?o.rect:null;if(Rr&&(mf===null||Rr.fill/Rr.lim>mf.r)){mf={r:Rr.fill/Rr.lim,f:Rr.fill,rt:Rr.lim,free:!!Rr.free};fi=i}});
+var Rr=o.r&&o.r.kk&&o.r.sh==="r"&&o.rect&&o.rect.area?o.rect:null;if(Rr&&(mf===null||Rr.fill>mf.f)){mf={r:Rr.fill/Rr.lim,f:Rr.fill,rt:Rr.lim,free:!!Rr.free};fi=i}});
 var t='<p class="take">';
-if(KK){t+=(n===1?'判定は'+(errN?'<span class="ng">要確認</span>':okN?'<b>OK</b>':'<span class="ng">NG</span>')+'です。':(okN===n?'<b>'+n+'</b>か所すべてOKです。':'<b>'+n+'</b>か所のうち<b>'+okN+'</b>か所がOK。'+(ngN.length?'<span class="ng">NGは '+esc(ngN.join("・"))+'</span>。':'')+(errN?'<span class="ng">要確認が'+errN+'か所</span>。':'')))}
-else{var selN=n-errN-nfN-altN-noN,bad=[];if(altN)bad.push('32%では収容不可 '+altN);if(nfN)bad.push('収容不可 '+nfN);if(noN)bad.push('比較管種なし '+noN);if(errN)bad.push('要確認 '+errN);
+if(KK){t+=(n===1?'判定は'+(errN?'<span class="ng">要確認</span>':okN?'<b>OK</b>':'<span class="ng">NG</span>')+'です'+(errN&&anyW?'(入っていないか、読めない欄があります)':'')+'。':(okN===n?'<b>'+n+'</b>か所すべてOKです。':'<b>'+n+'</b>か所のうち<b>'+okN+'</b>か所がOK。'+(ngN.length?'<span class="ng">NGは '+esc(ngN.join("・"))+'</span>。':'')+(errN?'<span class="ng">要確認が'+errN+'か所</span>。':'')))}
+else{var selN=n-errN-nfN-altN-noN,bad=[];if(altN)bad.push(altL.join('か')+'なら入る '+altN);if(nfN)bad.push('収容不可 '+nfN);if(noN)bad.push('比較管種なし '+noN);if(errN)bad.push('要確認 '+errN);
 var all=n>1?'<b>'+n+'</b>配管とも':'';
-t+=errN===n?'<span class="ng">まだ選定できていません</span>('+(anyW?'入っていない欄':'ケーブルと本数')+'を入れて「計算」)。':noN===n?all+'<span class="ng">比較管種が選ばれていません</span>(配管の「比較管種」で選んでください)。':altN===n?all+'<span class="ng">32%では収容不可</span>です'+(n>1?'('+altL.join('・')+'なら入ります)。':'。'+cdAltT(al1)+'(占積率 '+al1.q.fill.toFixed(1)+'%)。'):!selN?all+'<span class="ng">選定できませんでした('+bad.join('・')+')</span>。':(bad.length?'<b>'+n+'</b>配管のうち<b>'+selN+'</b>配管を'+(altN&&!(mq&&mq.lm)?'32%で':'')+'選定しました(<span class="ng">'+bad.join('・')+'</span>)。':'<b>'+n+'</b>配管を選定しました。');
-if(mq)t+=(n>1?'いちばん太いのは「'+esc(cdNm(os[qi],qi))+'」の':'')+'<b>'+esc(mq.q.p[0])+'</b>(占積率 '+mq.q.fill.toFixed(1)+'%'+(mq.lm?'・基準 '+mq.lm+'%':'')+')。'}
+t+=errN===n?'<span class="ng">まだ選定できていません</span>('+(anyW?'入っていないか、読めない欄を直して':'ケーブルと本数を入れて')+'「計算」)。':noN===n?all+(KK?'<span class="ng">使えるスリーブがありません</span>(処理方法を選び直してください)。':'<span class="ng">比較管種が選ばれていません</span>(配管の「比較管種」で選んでください)。'):altN===n?all+'<span class="ng">32%では収容不可</span>です'+(n>1?'('+altL.join('・')+'なら入ります)。':'。'+cdAltT(al1)+'<span class="ib">(占積率 '+al1.q.fill.toFixed(1)+'%)。</span>'):!selN?all+'<span class="ng">選定できませんでした('+bad.join('・')+')</span>。':(bad.length?'<b>'+n+'</b>配管のうち<b>'+selN+'</b>配管を'+(altN&&!(mq&&mq.lm)?'32%で':'')+'選定しました(<span class="ng">'+bad.join('・')+'</span>)。':'<b>'+n+'</b>配管を選定しました。');
+if(mq)t+=(n>1?(selN===1?'選定できたのは「':bad.length?'選定できた中でいちばん太いのは「':'いちばん太いのは「')+esc(cdNm(os[qi],qi))+'」の':'')+'<b>'+esc(mq.q.p[0])+'</b><span class="ib">(占積率 '+mq.q.fill.toFixed(1)+'%'+(mq.lm?'・基準 '+mq.lm+'%':'')+')。</span>'}
 t+='</p>';
+if(errN===n&&mt===null)return '<div class="rsum">'+t+'</div>'; /* まだ何も出ていないときは数字カードを出さない */
 var k='<div class="kp">';
 if(KK)k+='<div class="kpc '+(okN===n?'good':'bad')+'"><div class="k">判定</div><div class="v">'+okN+'<small>/ '+n+' OK</small></div><div class="n">'+(okN===n?'すべてOK':(ngN.length?'NG '+ngN.length:'')+(ngN.length&&errN?'・':'')+(errN?'要確認 '+errN:''))+'</div></div>';
 else k+='<div class="kpc'+(bad.length?' bad':' good')+'"><div class="k">選定した配管</div><div class="v">'+selN+'<small>/ '+n+'</small></div><div class="n">'+(bad.length?bad.join('・'):'すべて選定ずみ')+'</div></div>';
-var mts=mt!==null?cdMm(mt):"";k+='<div class="kpc"><div class="k">最大断面積計</div><div class="v'+(mts.length>5?' lg':'')+'">'+(mt!==null?mts+'<small>mm²</small>':'-')+'</div><div class="n">'+(mi>=0?esc(cdNm(os[mi],mi)):'')+'</div></div>';
-k+='<div class="kpc'+(mf&&!mf.free&&mf.r>1?' bad':'')+'"><div class="k">最大の占積率</div><div class="v">'+(mf?mf.f.toFixed(1)+'<small>%</small>':'-')+'</div><div class="n">'+(mf?(mf.free?'上限なし':(KK?'上限 ':'基準 ')+mf.rt+'%')+'・'+esc(cdNm(os[fi],fi)):'')+'</div></div>';
+var mts=mt!==null?cdMm(mt):"";k+='<div class="kpc"><div class="k">断面積計'+(n>1?'(最大)':'')+'</div><div class="v'+(mts.length>4?' lg':'')+'">'+(mt!==null?mts+'<small>mm²</small>':'-')+'</div><div class="n">'+(mi>=0?esc(cdNm(os[mi],mi)):'')+'</div></div>';
+k+='<div class="kpc'+(mf&&!mf.free&&mf.r>1?' bad':'')+'"><div class="k">占積率'+(n>1?'(最大)':'')+'</div><div class="v">'+(mf?mf.f.toFixed(1)+'<small>%</small>':'-')+'</div><div class="n">'+(mf?(mf.free?'上限なし':(mf.nl?'目安 ':KK?'上限 ':'基準 ')+mf.rt+'%')+'・<span class="ib">'+esc(cdNm(os[fi],fi))+'</span>':'')+'</div></div>';
 return '<div class="rsum">'+t+k+'</div></div>'}
 /* スマホ用: 管種ごとに1行。32%のサイズ・占積率・基準の線と、48%・任意の%のサイズ(サイズが同じなら「も同じ」)。
    32%で入らない管種は、入る段があればそのサイズを出す。タップで断面図をその管種(その段)にする(表の行と同じ) */
-function pclHTML(o){var ps=shownPipes(o);if(!ps.length)return '<div class="pcl"><p class="pcr pc0">比較管種が選ばれていません(配管の「比較管種」で選んでください)</p></div>';
+function pclHTML(o){var ps=shownPipes(o);if(!ps.length)return '<div class="pcl"><p class="pcr pc0">'+(o.r&&o.r.kk?'使えるスリーブがありません(処理方法を選び直してください)':'比較管種が選ばれていません(配管の「比較管種」で選んでください)')+'</p></div>';
 var fk=figK(figO(o)),fti=figTi(o),T=o.tiers||[{rt:o.rt,o:o}],h='<div class="pcl"><div class="pclh"><span>管種</span><span>サイズ・占積率(縦線は基準 '+T[0].rt+'%)</span></div>';
 function sz(z){return esc(z.p[0])+(z.by15?'<span class="mk">*</span>':'')}
 ps.forEach(function(q){var ok=!!q.p,A=ok?null:cdAlt(o,q.K),ft=A?A.ti:0,
 sub=ok||A?T.slice(1).map(function(t){var z=(t.o.pipes||[]).filter(function(x){return x.K===q.K})[0],L=cdRt(t);
-return '<span>'+(!z||!z.p?L+(ok?'は':'も')+'収容不可':ok&&z.p[0]===q.p[0]?L+'も同じ':L+'なら <b>'+sz(z)+'</b>'+(ok?'':' '+z.fill.toFixed(1)+'%'))+'</span>'}):[],one=ok&&sub.length<2;
+return '<span>'+(!z||!z.p?L+(ok?'は':'も')+'収容不可':ok&&z.p[0]===q.p[0]?L+'も同じ'+(z.by15&&!q.by15?'<span class="mk">*</span>':''):L+'なら <b>'+sz(z)+'</b>'+(ok?'':' '+z.fill.toFixed(1)+'%'))+'</span>'}):[],one=ok&&sub.length<2;
 h+='<div class="pcr'+(ok?'':' ng')+((ok||A)&&q.K===fk&&fti===ft?' fsel':'')+'"'+(ok||A?' data-fk="'+q.K+'" data-ft="'+ft+'" role="button" tabindex="0" title="タップで断面図をこの管種に"':'')+'><div class="pct"><span class="pcn">'+esc(PIPE[q.K].n.replace(/\(.*\)$/,""))+'</span><span class="pcs'+(ok?'">'+sz(q):' ng">'+(A?T[0].rt+'%は':'')+'収容不可')+'</span>'+(one&&sub.length?'<span class="pc48">'+sub[0]+'</span>':'')+(ok?'<span class="pcf">'+q.fill.toFixed(1)+'%</span>':'')+'</div>'+
 (!one&&sub.length?'<div class="pc48 pcb">'+sub.join(' ・ ')+'</div>':'')+(ok?gbBar(q.fill,T[0].rt,""):'')+(ok&&o.chk15&&q.x15&&q.x15<1.5-1e-9?'<div class="gbl"><b class="ng">内径÷外径 '+q.x15.toFixed(2)+'(1.5未満)</b></div>':'')+'</div>'});
 return h+'</div>'}
@@ -1367,14 +1527,14 @@ return h+'</div>'}
 <input id="sQ" class="sq" type="search" placeholder="現場名で探す" aria-label="現場名で探す">
 <ul class="slist" id="sList"></ul>
 <p class="ssync" id="sSync">この端末に保存しています</p>
-<div class="sacct" id="sAcct"><p class="swho" id="sWho"></p><button type="button" id="sIn">Googleでログインしてクラウドに保存</button><button type="button" id="sOut" hidden>ログアウト</button></div>
+<div class="sacct" id="sAcct"><p class="swho" id="sWho"></p><button type="button" id="sIn"><span style="word-break:keep-all">Googleでログインして<wbr>クラウドに保存</span></button><button type="button" id="sOut" hidden>ログアウト</button></div>
 <div class="sbk"><button type="button" id="bkOut">書き出し</button><button type="button" id="bkIn">読み込み</button></div>
 <input type="file" id="bkFile" accept="application/json,.json" hidden>
 <p class="bkmsg" id="bkMsg" role="status"></p>
 <p class="shint" id="sHint" hidden>ホーム画面に追加して使うと、保存した現場が消えにくくなります(Safariの共有ボタン →「ホーム画面に追加」)。</p>
 </aside>
 <main>
-<header class="top"><div class="topbar"><div class="sbtn swhg"><button type="button" class="swhn" id="sOpen" aria-controls="side" aria-expanded="false" aria-label="現場一覧"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><button type="button" class="swhb" id="swhB" aria-haspopup="dialog" title="現場を選ぶ"><span id="sCur">現場一覧</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></button></div><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">配管選定</h1>
+<header class="top"><div class="topbar"><div class="sbtn swhg"><button type="button" class="swhn" id="sOpen" aria-controls="side" aria-expanded="false" aria-label="現場一覧"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><button type="button" class="swhb" id="swhB" aria-haspopup="dialog" title="現場を選ぶ"><span id="sCur">現場一覧</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></button></div><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36"><svg class="mei" viewBox="20 12 3972 976" aria-hidden="true"><path d="M73 868V336Q73 308 93 288Q113 268 141 268H201V149H81Q66 149 56 138Q45 128 45 113Q45 98 56 88Q66 77 81 77H515Q530 77 540 88Q551 98 551 113Q551 128 540 138Q530 149 515 149H395V268H455Q483 268 503 288Q523 308 523 336V868Q523 896 503 916Q483 936 455 936H141Q113 936 93 916Q73 896 73 868ZM451 864V768H145V864ZM201 491V340H145V551Q168 550 184 532Q201 515 201 491ZM451 696V623Q397 622 360 584Q323 545 323 491V340H273V491Q273 545 236 584Q198 622 145 623V696ZM451 340H395V491Q395 515 411 532Q427 550 451 551ZM323 268V149H273V268ZM593 820V462Q593 434 613 414Q633 394 661 394H871V149H642Q627 149 616 138Q606 128 606 113Q606 98 616 88Q627 77 642 77H875Q903 77 923 97Q943 117 943 145V398Q943 426 923 446Q903 466 875 466H665V820Q665 838 678 851Q691 864 709 864H850Q867 864 875 849Q893 813 900 764Q902 751 912 742Q922 732 936 732Q951 732 962 743Q972 754 972 768L971 774Q963 835 939 882Q926 906 902 921Q878 936 850 936H709Q661 936 627 902Q593 868 593 820ZM1068 460V360Q1068 331 1088 312Q1108 292 1136 292H1464V256Q1464 239 1477 228Q1490 217 1507 221Q1500 213 1500 200Q1500 181 1516 170Q1575 129 1615 49Q1619 39 1628 34Q1637 28 1648 28Q1663 28 1674 38Q1684 49 1684 64Q1684 73 1680 81L1672 96H1905Q1920 96 1930 106Q1941 117 1941 132Q1941 147 1930 158Q1920 168 1905 168H1785V224Q1785 239 1774 250Q1764 260 1749 260Q1734 260 1724 250Q1713 239 1713 224V168H1623Q1593 204 1557 229Q1544 238 1529 235Q1536 243 1536 256V292H1864Q1893 292 1912 312Q1932 331 1932 360V460Q1932 475 1922 486Q1911 496 1896 496Q1881 496 1870 486Q1860 475 1860 460V364H1140V460Q1140 475 1130 486Q1119 496 1104 496Q1089 496 1078 486Q1068 475 1068 460ZM1220 880V472Q1220 447 1238 430Q1255 412 1280 412H1720Q1745 412 1762 430Q1780 447 1780 472V584Q1780 609 1762 626Q1745 644 1720 644H1292V698H1744Q1769 698 1786 716Q1804 733 1804 758V880Q1804 905 1786 922Q1769 940 1744 940H1280Q1255 940 1238 922Q1220 905 1220 880ZM1732 868V770H1292V868ZM1708 572V484H1292V572ZM1273 224V168H1178Q1140 212 1098 238Q1089 244 1078 244Q1063 244 1052 234Q1042 223 1042 208Q1042 188 1060 177Q1128 134 1174 47Q1179 39 1188 34Q1196 28 1206 28Q1221 28 1232 38Q1242 49 1242 64Q1242 72 1237 82L1229 96H1461Q1476 96 1486 106Q1497 117 1497 132Q1497 147 1486 158Q1476 168 1461 168H1345V224Q1345 239 1334 250Q1324 260 1309 260Q1294 260 1284 250Q1273 239 1273 224ZM2383 842Q2368 842 2358 832Q2347 821 2347 806Q2347 793 2354 784Q2362 774 2374 771Q2411 761 2432 746Q2454 730 2478 698Q2482 693 2486 690H2323Q2308 690 2298 680Q2287 669 2287 654Q2287 639 2298 628Q2308 618 2323 618H2465V540H2376Q2361 540 2350 530Q2340 519 2340 504Q2340 489 2350 478Q2361 468 2376 468H2465V439Q2465 424 2476 414Q2486 403 2501 403Q2516 403 2526 414Q2537 424 2537 439V468H2699V439Q2699 424 2710 414Q2720 403 2735 403Q2750 403 2760 414Q2771 424 2771 439V468H2862Q2877 468 2888 478Q2898 489 2898 504Q2898 519 2888 530Q2877 540 2862 540H2771V618H2915Q2930 618 2940 628Q2951 639 2951 654Q2951 669 2940 680Q2930 690 2915 690H2750Q2754 693 2758 698Q2781 729 2804 744Q2826 760 2866 771Q2878 774 2886 784Q2893 793 2893 806Q2893 821 2882 832Q2872 842 2857 842Q2851 841 2846 840Q2797 827 2763 804Q2729 781 2700 741Q2693 731 2693 719Q2693 700 2708 690H2528Q2543 700 2543 719Q2543 731 2536 741Q2506 782 2474 804Q2442 827 2394 840Q2389 841 2383 842ZM2699 618V540H2537V618ZM2318 315V253Q2318 228 2336 210Q2353 193 2378 193H2525V138H2358Q2343 138 2332 128Q2322 117 2322 102Q2322 87 2332 76Q2343 66 2358 66H2537Q2562 66 2580 84Q2597 101 2597 126V205Q2597 230 2580 248Q2562 265 2537 265H2390V315Q2390 320 2394 324Q2397 327 2402 327H2569Q2584 327 2594 338Q2605 348 2605 363Q2605 378 2594 388Q2584 399 2569 399H2402Q2368 399 2343 374Q2318 349 2318 315ZM2639 315V253Q2639 228 2656 210Q2674 193 2699 193H2846V138H2680Q2665 138 2654 128Q2644 117 2644 102Q2644 87 2654 76Q2665 66 2680 66H2858Q2883 66 2900 84Q2918 101 2918 126V205Q2918 230 2900 248Q2883 265 2858 265H2711V315Q2711 320 2714 324Q2718 327 2723 327H2891Q2906 327 2916 338Q2927 348 2927 363Q2927 378 2916 388Q2906 399 2891 399H2723Q2689 399 2664 374Q2639 349 2639 315ZM2041 917Q2041 898 2057 887Q2100 856 2128 828Q2157 799 2183 761V517H2079Q2064 517 2054 506Q2043 496 2043 481Q2043 466 2054 456Q2064 445 2079 445H2187Q2215 445 2235 465Q2255 485 2255 513V762Q2286 809 2348 836Q2411 863 2489 863H2922Q2937 863 2948 874Q2958 884 2958 899Q2958 914 2948 924Q2937 935 2922 935H2489Q2406 935 2336 908Q2266 882 2220 833Q2173 892 2098 946Q2088 953 2077 953Q2062 953 2052 942Q2041 932 2041 917ZM2199 226Q2170 197 2146 179Q2122 161 2087 143Q2066 132 2066 110Q2066 95 2076 84Q2087 74 2102 74Q2112 74 2120 79Q2160 100 2189 122Q2218 143 2251 176Q2261 186 2261 201Q2261 216 2250 226Q2240 237 2225 237Q2210 237 2199 226ZM3059 918Q3059 905 3068 894Q3139 813 3169 736Q3199 660 3199 562Q3199 547 3210 536Q3220 526 3235 526Q3250 526 3260 536Q3271 547 3271 562Q3271 615 3263 662Q3292 726 3342 768Q3391 809 3464 831V412H3246Q3231 412 3220 402Q3210 391 3210 376Q3210 361 3220 350Q3231 340 3246 340H3754Q3769 340 3780 350Q3790 361 3790 376Q3790 391 3780 402Q3769 412 3754 412H3536V572H3744Q3759 572 3770 582Q3780 593 3780 608Q3780 623 3770 634Q3759 644 3744 644H3536V846Q3594 855 3666 855H3902Q3917 855 3928 866Q3938 876 3938 891Q3938 906 3928 916Q3917 927 3902 927H3666Q3510 927 3404 886Q3298 845 3237 760Q3202 851 3122 942Q3111 954 3095 954Q3080 954 3070 944Q3059 933 3059 918ZM3079 342V205Q3079 177 3099 157Q3119 137 3147 137H3464V66Q3464 51 3474 40Q3485 30 3500 30Q3515 30 3526 40Q3536 51 3536 66V137H3853Q3881 137 3901 157Q3921 177 3921 205V342Q3921 357 3910 368Q3900 378 3885 378Q3870 378 3860 368Q3849 357 3849 342V209H3151V342Q3151 357 3140 368Q3130 378 3115 378Q3100 378 3090 368Q3079 357 3079 342Z"/></svg><span class="vht">配管選定</span></h1>
 <p class="lead">配管ごとにケーブルと本数を入れて「計算」を押すと、管種ごとの太さと占積率が出ます。選定書(PDF・Excel・DXF)と断面図(PDF・DXF)も作れます。</p></header>
 <div class="mtab" id="mtab" style="display:none" role="group" aria-label="選定の種類"><button type="button" data-m="c" aria-pressed="true">電線管選定</button><button type="button" data-m="k" aria-pressed="false">区画貫通選定</button></div>
 <div class="klbar konly"><button type="button" class="klb" data-klopen><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h9.5a2 2 0 0 1 2 2V17H6a2 2 0 0 1-2-2z"/><path d="M4 15a2 2 0 0 1 2-2h9.5M7.5 7h5M7.5 10h3"/></svg>工法一覧</button></div>
@@ -1411,7 +1571,7 @@ return h+'</div>'}
 <h3>4. 管の内径(電線管)</h3>
 <table class="rk"><tr><th>規定</th><td>JIS C 8305(鋼製電線管)・JIS C 8430(VE管)・JIS C 8411(PF・CD管)・JIS C 3653 附属書1相当(FEP管)</td></tr><tr><th>中身</th><td>厚鋼・薄鋼・ねじなし電線管は JIS C 8305 の外径と厚さから求めた内径。VE管は JIS C 8430 の内径。PF管・CD管は JIS C 8411 製品の近似内径。</td></tr><tr><th>このアプリ</th><td>PFは安全側に PFD(複層管)の値を使っています(PFD 42は40mm、54は52mm。PFS は42・54mm)。MFXは未来工業「ミラレックスR」(PFS、JIS C 8411)のカタログ値。FEP管は古河電工「エフレックス」の内径(許容差±2〜4mm)。製品によって内径は少し違うので、使うメーカーのカタログでも確認してください。</td></tr></table>
 <h3>5. その他の配管(電線管ではないもの)</h3>
-<table class="rk"><tr><th>規定</th><td>JIS K 6741(VP・VU)・メーカーの寸法表(SU・ボイド)</td></tr><tr><th>中身</th><td>VP・VUは JIS K 6741 の外径と近似内径(積水化学エスロンの寸法図。呼び径13〜30はJIS K 6741の表の値)。SUは内径基準の薄肉塩ビ管で、メーカーの寸法表の内径・外径(VUより薄く、外径もVUと違います)。ボイドスリーブはオカベ「ボイド(紙筒)」の内径・外径。</td></tr><tr><th>このアプリ</th><td>占積率は電線管と同じ考え方で計算しています(参考値)。VP・VUの実際の内径は近似内径より少し大きいので、安全側の値です。</td></tr></table>
+<table class="rk"><tr><th>規定</th><td>JIS K 6741(VP・VU)・メーカーの寸法表(SU・ボイド)</td></tr><tr><th>中身</th><td>VP・VUは JIS K 6741 の外径と近似内径(積水化学エスロンの寸法図。呼び径13〜30はJIS K 6741の表の値)。SUは内径基準の薄肉塩ビ管で、メーカーの寸法表の内径・外径(VUより薄く、外径は150・200がVUと同じ、125以下はVUと違います)。ボイドスリーブはオカベ「ボイド(紙筒)」の内径・外径。</td></tr><tr><th>このアプリ</th><td>占積率は電線管と同じ考え方で計算しています(参考値)。VP・VUの実際の内径は近似内径より少し大きいので、安全側の値です。</td></tr></table>
 <h3>6. ケーブルの仕上がり外径</h3>
 <table class="rk"><tr><th>規定</th><td>メーカーのカタログ・仕様書の値</td></tr><tr><th>中身</th><td>被覆を含む仕上がり外径。メーカーで外径は1mmくらい違うことがあります。</td></tr><tr><th>このアプリ</th><td>断面積 = π ×(外径 ÷ 2)²(0.1mm²に丸め)。本数をかけて足したものが断面積の合計。より合わせ(CVD・CVT・AL-CVT・CVQ・EM-CED・EM-CET・EM-CEQ)は、より合わせた外径の円で出します。平形(VVF・EM-EEFなど)は短径×長径。使うケーブルが決まったら仕様書やカタログで確認してください。</td></tr></table>
 <p><b>出典</b></p>
@@ -1420,7 +1580,7 @@ return h+'</div>'}
 <li>VVF・EM-EEFと、IVの2.6mm・3.2mm・250sq以上: 住電HST</li>
 <li>CV-4Cの100sq以上: 古河電工産業電線</li>
 <li>AL-CVT(アルミ導体のCVT): SWCC・古河電工の仕様書(SF-0038A)</li>
-<li>制御・計装用(CVV・CVVS・CPEV・CPEVS・KPEV・KPEVS): 送ってもらったExcel「電線管選定ツール ConduitSelector Ver.1.0」(計装屋の知恵袋)の値。CVVの3.5sqはJMACS(仕様書S07001J)</li>
+<li>制御・計装用(CVV・CVVS・CPEV・CPEVS・KPEV・KPEVS): 「電線管選定ツール ConduitSelector Ver.1.0」(計装屋の知恵袋のExcel)の値。CVVの3.5sqはJMACS(仕様書S07001J)</li>
 <li>HP(消防用耐熱電線)・HP-S(しゃへい付)・AE(警報用、一般用の外径): JMACSの仕様書(S02001V・S0203P・S03001L)。HP・AEの2心は平形</li>
 <li>UTP: 日本製線(Cat5e: NSEDT 5.2mm、Cat6: EM-NSGDT6 6.2mm)</li>
 <li>同軸: 冨士電線(S-5C-FB 7.7mm・S-7C-FB 10.2mm、±0.5mm)</li>
@@ -1438,9 +1598,9 @@ return h+'</div>'}
 <table class="rkt"><tr><th>場所</th><th>使える管と注意</th></tr>
 <tr><td>コンクリート<br>埋込</td><td>CD・PF。CDはコンクリート埋込だけ<small>仕様書 2.3.2(1)・パナソニック(パナフレキ)の資料</small></td></tr>
 <tr><td>屋内の<br>露出・隠ぺい</td><td>PF(CDは使わない〔仕様書 2.3.2(1)〕)。連続60℃以上になる場所(屋根の上など)はPFも使わない<small>パナソニック(パナフレキ)の資料</small></td></tr>
-<tr><td>屋外</td><td>CDは使わない。PFは△(鋼製電線管か、耐候性の高いPF複層管をすすめる)。雨のかかる露出管は管端を下向きに<small>パナソニック(パナフレキ)の資料・仕様書 2.2.4(1)・2.3.4(1)・2.4.4(1)</small></td></tr>
+<tr><td>屋外</td><td>CDは使わない。ふつうのPFより、鋼製電線管か、耐候性の高いPF複層管をすすめる。雨のかかる露出管は管端を下向きに<small>パナソニック(パナフレキ)の資料・仕様書 2.2.4(1)・2.3.4(1)・2.4.4(1)</small></td></tr>
 <tr><td>湿気・水気<br>の多い場所</td><td>管の接続部は防湿か防水に。水気の場所はプルボックスの取付け面も防水<small>仕様書 2.2.5(8)・2.3.5(4)・2.4.5(6)・2.2.8(6)</small></td></tr>
-<tr><td>地中埋設</td><td>FEP・MFX など(JIS C 3653 の管路式)。管路の中でケーブルを接続しない。計算は 3.(1本は1.5倍をOFFにしない。2本以上は外接円の1.5倍を別に確認)<small>JIS C 3653・仕様書 2.12.5(5)</small></td></tr></table><p>アプリの計算(占積率・1.5倍)は、どの場所でも 1.・2. のとおりです。地中埋設は 3. も確認してください。表は、確かめられた資料の範囲です。表にない管・場所は、規程やメーカーの資料で確かめてください。</p></div>
+<tr><td>地中埋設</td><td>FEP・MFX など(JIS C 3653 の管路式)。管路の中でケーブルを接続しない。計算は 3. のとおり(1本は1.5倍をOFFにしない。2本以上は外接円の1.5倍を別に確認)<small>JIS C 3653・仕様書 2.12.5(5)</small></td></tr></table><p>アプリの計算(占積率・1.5倍)は、どの場所でも 1.・2. のとおりです。地中埋設は 3. も確認してください。表は、確かめられた資料の範囲です。表にない管・場所は、規程やメーカーの資料で確かめてください。</p></div>
 <h3 class="conly">9. 配管のしかた</h3>
 <div class="conly"><table class="rk"><tr><th>規定</th><td>仕様書 2.1〜2.13・電技解釈 第123条・第158条・第159条(接地。横浜市の施工マニュアルの表による)・内線規程 3110-5・3165-1</td></tr><tr><th>中身</th><td>曲げ・屈曲・プルボックス・支持・接続・接地のしかた(下の表)。</td></tr><tr><th>このアプリ</th><td>計算には使っていません(施工のときの確認用)。ただし、管の屈曲が少なく引き入れ・引き替えが容易なら48%で選べ(1.)、管が短小で屈曲がなく引き替えが容易ならケーブル1本の1.5倍を省略できます(2. 選定条件でOFF)。</td></tr></table>
 <table class="rkt"><tr><th>項目</th><th>決まり</th></tr>
@@ -1535,7 +1695,7 @@ return h+'</div>'}
 <h3>4. ケーブル1本のとき</h3>
 <div class="fx">d ≧ 1.5 × D <small>内線規程 3165-1</small></div>
 <p>電線管を含むときは、この1.5倍の確認はしません。</p>
-<h3>根拠と規定(くわしくは「根拠と規定」)</h3>
+<h3>根拠(くわしくは「根拠と規定」)</h3>
 <ul><li>占積率32%・48%: 内線規程 3110-5 の考え方</li><li>管の内径: 厚鋼・薄鋼・ねじなしは JIS C 8305、VEは JIS C 8430、PF・CDは JIS C 8411 製品の近似内径、FEPは JIS C 3653 附属書1相当の製品の値</li></ul>
 </div>
 <div class="fmb2" id="fmK" hidden>
@@ -1837,7 +1997,12 @@ function kmFind(k){var L=kmAll();for(var i=0;i<L.length;i++){if(L[i].k===k)retur
 function isMK(m){return !!(m&&m.mk)}
 function isUser(m){return !!(m&&/^N\d+$/.test(m.k))}
 function kmName(m){if(!m)return "該当なし";if(isUser(m))return (String(m.name||"").trim()||"認定工法")+(String(m.no||"").trim()?"("+String(m.no).trim()+")":"");if(isMK(m))return m.pr+"("+m.no+")";return m.name}
-function kmNum(v){var x=parseFloat(String(v==null?"":v).replace(/[^\d.]/g,""));return isFinite(x)&&x>0?x:null}
+/* 全角の数字・記号は半角に、カンマと空白は除く */
+function zn(v){v=String(v==null?"":v);return (v.normalize?v.normalize("NFKC"):v).replace(/[,\s]/g,"")}
+/* 1つの数字として読める値だけ数にする(「100mm以上」「φ75」は読む。「-400」「400×300」は読まない) */
+function kmNum(v){var m=/^[φΦ]?(\d+(?:\.\d+)?|\.\d+)(?:mm|m2|%|sq|以上|以下)*$/i.exec(zn(v)),x=m?+m[1]:NaN;return isFinite(x)&&x>0?x:null}
+/* 何か入っているのに数字として読めない */
+function kmBad(v){return !/^(なし|無し|[-ー—−]*)$/.test(zn(v))&&kmNum(v)==null}
 /* 認定工法の条件を、メーカー工法と登録した工法で同じ形にする */
 function kmCond(m){if(!m)return null;if(isMK(m))return {kz:m.kz,fr:m.fr||1,sh:m.sh,dmax:m.dmax||null,dmaxN:m.dmaxN||null,amax:m.amax||null,rmax:m.rmax||null,fill:m.fill==null?null:m.fill,kits:m.kits||null,c:!!m.c,csq:m.csq||null,cod:m.cod||null,p:m.p,pod:m.pod||null,pn:m.pn||null,mix:m.mix!==false,tmin:m.tmin||null};
 if(!isUser(m))return null;
@@ -1892,12 +2057,18 @@ var C=kmCond(m);if(C&&o.r.sh!=="r"){var od=pipeOD(p)||p[2];
 var nos=q.K==="SV"||q.K==="HOLE",dm=nos&&C.dmaxN?C.dmaxN:C.dmax;if(dm&&od>dm+1e-9)w.push("開口(スリーブ外径"+n2(od)+"mm)が最大φ"+dm+"mmを超える"+(nos&&C.dmaxN?"(スリーブなし)":""));
 else if(C.kits&&!C.kits.some(function(k){return od>=k[0]-1e-9&&od<=k[1]+1e-9}))w.push("開口φ"+n2(od)+"mmに合う製品サイズがない");
 if(C.fill&&fill>C.fill+1e-9)w.push("占積率"+fill.toFixed(1)+"%が上限"+C.fill+"%を超える")}
-if(o.r.kk&&o.r.sh!=="r"&&o.cnt>1&&fill>40&&kFitMiss(o,p))w.push("貫通物がスリーブに並びきらない");
+if(o.r.kk&&o.r.sh!=="r"&&o.maxOd>p[2]+1e-9)w.push("貫通物の幅"+n2(o.maxOd)+"mmがスリーブの内径"+p[2]+"mmより大きい");
+else if(o.r.kk&&o.r.sh!=="r"&&o.cnt>1&&fill>40&&kFitMiss(o,p))w.push("貫通物がスリーブに並びきらない");
 return w}
 /* 貫通物を断面図と同じ並べ方で入れてみて、入りきらない数(本数が多いときは見ない) */
 function kFitMiss(o,p){if(o.cnt>40)return 0;var list=[];o.its.forEach(function(x,g){for(var k=0;k<x.n;k++)list.push({i:list.length,g:g,d:x.od,fl:x.fl||null,tw:x.tw||0,pid:x.pid||0})});try{return figPack(p[2],list).miss||0}catch(e){return 0}}
 /* 角穴の判定 */
-function kRectWhy(o,m){m=m||o.km;var w=[],R=o.rect;if(!m||!R||!R.area)return w;var C=kmCond(m);if(!C)return w;
+/* 角穴の幅に合う高さ(5mm単位): 面積から出した高さと、一番大きい貫通物が通る高さの大きいほう。幅が足りないときは null */
+function kNeedH(o,need){var W=o.rect.w,h=need/W,ng=false;(o.its||[]).forEach(function(x){var a=x.fl?[Math.min(x.fl[0],x.fl[1]),Math.max(x.fl[0],x.fl[1])]:[x.od,x.od];if(W<a[0]-1e-9)ng=true;h=Math.max(h,W>=a[1]-1e-9?a[0]:a[1])});return ng?null:Math.ceil(h/5-1e-9)*5}
+function kRectWhy(o,m){m=m||o.km;var w=[],R=o.rect;if(!m||!R||!R.area)return w;
+var lo=Math.min(R.w,R.h),hi=Math.max(R.w,R.h),nf=(o.its||[]).filter(function(x){var a=x.fl?[Math.min(x.fl[0],x.fl[1]),Math.max(x.fl[0],x.fl[1])]:[x.od,x.od];return a[0]>lo+1e-9||a[1]>hi+1e-9})[0];
+if(nf)w.push("開口"+n2(R.w)+"×"+n2(R.h)+"mmに"+nf.lbl+"("+(nf.fl?n2(nf.fl[0])+"×"+n2(nf.fl[1])+"mm":"外径"+n2(nf.od)+"mm")+")が通らない");
+var C=kmCond(m);if(R.fill>100+1e-9&&!(C&&C.fill))w.push("貫通物の断面積の合計が開口の面積より大きい");if(!C)return w;
 if(C.amax&&R.area/1e6>C.amax+1e-9)w.push("開口の面積"+(R.area/1e6).toFixed(3)+"m²が最大"+C.amax+"m²を超える");
 if(C.rmax){var a=[R.w,R.h].sort(function(x,y){return x-y}),b=C.rmax.slice().sort(function(x,y){return x-y});if(a[0]>b[0]+1e-9||a[1]>b[1]+1e-9)w.push("開口"+n2(R.w)+"×"+n2(R.h)+"mmが最大"+C.rmax[0]+"×"+C.rmax[1]+"mmを超える")}
 if(C.fill&&R.fill>C.fill+1e-9)w.push("占積率"+R.fill.toFixed(1)+"%が上限"+C.fill+"%を超える");return w}
@@ -1942,26 +2113,29 @@ r.c15=o.c15!==false;
 if(o.kk){r.kk=true;r.kz=["w","h","k","f"].indexOf(o.kz)>=0?o.kz:"w";r.sh=o.sh==="r"?"r":"c";["kt","rw","rh"].forEach(function(k){r[k]=o[k]!=null?String(o[k]):""});r.rt="k";r.ksz={};if(o.ksz&&typeof o.ksz==="object")for(var kk in o.ksz){if(PIPE[kk]&&pipeFind(kk,String(o.ksz[kk])))r.ksz[kk]=String(o.ksz[kk])}r.fr=["0.75","1","2"].indexOf(String(o.fr))>=0?String(o.fr):"1";r.sl=["n","s","v"].indexOf(o.sl)>=0?o.sl:"";r.mt=String(o.mt||"AUTO");r.c15=false}
 r.items=Array.isArray(o.items)&&o.items.length?o.items.map(normItem):[defItem()];
 if(Array.isArray(o.show))r.show=(r.kk?kSvToHole(o.show):o.show).filter(function(K){return !!PIPE[K]});
-if(!PIPE[r.k])r.k="G";if(r.rt!=="48"&&r.rt!=="m"&&!(r.kk&&r.rt==="k"))r.rt="32";if(r.sz&&!pipeFind(r.k,r.sz))r.sz="";return r}
+if(!PIPE[r.k])r.k="G";if(r.rt!=="48"&&r.rt!=="m"&&!(r.kk&&r.rt==="k"))r.rt="32";
+/* 断面図で選んだ段(48%・任意)も覚えておく(読み直し・コピーで32%に戻っていた) */
+if(!o.kk){var fz=+o.ft;if(fz===1||fz===2&&r.rt==="m")r.ft=fz}
+if(r.sz&&!pipeFind(r.k,r.sz))r.sz="";return r}
 
 /* ケーブル1行を読む。空の行はnull、半端な行は{bad:true} */
 function readItem(it){
 var hasN=String(it.n).trim()!=="",od,lbl,odT,a1=null;
 var cty=null,csz=null,pK=itPK(it.t),pid=null;
 if(pK){var p=it.s?pipeFind(pK,it.s):null;if(!p&&!hasN)return null;od=p?pipeOD(p):null;cty=PIPE[pK].s;csz=p?p[0]:"-";lbl=p?pl(pK,p):PIPE[pK].s;if(od!=null){odT=od.toFixed(1);a1=r1(circ(od));pid=p[2]}}
-else if(it.t==="other"){od=isNum(it.od)&&+it.od>0?+it.od:null;cty=String(it.ty||"").trim();csz=String(it.sz||"").trim();lbl=[cty,csz].filter(Boolean).join(" ")||"その他";if(od==null&&!hasN&&!cty&&!csz&&String(it.od).trim()==="")return null;cty=cty||"その他";csz=csz||"-";if(od!=null){odT=od.toFixed(1);a1=r1(circ(od))}}
+else if(it.t==="other"){od=kmNum(it.od);cty=String(it.ty||"").trim();csz=String(it.sz||"").trim();lbl=[cty,csz].filter(Boolean).join(" ")||"その他";if(od==null&&!hasN&&!cty&&!csz&&String(it.od).trim()==="")return null;cty=cty||"その他";csz=csz||"-";if(od!=null){odT=od.toFixed(1);a1=r1(circ(od))}}
 else{var c=it.s?cabFind(it.t,it.s):null;if(!c&&!hasN)return null;od=c?odOf(c):null;lbl=c?cabName(it.t,c):it.t;if(c){odT=odText(c);a1=areaOf(c)}}
-var n=+it.n;
-if(od==null||!hasN||!(n>0)||Math.floor(n)!==n)return {bad:true,lbl:lbl,why:od==null?(it.t==="other"?"外径":"サイズ"):"本数"};
+var n=+zn(it.n);
+if(od==null||!hasN||!(n>0)||Math.floor(n)!==n){var ub=od==null?it.t==="other"&&zn(it.od)!=="":hasN;return {bad:true,lbl:lbl,un:ub,why:od==null?(it.t==="other"?"外径":"サイズ"):"本数"}}
 return {lbl:lbl,cty:cty,csz:csz,od:od,odT:odT,n:n,a1:a1,sub:r1(a1*n),fl:(!pK&&it.t!=="other"&&c&&isFlat(c))?[c[2],c[3]]:null,tw:pK?0:(FIG_TW[it.t]||0),pid:pid,pk:pK||null,psz:pK&&p?p[0]:null}}
 /* より合わせのケーブルの心の数(断面図で中の心を描く) */
 var FIG_TW={CVD:2,CVT:3,"AL-CVT":3,CVQ:4,"EM-CED":2,"EM-CET":3,"EM-CEQ":4};
 
 /* 占積率の基準(%)。32・48のほか、手動入力(rt:"m")は rtm の値。0.1%単位に丸め、1〜100%の外はnull */
-function rtOf(r){if(r.rt==="k"&&r.kk){var C=kmCond(kmFind(r.mt)),v=C&&C.fill;return v&&v<=100?Math.round(v*10)/10:32}if(!r.kk)return 32;if(r.rt==="48")return 48;if(r.rt!=="m")return 32;var v=parseFloat(String(r.rtm||"").replace(/[%％\s]/g,""));if(!isFinite(v))return null;v=Math.round(v*10)/10;return v>=1&&v<=100?v:null}
+function rtOf(r){if(r.rt==="k"&&r.kk){var C=kmCond(kmFind(r.mt)),v=C&&C.fill;return v&&v<=100?Math.round(v*10)/10:32}if(!r.kk)return 32;if(r.rt==="48")return 48;if(r.rt!=="m")return 32;var v=parseFloat(zn(r.rtm).replace(/%/g,""));if(!isFinite(v))return null;v=Math.round(v*10)/10;return v>=1&&v<=100?v:null}
 function rtText(o){if(o.tiers)return o.tiers.map(function(t){return t.rt+"%"}).join("・");return o.rt!=null?o.rt+"%":"-"}
 /* 電線管選定は、占積率32%(一般)と48%(屈曲が少ない配管)の両方で選ぶ。手動の基準を足したときはその%も */
-function rtMan(r){if(r.kk||r.rt!=="m")return null;var v=parseFloat(String(r.rtm||"").replace(/[%％\s]/g,""));if(!isFinite(v))return null;v=Math.round(v*10)/10;return v>=1&&v<=100?v:null}
+function rtMan(r){if(r.kk||r.rt!=="m")return null;var v=parseFloat(zn(r.rtm).replace(/%/g,""));if(!isFinite(v))return null;v=Math.round(v*10)/10;return v>=1&&v<=100?v:null}
 function calcRow(r,opt){var o=calcRow1(r,opt);if(r.kk||o.err||(opt&&opt.rt!=null))return o;
 var x=function(rt,man){var c={};for(var k in opt||{})c[k]=opt[k];c.rt=rt;c.man=man;return calcRow1(r,c)};
 o.tiers=[{rt:o.rt,o:o},{rt:48,o:x(48)}];var m=rtMan(r);if(m!=null&&m!==32&&m!==48)o.tiers.push({rt:m,o:x(m,true),man:true});return o}
@@ -1976,7 +2150,7 @@ function kAuto(r){var R=r.sh==="r",res=kProbeList(r).map(function(m){var r2={};f
 var f=res.length?res[0].o:null;if(!f||f.err){var oe=f||calcRow(r,{lite:true});oe.r=r;oe.auto=true;oe.km=null;oe.kw=[];oe.cands=[];return oe}
 /* 角穴で幅・高さがまだのときは、貫通物と区画の条件だけで選ぶ */
 var pend=R&&!(res[0].o.rect&&res[0].o.rect.area);
-function good(x){return pend?!(x.o.kw||[]).length:!!x.o.ok}
+function good(x){return pend?!(x.o.kw||[]).length:!!x.o.kok}
 var cands=res.map(function(x){var oo=x.o,why=(oo.kw||[]).concat(R&&!pend?(oo.rw||[]):[]),best=null,opts=null;
 if(!R){opts=[];shownPipes(oo).forEach(function(q){if(q.kok){var y={K:q.K,p:q.p,fill:q.fill};opts.push(y);var d=pipeOD(q.p)||q.p[2];if(!best||d<(pipeOD(best.p)||best.p[2]))best=y}});
 if(!best&&!why.length){var u={};shownPipes(oo).forEach(function(q){(q.p?(q.kw||[]):["収容不可"]).forEach(function(w){u[w]=1})});why=[kNoSlv(x.m,r)].concat(Object.keys(u).slice(0,2))}}
@@ -2011,8 +2185,9 @@ function calcRow1(r,opt){opt=opt||{};
 /* 処理方法が「自動選定」の貫通は、使える処理方法を全部試して一番よいものを選ぶ */
 if(r.kk&&r.mt==="AUTO"&&!opt.lite&&!opt.probe)return kAuto(r);
 var o={r:r,its:[],warn:[],notes:[]};
-r.items.forEach(function(it,i){var x=readItem(it);if(!x)return;if(x.bad){o.warn.push((i+1)+"行目の"+x.why+"が入っていません(計算に入れていません)");return}o.its.push(x)});
+r.items.forEach(function(it,i){var x=readItem(it);if(!x)return;if(x.bad){o.part=true;o.warn.push((i+1)+"行目の"+x.why+(x.un?"が数字として読めません":"が入っていません")+"(計算に入れていません)");return}o.its.push(x)});
 if(!o.its.length){o.err=r.kk?"貫通物(ケーブル・電線管)と本数を入れてください":"ケーブルと本数を入れてください";if(r.kk){o.km=kmFind(r.mt);o.kw=[];o.cands=[]}return o}
+if(r.kk){if(kmBad(r.kt)){o.part=true;o.warn.push("区画の厚さが数字として読めません(判定に入れていません)")}if(r.sh==="r")[["幅",r.rw],["高さ",r.rh]].forEach(function(z){if(kmBad(z[1])){o.part=true;o.warn.push("開口の"+z[0]+"が数字として読めません")}})}
 o.total=r1(o.its.reduce(function(a,x){return a+x.sub},0));
 o.cnt=o.its.reduce(function(a,x){return a+x.n},0);
 o.maxOd=Math.max.apply(null,o.its.map(function(x){return x.od}));
@@ -2028,15 +2203,15 @@ if(o.rt==null){o.err="占積率(%)を入れてください(1〜100)";return o}
 if(opt.man)o.notes.push("占積率の基準 "+o.rt+"%(任意設定)");
 /* 管種ごとに、基準の占積率以下で入る最小サイズと、そのときの占積率 */
 o.pipes=PK.map(function(K){var p=first(K,o.rt,o.chk15),q={K:K,p:p};if(p){q.Ai=circ(p[2]);q.allow=allowA(p[2],o.rt);q.fill=o.total/q.Ai*100;if(o.chk15){var f=first(K,o.rt,false);q.by15=!f||f[0]!==p[0];q.x15=p[2]/o.maxOd}}return q});
-if(o.hasP&&!r.kk)o.notes.push("電線管を含む(電線管は外径の基準寸法で計算)");
+if(o.hasP&&!r.kk)o.notes.push("中に入れる電線管は、外径(基準寸法)で計算");
 if(r.kk&&r.rt==="k"){var C0=kmCond(kmFind(r.mt));o.notes.push(C0&&C0.fill?"占積率の基準は処理方法の上限("+o.rt+"%)":"占積率の基準 "+o.rt+"%(処理方法に上限なし)")}
-if(o.chk15)o.notes.push("1本のため内径≧外径×1.5を確認(外径"+n2(o.maxOd)+"mm×1.5="+n2(1.5*o.maxOd)+"mm以上。どの管種も満たすサイズを選定)");
+if(o.chk15)o.notes.push("ケーブル1本なので、内径"+n2(1.5*o.maxOd)+"mm以上(外径"+n2(o.maxOd)+"mm×1.5)の管から選定");
 if(o.off15)o.notes.push("1本だが外径×1.5の確認は省略(管が短小で屈曲がなく、引き替えが容易なもの。内線規程3165-1)");
 o.ok=!o.warn.length;
 if(r.kk&&!opt.lite){o.km=kmFind(r.mt);o.kw=kRowWhy(o);var any=false;
-if(r.sh==="r"){var W=kmNum(r.rw),H=kmNum(r.rh),C1=kmCond(o.km),lim=C1&&C1.fill?C1.fill:o.rt;o.rect={w:W,h:H,lim:lim,need:o.total/(lim/100)};
-if(W&&H){o.rect.area=W*H;o.rect.fill=o.total/o.rect.area*100}else if(W){o.rect.needH=Math.ceil(o.total/(lim/100)/W/5)*5}
-o.rw=o.rect.area?kRectWhy(o):[];if(!o.rect.area)o.rw=["開口の幅と高さを入れてください"];o.kok=!o.kw.length&&!o.rw.length}
+if(r.sh==="r"){var W=kmNum(r.rw),H=kmNum(r.rh),C1=kmCond(o.km),lim=C1&&C1.fill?C1.fill:o.rt;o.rect={w:W,h:H,lim:lim,need:Math.max.apply(null,[o.total/(lim/100)].concat(o.its.map(function(x){return x.fl?x.fl[0]*x.fl[1]:x.od*x.od})))};
+if(W&&H){o.rect.area=W*H;o.rect.fill=o.total/o.rect.area*100}else if(W){o.rect.needH=kNeedH(o,o.rect.need)}
+o.rw=o.rect.area?kRectWhy(o):[];if(!o.rect.area){o.rw=["開口の幅と高さを入れてください"];if(W&&o.rect.needH===null)o.rw.push("幅"+n2(W)+"mmでは貫通物が通らない")}o.kok=!o.kw.length&&!o.rw.length}
 else{var mm=o.km,geo=!!(kmCond(mm)||(mm&&mm.k==="M2"));o.slk=kSlKeys(mm,r.kz,r.sl);
 o.pipes.forEach(function(q){if(geo&&q.p&&kSlvWhy(o,q).length){var p2=kPick(o,mm,q.K,o.rt);if(p2){q.p=p2;q.Ai=circ(p2[2]);q.allow=allowA(p2[2],o.rt);q.fill=o.total/q.Ai*100}}
 /* 処理方法を選んだ貫通で、スリーブのサイズを選んでいるときは、そのサイズで判定する(最小サイズは q.minp に残す) */
@@ -2052,11 +2227,11 @@ function shownPipes(o){var a=o.r&&o.r.kk?(o.slk||kSlKeys(o.km,o.r.kz,o.r.sl)):sh
 
 /* ===== 計算結果の表 ===== */
 /* たたんだときの見出しの一言: 電線管選定は断面図の管種のサイズと占積率、区画貫通は判定と一番小さいスリーブ・開口 */
-function rbSum(o,KK){if(o.err)return '<span class="ng">要確認</span>';
+function rbSum(o,KK){if(o.err||o.part&&(!KK||o.kok))return '<span class="ng">要確認</span>';
 if(KK){var r=o.r;if(r.sh==="r"){var R=o.rect;return badge(o.kok)+(R&&R.area?' 角穴 '+n2(R.w)+'×'+n2(R.h)+' ・ '+R.fill.toFixed(1)+'%':'')}
 var q=shownPipes(o).filter(function(x){return x.kok&&x.p}).sort(function(a,b){return (pipeOD(a.p)||a.p[2])-(pipeOD(b.p)||b.p[2])})[0];return badge(o.kok)+(q?' '+esc(kSlShort(q.K)+" "+q.p[0])+' ・ '+q.fill.toFixed(1)+'%':'')}
-var ps=shownPipes(o).filter(function(x){return x.p}),fk=figK(o),q=ps.filter(function(x){return x.K===fk})[0]||ps[0];
-if(q)return esc(pl(q.K,q.p))+' ・ '+q.fill.toFixed(1)+'%';if(!shownPipes(o).length)return '<span class="dim">比較管種なし</span>';
+var ti=figTi(o),pk=function(O){var ps=shownPipes(O).filter(function(x){return x.p}),fk=figK(O);return ps.filter(function(x){return x.K===fk})[0]||ps[0]},q0=pk(o),qt=ti?pk(figO(o)):null; /* 断面図で選んでいる段(48%・任意)と管種に合わせる */
+if(q0)return (qt?esc(cdRt(o.tiers[ti]))+': ':'')+esc(pl((qt||q0).K,(qt||q0).p))+' ・ '+(qt||q0).fill.toFixed(1)+'%';if(!shownPipes(o).length)return '<span class="dim">比較管種なし</span>';
 var A=cdAlt(o);return A?'<span class="ng">32%は収容不可</span> ・ '+cdAltT(A)+' '+A.q.fill.toFixed(1)+'%':'<span class="ng">収容不可</span>'}
 function badge(ok){return ok?'<span class="badge ok">OK</span>':'<span class="badge ng">NG</span>'}
 function memoOf(o){var m=[];if(o.err)m.push(o.err);m=m.concat(o.warn||[],o.notes||[]);if(o.r.memo)m.push(o.r.memo);return m.join(" / ")}
@@ -2082,14 +2257,14 @@ return '<div class="kjr '+(o.kok?'ok':'ng')+'">'+head+'<br>'+(o.kok?'<span class
 /* メーカーの認定工法の候補 */
 /* 工法の占積率の上限(候補の一覧に出す) */
 function kLimT(c){var C=kmCond(c.m),f=C&&C.fill;return f?"上限"+(Math.round(f*10)/10)+"%":"上限なし"}
-function kBestText(o,c){if(!c.best)return "";if(c.best.p)return kSlShort(c.best.K)+" "+c.best.p[0]+"(外径"+podT(c.best.p)+"・占積率"+c.best.fill.toFixed(1)+"%/"+kLimT(c)+")";if(c.best.need)return "開口"+(c.best.need/1e6).toFixed(3)+"m²以上("+kLimT(c)+(o.rect&&o.rect.w?"、幅"+o.rect.w+"なら高さ"+Math.ceil(c.best.need/o.rect.w/5)*5+"mm以上":"")+")";return ""}
+function kBestText(o,c){if(!c.best)return "";if(c.best.p)return kSlShort(c.best.K)+" "+c.best.p[0]+"(外径"+podT(c.best.p)+"・占積率"+c.best.fill.toFixed(1)+"%/"+kLimT(c)+")";if(c.best.need)return "開口"+(c.best.need/1e6).toFixed(3)+"m²以上("+kLimT(c)+(o.rect&&o.rect.w&&kNeedH(o,c.best.need)?"、幅"+o.rect.w+"なら高さ"+kNeedH(o,c.best.need)+"mm以上":"")+")";return ""}
 function kCandHTML(o){var C=o.cands||[];if(!C.length)return '<p class="note rbn">この区画・開口形状に合うメーカーの認定工法はありません(登録した工法もなし)</p>';
 var ok=C.filter(function(c){return c.ok}),ng=C.filter(function(c){return !c.ok});
 function cur(c){return o.auto?c.m===o.km:c.m.k===o.r.mt}
 /* 1行: 工法(メーカー・認定番号) / スリーブ・開口 / 占積率。タップで条件とメーカーのページ */
 function tr(c,i,NG){var m=c.m,b=c.best,mx=kMaxOpen(m,o.r.sh==="r"?"r":"c"),cell="-";
 if(c.opts&&c.opts.length)cell=c.opts.map(function(x,k){return '<span class="kco'+(k?'':' kco1')+'"><span>'+esc(kSlTiny(x.K,x.p))+'</span><span class="kcp">'+x.fill.toFixed(1)+'%</span></span>'}).join("");
-else if(b&&b.need)cell='<span class="kco kco1"><span>'+esc("開口"+(b.need/1e6).toFixed(3)+"m²以上")+'</span></span>'+(o.rect&&o.rect.w?'<span class="kcs">'+esc("幅"+o.rect.w+"なら高さ"+Math.ceil(b.need/o.rect.w/5)*5+"mm以上")+'</span>':'');
+else if(b&&b.need)cell='<span class="kco kco1"><span>'+esc("開口"+(b.need/1e6).toFixed(3)+"m²以上")+'</span></span>'+(o.rect&&o.rect.w&&kNeedH(o,b.need)?'<span class="kcs">'+esc("幅"+o.rect.w+"なら高さ"+kNeedH(o,b.need)+"mm以上")+'</span>':'');
 if(c.opts&&c.opts.some(function(x){return x.K!=="HOLE"}))cell+='<button type="button" class="kcszb" data-kcsz="'+esc(m.k)+'" aria-expanded="false">配管サイズ一覧</button>';
 var id="kc"+o.r.id+"-"+(NG?"n":"o")+i,nm=isMK(m)?m.pr:kmName(m),sub=isMK(m)?m.mk+" ・ "+m.no:isUser(m)?"登録した工法":"法令による方法";
 return '<tr class="kcr'+(cur(c)?' kcsel':'')+'" tabindex="0" role="button" aria-expanded="false" aria-controls="'+id+'"><td class="kcn"><b>'+esc(nm)+'</b>'+kmStTag(m)+(cur(c)?' <span class="kcur">'+(o.auto?'おすすめ':'選択中')+'</span>':'')+'<span class="kcs">'+esc(sub)+'</span>'+(NG?'':'<span class="kcs kcmx">'+esc(kLimT(c)+(mx?" ・ "+mx:""))+'</span>')+'<span class="kcmore">条件を見る</span></td>'+
@@ -2109,7 +2284,7 @@ return C.dmax?"最大 φ"+C.dmax+(C.dmaxN?"(躯体開口φ"+C.dmaxN+")":""):"最
 function kSizeListHTML(o,c){var m=c.m,C=kmCond(m)||{},lim=C.fill||32,h='';
 (c.opts||[]).forEach(function(x){var K=x.K;if(K==="HOLE")return;var P=PIPE[K],first=true,rows='';
 P.l.forEach(function(p){var od=pipeOD(p)||p[2];if(C.dmax&&od>C.dmax+1e-9)return;var f=o.total/circ(p[2])*100,w=kSlvWhy(o,{K:K},m,p,f),ok=f<=lim+1e-9&&!w.length,
-why=f>lim+1e-9?"占積率超え":w.length?(/最大φ/.test(w[0])?"最大超え":/製品サイズ/.test(w[0])?"穴径外":/並びきらない/.test(w[0])?"収容不可":"条件外"):"";
+why=f>lim+1e-9?"占積率超え":w.length?(/最大φ/.test(w[0])?"最大超え":/製品サイズ/.test(w[0])?"穴径外":/並びきらない|内径/.test(w[0])?"収容不可":"条件外"):"";
 var mn=ok&&first;if(ok)first=false;
 rows+='<tr class="'+(ok?'':'kzng')+(mn?' kzmin':'')+'"><td>'+esc(p[0])+(mn?'<span class="kzt">最小</span>':'')+'</td><td>'+esc(podT(p))+'</td><td>'+p[2]+'</td><td>'+(f>=1000?'1000%超':f.toFixed(1)+'%')+'</td><td>'+(ok?'OK':esc(why))+'</td></tr>'});
 h+='<p class="kzh">'+esc(kSlLbl(K))+'</p><div class="kzw"><table class="kzt2"><thead><tr><th>サイズ</th><th>外径</th><th>内径</th><th>占積率</th><th>判定</th></tr></thead><tbody>'+rows+'</tbody></table></div>'});
@@ -2136,6 +2311,7 @@ if(o.its.length&&o.r.kk)h+=cabTable(o);/* 配管選定では、ケーブルの�
 if(KK)h+=kJudgeBox(o);
 function kT(q,a){return tl([nm,r.sec,kzText(r.kz),kfrText(r.fr),kmName(q&&q.km||o.km),cabT].concat(a).concat([q?(q.kok?"OK":"NG"):(o.err?"":(o.kok?"OK":"NG")),(q?kWhyAll(o,q):(o.kw||[]).concat(o.rw||[])).concat(memo?[memo]:[]).join(" / ")]))}
 /* 種別などは入っていて外径・サイズ・本数だけ無いときは、どこが入っていないかを出す */
+if(!o.err&&o.part)h+='<p class="rbe ng">'+esc(o.warn.join(" / "))+'</p>';
 if(o.err){h+='<p class="rbe ng">'+esc(!o.its.length&&o.warn.length?o.warn.join(" / "):o.err)+'</p>';tsv.push(KK?kT(null,["","","","","","","","","","",""]):tl([nm,r.sec,cabT,"","","","","","","","","","","",memo]))}
 else if(KK&&r.sh==="r"){var R=o.rect,lim=R.lim,h0=h.length;
 h+='<div class="tw"><table><thead><tr><th class="c1">開口</th><th>幅×高さ(mm)</th><th>判定</th><th style="text-align:left">占積率<span class="fh"><i></i>縦線＝上限 '+n2(lim)+'%</span></th><th>貫通穴面積<br>(m²)</th><th>必要な面積<br>(m²)</th></tr></thead><tbody>';
@@ -2158,8 +2334,8 @@ if(!z.p){h+='<tr class="'+cl.join(" ")+'">'+c1+lb+'<td class="ng" colspan="'+(c1
 if(z.by15)any15=true;
 h+='<tr class="'+cl.join(" ")+'" data-fk="'+q.K+'" data-ft="'+ti+'" title="タップで断面図をこのサイズに切り替え">'+c1+lb+'<td><b>'+esc(z.p[0])+'</b>'+(z.by15?'<span class="mk" title="ケーブル外径の1.5倍の条件で決まったサイズ">*</span>':'')+'</td><td class="fc"><span class="fv">'+z.fill.toFixed(1)+'%</span>'+fillBar(z,t.rt)+'</td>'+(c15?'<td class="t15" title="内径 ÷ ケーブル外径">'+(t.o.chk15?'<b>'+z.x15.toFixed(2)+'</b>'+badge(z.x15>=1.5-1e-9):'<span class="dim">―</span>')+'</td>':'')+'<td>'+esc(podT(z.p))+'</td><td>'+z.p[2]+'</td><td>'+z.Ai.toFixed(1)+'</td><td>'+z.allow+'</td><td class="mg">'+f1(o.total)+'</td></tr>';
 tsv.push(tl([nm,r.sec,cabT,o.cnt,f1(o.total),t.rt,P.n,z.p[0],podT(z.p),z.p[2],z.Ai.toFixed(1),z.allow,z.fill.toFixed(1),t.o.chk15?z.x15.toFixed(2):"",memo]))})}
-h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.comp?"スリーブの種類ごとに使える工法(おすすめの"+kmName(o.km)+"で使えないスリーブは、ほかに使える工法の中から一番細く収まるもの。工法名をスリーブの下に表示)":o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、貫通物が入る一番細いサイズ。'+(r.mt!=="AUTO"?'サイズの欄で、判定がOKになるサイズに選び直せます(断面図・選定書もそのサイズになります)。':'')+'「躯体開口」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table'+(KK?'':' class="tiered"')+'><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th>'+(KK?'':'<th>基準</th>')+'<th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準'+(KK?' '+o.rt+'%':'')+'</span></th>'+(c15?'<th>1.5倍<br><span class="fh">内径÷外径</span></th>':'')+(KK?'<th>外径<br>(mm)</th><th>貫通穴面積<br>(mm²)</th><th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th>':'<th>管の外径<br><span class="fh">mm</span></th><th>管の内径<br><span class="fh">mm</span></th><th>管の内断面積<br><span class="fh">π/4×内径²(mm²)</span></th><th>許容断面積<br><span class="fh">内断面積×基準%(mm²)</span></th><th>使用断面積<br><span class="fh">'+(o.hasP?'ケーブル・電線管':'ケーブル')+'の合計(mm²)</span></th>')+'</tr></thead><tbody>';
-if(!ps.length)h+='<tr><td colspan="'+(KK?8:8+(c15?1:0))+'" class="dim">比較管種が選ばれていません('+(KK?'処理方法を選び直してください':'配管の「比較管種」で選んでください')+')</td></tr>';
+h+=(KK?'<p class="note rbn" style="margin-top:8px"><b>使えるスリーブ・開口</b>('+esc(o.comp?"スリーブの種類ごとに使える工法(おすすめの"+kmName(o.km)+"で使えないスリーブは、ほかに使える工法の中から一番細く収まるもの。工法名をスリーブの下に表示)":o.km?kmName(o.km)+"の認定で使えるスリーブ":"処理方法が決まらないので、スリーブの種類ごと")+'に、貫通物が入る一番細いサイズ。'+(r.mt!=="AUTO"?'サイズの欄で、判定がOKになるサイズに選び直せます(断面図・選定書もそのサイズになります)。':'')+'「躯体開口」はスリーブなしの躯体の穴で、5mmきざみの穴径)</p>':'')+'<div class="tw"><table'+(KK?'':' class="tiered"')+'><thead><tr><th class="c1">'+(KK?'スリーブ':'管種')+'</th>'+(KK?'':'<th>基準</th>')+'<th>サイズ</th>'+(KK?'<th>判定</th>':'')+'<th style="text-align:left">占積率<span class="fh"><i></i>縦線＝基準'+(KK?' '+o.rt+'%':'')+'</span></th>'+(c15?'<th>1.5倍<br><span class="fh">内径÷外径</span></th>':'')+(KK?'<th>外径<br>(mm)</th><th>貫通穴面積<br>(mm²)</th><th>内径<br>(mm)</th><th>内断面積<br>(mm²)</th><th>許容断面積<br>('+o.rt+'%)</th>':'<th>管の外径<br><span class="fh">mm</span></th><th>管の内径<br><span class="fh">mm</span></th><th>管の内断面積<br><span class="fh">π/4×内径²(mm²)</span></th><th>許容断面積<br><span class="fh">内断面積×基準%(mm²)</span></th><th>断面積計<br><span class="fh">'+(o.hasP?'ケーブル・電線管':'ケーブル')+'の合計(mm²)</span></th>')+'</tr></thead><tbody>';
+if(!ps.length){h+='<tr><td colspan="'+(KK?8:8+(c15?1:0))+'" class="dim">比較管種が選ばれていません('+(KK?'処理方法を選び直してください':'配管の「比較管種」で選んでください')+')</td></tr>';if(!KK)tsv.push(tl([nm,r.sec,cabT,o.cnt,f1(o.total),"","比較管種なし","","","","","","",memo]))}
 ps.forEach(function(q){var P=PIPE[q.K];
 if(!KK){tierRows(q);return}
 if(!q.p){h+='<tr><td class="c1" title="'+esc(P.n)+'">'+(KK?esc(kSlLbl(q.K)):pn(q.K))+'</td><td class="ng" colspan="'+(KK?8:6)+'" style="text-align:left">収容不可(最大の'+esc(P.l[P.l.length-1][0])+'でも不足)</td></tr>';tsv.push(KK?kT(q,[o.cnt,f1(o.total),o.rt,kSlLbl(q.K),"収容不可","","","","",""]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,"収容不可","","","","","","",memo]));return}
@@ -2168,7 +2344,7 @@ h+='<tr'+(KK&&r.mt==="AUTO"?'':' data-fk="'+q.K+'"'+(q.K===fk?' class="fsel"':''
 tsv.push(KK?kT(q,[o.cnt,f1(o.total),q.lim||o.rt,kSlLbl(q.K),q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1)]):tl([nm,r.sec,cabT,o.cnt,f1(o.total),o.rt,P.n,q.p[0],podT(q.p),q.p[2],q.Ai.toFixed(1),q.allow,q.fill.toFixed(1),o.chk15?q.x15.toFixed(2):"",memo]))});
 h+='</tbody></table></div>';if(!KK)h+=pclHTML(o);
 if(KK){var sw=ps.filter(function(q){return q.p&&q.kw&&q.kw.length});if(sw.length)h+='<p class="note rbn">'+sw.map(function(q){return '<b>'+esc(q.p[0])+'</b>: '+esc(q.kw.join("、"))}).join("<br>")+'</p>'}
-if(!KK&&ps.length)h+='<p class="note rbn tlg"><b>使用断面積</b>('+(o.hasP?'ケーブル・電線管':'ケーブル')+'の断面積の合計 '+f1(o.total)+'mm²)が、管の<b>許容断面積</b>(管の内断面積 × 基準%)以下になる一番細いサイズです。</p>';
+if(!KK&&/^(ok|alt)$/.test(cdState(o)))h+='<p class="note rbn tlg"><b>断面積計</b>('+(o.hasP?'ケーブル・電線管':'ケーブル')+'の断面積の合計)が、管の<b>許容断面積</b>(内断面積 × 基準%)に収まる一番細いサイズです。</p>';
 if(any15)h+='<p class="note rbn">* はケーブル外径の1.5倍の条件で決まったサイズです。</p>';
 /* 区画貫通で自動選定のときは、スリーブ・開口の表と断面図は工法を選んでから出す */
 if(KK&&r.mt==="AUTO")h=h.slice(0,h0)+'<p class="note rbn kauto">一覧で工法を「選ぶ」と、その工法のスリーブ・開口の表と断面図が出ます。</p>';
@@ -2219,7 +2395,7 @@ else obs.push({x:bx.x,y:bx.y,r:c.rr})});
 return {items:out,miss:miss}}
 /* D: 管の内径。list: [{i,g:ケーブルの種類の番号,d:外径,fl:[短径,長径]|null}] */
 function figPack(D,list){
-var key=D+"|"+list.map(function(s){return s.g+":"+s.d+(s.fl?"x"+s.fl.join("x"):"")}).join(",");
+var key=D+"|"+list.map(function(s){return s.g+":"+s.d+(s.fl?"x"+s.fl.join("x"):"")+":"+(s.tw||0)+":"+(s.pid||0)}).join(",");
 if(FIG_MEMO[key])return FIG_MEMO[key];
 var R=D/2,orders=[list.slice().sort(function(a,b){return figArea(b)-figArea(a)||a.i-b.i}),list.slice().sort(function(a,b){return figArea(a)-figArea(b)||a.i-b.i})],best=null;
 for(var k=0;k<orders.length;k++){var res=figPlace(R,orders[k]);if(!best||res.miss<best.miss)best=res;if(!res.miss)break}
@@ -2321,13 +2497,13 @@ function figCap(o,F){var q=F.q;return q.p[0]+"(外径"+podT(q.p)+"・内径"+q.p
 /* 計算結果の中の断面図(管種の切り替えボタン + 図) */
 function figInner(o){var T0=(o.tiers||[]).filter(function(t){return figPipes(t.o).length})[0];o=figO(o);
 /* 今の基準では入らなくても、ほかの基準で入るときは、出し方を書く */
-var K=figK(o);if(!K&&T0)return '<p class="note">占積率'+o.rt+'%で入る管種がないので、断面図は出ていません。上の一覧で「'+cdRt(T0)+'」のサイズをタップすると出ます。</p>';if(!K)return '<p class="note">断面図を出せる管種がありません</p>';
+var K=figK(o);if(!K&&T0)return '<p class="note fgn">断面図は、上の一覧の「'+cdRt(T0)+'」のサイズをタップすると出せます。</p>';if(!K)return '<p class="note">断面図を出せる管種がありません</p>';
 var F=figSVG(o,K),ps=figPipes(o);
 return '<div class="fgh"><button type="button" class="fgtg" data-fgtg aria-expanded="'+(o.r.fc===false)+'" title="タップでたたむ・ひらく"><b>断面図</b>'+CHEV+'</button><div class="fgk" role="group" aria-label="断面図の管種">'+ps.map(function(z){return '<button type="button" class="fk" data-fk="'+z.K+'" aria-pressed="'+(z.K===K)+'" title="'+esc(PIPE[z.K].n)+'">'+esc(PIPE[z.K].u?pl(z.K,z.p):z.p[0])+'</button>'}).join("")+'</div></div>'+
-figInfo(o,F)+'<div class="fgp" tabindex="0" role="button" aria-label="断面図を拡大して見る">'+F.svg+'<span class="fgz" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"/></svg>拡大</span></div><p class="fgc">'+(rows.length>1?' <button type="button" class="fgall" data-fall="'+K+'">全部の'+(APPM==="k"?'貫通':'配管')+'を'+esc(PIPE[K].s)+'にする</button>':'')+'</p>'+
-'<div class="fgx"><button type="button" class="btn" data-dxf>断面図DXF</button><span>A3枠・縮尺1/1(Jw_cadで開けます)</span></div><p class="note fgm" role="status"></p>'}
+figInfo(o,F)+'<div class="fgp" tabindex="0" role="button" aria-label="断面図を拡大して見る">'+F.svg+'<span class="fgz" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"/></svg>拡大</span></div><p class="fgc">'+(rows.length>1?' <button type="button" class="fgall" data-fall="'+K+'">全部の断面図を'+esc(PIPE[K].s)+'に</button>':'')+'</p>'+
+'<div class="fgx"><button type="button" class="btn" data-dxf>断面図DXF</button><span>A3枠(太い管はA2枠)・縮尺1/1(Jw_cadで開けます)</span></div><p class="note fgm" role="status"></p>'}
 var pvT=0;function schedPv(){clearTimeout(pvT);pvT=setTimeout(renderPreview,150)}
-function refreshFig(blk,o){var fg=blk.querySelector(".fg");if(fg)fg.innerHTML=figInner(o);var K=figK(figO(o)),ti=figTi(o);Array.prototype.forEach.call(blk.querySelectorAll("tr[data-fk],.pcr[data-fk]"),function(tr){tr.classList.toggle("fsel",tr.getAttribute("data-fk")===K&&(+tr.getAttribute("data-ft")||0)===ti)})}
+function refreshFig(blk,o){var fg=blk.querySelector(".fg");if(fg)fg.innerHTML=figInner(o);var K=figK(figO(o)),ti=figTi(o);Array.prototype.forEach.call(blk.querySelectorAll("tr[data-fk],.pcr[data-fk]"),function(tr){tr.classList.toggle("fsel",tr.getAttribute("data-fk")===K&&(+tr.getAttribute("data-ft")||0)===ti)});var bs=blk.querySelector(".rbsm");if(bs)bs.innerHTML=rbSum(o,!!(o.r&&o.r.kk));var sm=$("rt").querySelector(".rsum");if(sm)sm.outerHTML=cdSumHTML(LASTOS,APPM==="k")}
 function refreshFigs(){Array.prototype.forEach.call($("rt").querySelectorAll(".rb[data-oi]"),function(blk){var o=LASTOS[+blk.getAttribute("data-oi")];if(o&&!o.err)refreshFig(blk,o)});schedPv()}
 /* 計算結果の断面図をタップすると全画面で拡大(図の2倍を等倍として、さらに3倍まで) */
 function figZoom(fz){var svg=fz.querySelector(":scope>svg"),blk=fz.closest(".rb");if(!svg||!blk)return;var o=LASTOS[+blk.getAttribute("data-oi")];if(!o)return;
@@ -2428,8 +2604,9 @@ function cut(s,h,mw){s=String(s).replace(/[\r\n\t]/g," ");if(tw(s,h)<=mw)return 
 function tx(lay,col,x,y,h,s,mw){ent("TEXT",lay,col,null,[10,x,20,y,30,0,40,h,1,mw?cut(s,h,mw):String(s).replace(/[\r\n\t]/g," "),7,"STANDARD"])}
 function rect(lay,col,x1,y1,x2,y2){ln(lay,col,x1,y1,x2,y1);ln(lay,col,x2,y1,x2,y2);ln(lay,col,x2,y2,x1,y2);ln(lay,col,x1,y2,x1,y1)}
 var LW="図面枠",LP="電線管",LC="ケーブル",LL="引出線",LT="文字";
-/* 図面枠(A3 420×297、周囲10mm) */
-rect(LW,7,10,10,410,287);
+/* 図面枠(A3 420×297、周囲10mm)。外径240mmを超える太い管は、表題欄や紙にぶつかるので A2 594×420 */
+var big=Do>240,SW=big?594:420,SH=big?420:297;
+rect(LW,7,10,10,SW-10,SH-10);
 /* 表題欄(右下) */
 var T=[["件名",PJ.name||""],
 ["図名","電線管断面図  No."+(idx+1)+(r.name?"  "+r.name:"")+(r.sec?"  "+r.sec:"")],
@@ -2438,12 +2615,12 @@ var T=[["件名",PJ.name||""],
 ["占積率",q.fill.toFixed(1)+"%(基準"+o.rt+"%以下 ・ 許容断面積 "+q.allow+"mm2)"],
 ["縮尺","1/1        "+dateText()],
 ["作成",[PJ.co,PJ.by?"担当 "+PJ.by:""].filter(Boolean).join("  ")]];
-var X1=230,X2=410,RH=7,Y2=10+RH*T.length,XL=252;
+var X1=SW-190,X2=SW-10,RH=7,Y2=10+RH*T.length,XL=SW-168;
 rect(LW,7,X1,10,X2,Y2);ln(LW,7,XL,10,XL,Y2);
 T.forEach(function(row,k){var yb=Y2-RH*(k+1);if(k)ln(LW,7,X1,yb+RH,X2,yb+RH);tx(LT,7,X1+2,yb+2.2,2.5,row[0]);tx(LT,7,XL+2,yb+2.2,2.7,row[1],X2-XL-4)});
 tx(LT,7,15,13,2.5,o.hasP?"※"+inNm(o)+"の並び方はイメージです。管(外径・内径)、中のケーブル(仕上がり外径)・電線管(外径)の寸法は実寸です。":"※ケーブルの並び方はイメージです。管(外径・内径)とケーブル(仕上がり外径)の寸法は実寸です。");
 /* 電線管(外径・内径) */
-var cx=30+Do/2,cy=153;
+var cx=30+Do/2,cy=big?232:153;
 ci(LP,7,cx,cy,Do/2);ci(LP,7,cx,cy,D/2);
 var cap=p[0]+"(外径"+p[1]+" 内径"+p[2]+")";tx(LT,7,cx-tw(cap,3)/2,cy+Do/2+4,3,cap);
 /* ケーブル */
@@ -2460,8 +2637,8 @@ if(nr>=2&&pk.items.length<=60){var th=Math.min(2.5,nr*.9),s=String(g+1);tx(LT,co
 var H=3.5,GAP=8;
 var rep={};pk.items.forEach(function(it){var g=it.s.g,xr=it.x+(it.v?0:it.h)+it.rr;if(!rep[g]||xr>rep[g].xr)rep[g]={it:it,xr:xr}});
 var labs=o.its.map(function(x,g){var t=(g<20?String.fromCharCode(0x2460+g):"("+(g+1)+")")+x.lbl+" ×"+x.n+"本",rp=rep[g];return {g:g,t:t,it:rp?rp.it:null,ry:rp?cy-rp.it.y:cy,w:tw(t,H)}});
-var maxw=Math.max.apply(null,labs.map(function(L){return L.w}).concat([10])),x0=Math.min(cx+Do/2+15,405-maxw-2);
-var yTop=272,yBot=(x0+maxw+2>X1)?Y2+8:24;
+var maxw=Math.max.apply(null,labs.map(function(L){return L.w}).concat([10])),x0=Math.min(cx+Do/2+15,SW-15-maxw-2);
+var yTop=SH-25,yBot=(x0+maxw+2>X1)?Y2+8:24;
 labs.sort(function(a,b){return b.ry-a.ry||a.g-b.g});
 labs.forEach(function(L,k){L.y=Math.min(L.ry,k?labs[k-1].y-GAP:yTop)});
 for(var k=labs.length-1;k>=0;k--){var lim=k===labs.length-1?yBot:labs[k+1].y+GAP;if(labs[k].y<lim)labs[k].y=lim}
@@ -2481,7 +2658,7 @@ if(it.h>0){sx=it.v?X+it.rr:X+it.h+it.rr;sy=Y}else{var dx=x0-X,dy=uy-Y,dl=Math.sq
 ln(LL,7,sx,sy,x0,uy);ci(LL,7,sx,sy,.4)}
 ln(LL,7,x0,uy,x0+L.w+1,uy);tx(LT,7,x0+.5,L.y,H,L.t)});
 var fn=(APPM==="k"?"区画貫通断面図_":"電線管断面図_")+(String(r.name||"配管"+(idx+1)).replace(FN_NG,"").replace(/\s/g,"").slice(0,40)||(APPM==="k"?"貫通":"配管")+(idx+1))+"_"+String(p[0]).replace(FN_NG,"").replace(/\s/g,"")+"_"+ymd()+".dxf";
-return {dxf:dxfDoc(E,[[LW,7],[LP,7],[LC,5],[LL,7],[LT,7]]),fn:fn,miss:pk.miss}}
+return {dxf:dxfDoc(E,[[LW,7],[LP,7],[LC,5],[LL,7],[LT,7]],[SW,SH]),fn:fn,miss:pk.miss}}
 /* ===================== 選定書・計算書(表)のDXF書き出し =====================
    PDFと同じ紙面をA3で組み、罫線は線、文字は文字のまま、縮尺1/1(mm)のDXFにする。
    ページは横に並べ(440mmずつ)、各ページにA3枠を描く。文字の位置は紙面と同じ(左下が基点) */
@@ -2544,6 +2721,8 @@ msg.textContent="準備しています…";
 sjLoad().then(function(){go(false)},function(e){failPicked(msg,e.message+"。電波のあるところで一度アプリを開き直してください。",ph)})}
 /* 計算結果の断面図の下の「断面図をDXFで保存」 */
 async function saveDxf(btn){
+/* 入力を変えて「計算」を押す前なら、先に計算し直して、同じ配管・貫通の結果から作る */
+if(!$("stale").hidden){var b0=btn.closest(".rb"),o0=b0&&LASTOS[+b0.getAttribute("data-oi")],id0=o0&&o0.r.id;runCalc();var i1=-1;LASTOS.forEach(function(x,k){if(x.r.id===id0)i1=k});btn=i1<0?null:document.querySelector('#rt .rb[data-oi="'+i1+'"]');if(!btn)return}
 var blk=btn.closest(".rb");if(!blk)return;var i=+blk.getAttribute("data-oi"),o=LASTOS[i],msg=blk.querySelector(".fgm");if(!o||!msg)return;
 var R;try{var O=figO(o);R=figDXF(O,figK(O),i);if(!R)throw new Error("断面図がありません")}catch(e){msg.textContent="DXFを作れませんでした: "+(e&&e.message||e);return}
 var ph=await prePick(R.fn);if(ph==="cancel"){msg.textContent="";return}
@@ -2601,7 +2780,7 @@ return '<td class="l">'+nm+'</td><td><b>'+esc(q.p[0])+'</b>'+(q.by15?'*':'')+'</
 function trow(t,q){var lv='<td>'+(t.man?'任意':'')+t.rt+'%</td>';if(!q.p)return lv+'<td class="ngc" colspan="6">収容不可</td>';
 return lv+'<td><b>'+esc(q.p[0])+'</b>'+(q.by15?'*':'')+'</td><td class="n">'+esc(podT(q.p))+'</td><td class="n">'+q.p[2]+'</td><td class="n">'+q.Ai.toFixed(1)+'</td><td class="n">'+q.allow+'</td><td class="n">'+q.fill.toFixed(1)+'</td>'}
 var h='<tbody class="blk">',first=true;
-if(!ps.length)h+='<tr>'+L+'<td colspan="8">'+(o.err?"-":"管種が選ばれていません")+'</td>'+Rn+'</tr>';
+if(!ps.length)h+='<tr>'+L+'<td colspan="8">'+(o.err?"-":"比較管種が選ばれていません")+'</td>'+Rn+'</tr>';
 else ps.forEach(function(q){var nm=PIPE[q.K].t.replace("<br>","");T.forEach(function(t,ti){h+='<tr'+(ti===T.length-1?' class="tl"':' class="tm"')+'>'+(first?L:'')+(ti===0?'<td class="l"'+(T.length>1?' rowspan="'+T.length+'"':'')+'>'+nm+'</td>':'')+trow(t,tq(t,q))+(first?Rn:'')+'</tr>';first=false})});
 return h+'</tbody>'}
 function kCondText(){return '選定方法: 貫通ごとに、貫通物(ケーブル・電線管)の断面積の合計が許容断面積以下となる最小のスリーブ・開口の太さ(占積率による。スリーブは処理方法の認定で使えるもの)/ 選んだ処理方法の条件に合うかを判定し、判定OKのスリーブ・開口を記載(OKがない貫通は検討した全部を記載)'}
@@ -2692,7 +2871,7 @@ function itInfo(it){var hn=+it.n>0&&Math.floor(+it.n)===+it.n,x=null;try{x=readI
 if(!x||x.bad||x.a1==null)return null;return {odT:x.odT,a1:x.a1,sub:hn?x.sub:null}}
 function itemHTML(it,i,r){
 if(it.t!=="other"){var hs=!!it.s,hn=+it.n>0,nm=r.kk?"貫通物":itPK(it.t)?"電線管":"ケーブル",inf=hs?itInfo(it):null;
-return '<div class="it itc"><button type="button" class="itx'+(hs?'':' emp')+'" data-act="pk" data-st="0" data-i="'+i+'" aria-label="'+nm+(i+1)+'の種別とサイズを選択"><span class="itw"><span class="itl">'+(hs?esc(itLbl(it)):(r.kk?'貫通物':'ケーブル・電線管')+'を選択')+'</span>'+(inf?'<span class="its">外径 '+esc(inf.odT)+'mm</span>':'')+'</span>'+CHEVR+'</button>'+
+return '<div class="it itc"><button type="button" class="itx'+(hs?'':' emp')+'" data-act="pk" data-st="0" data-i="'+i+'" aria-label="'+nm+(i+1)+'の種別とサイズを選択"><span class="itw"><span class="itl">'+(hs?esc(itLbl(it)):(r.kk?'貫通物':'ケーブル・<wbr>電線管')+'を選択')+'</span>'+(inf?'<span class="its">外径 '+esc(inf.odT)+'mm</span>':'')+'</span>'+CHEVR+'</button>'+
 '<button type="button" class="itn'+(hn?'':' emp')+'" data-act="pk" data-st="'+(hs?2:0)+'" data-i="'+i+'" aria-label="'+nm+(i+1)+'の本数を選ぶ">'+(hn?'×'+esc(it.n):'本数')+'</button>'+
 '<div class="ita'+(inf&&inf.sub!=null?'':' emp')+'" title="断面積(本数ぶん)">'+(inf&&inf.sub!=null?'<b>'+f1(inf.sub)+'</b><small>mm²</small>':'<small>断面積</small>')+'</div>'+
 '<button type="button" class="idel" data-act="idel" data-i="'+i+'" aria-label="'+nm+(i+1)+'を削除"'+(r.items.length>1?'':' disabled')+'>削除</button></div>'}
@@ -2713,7 +2892,7 @@ function sumText(r,i){var o=calcRow(r,{lite:true}),a=[];
 if(o.its.length){a.push(esc(o.its[0].lbl)+" ×"+o.its[0].n+(o.its.length>1?" ほか"+(o.its.length-1)+"種":""));a.push(o.cnt+"本")}
 else a.push(r.kk?"貫通物未入力":"ケーブル未入力");
 if(r.kk){var mm=kmFind(r.mt);a.unshift(kzText(r.kz)+" "+kfrText(r.fr)+(r.sh==="r"?" 角穴":"")+" ・ "+esc(r.mt==="AUTO"?"自動選定":mm?(isMK(mm)?mm.pr:kmName(mm)):"処理方法なし"))}
-if(o.total!=null)a.push('断面積計 <b>'+f1(o.total)+'</b> mm²('+rtText(o)+')');
+if(o.total!=null)a.push('断面積計 <b>'+f1(o.total)+'</b> mm²','基準 '+rtText(o));
 return a.join(" ・ ")}
 /* 管種のまとまり(d: 電線管、o: その他の配管)ごとの一括チェック */
 function pkGrp(g,r){return (g==="o"?PK_OTH:PK_DEF).filter(function(K){return pkModeOK(K,r)})}
@@ -2757,7 +2936,7 @@ return '<button type="button" class="cpq" data-act="cpq" aria-expanded="false">�
 '<div class="f"><label>呼び</label><input data-q="n" placeholder="例: 25A" autocomplete="off"></div>'+
 '<div class="f"><label>内径(mm)</label><input data-q="id" type="number" inputmode="decimal" step="0.1" placeholder="例: 27.6"></div>'+
 '<div class="f"><label>外径(mm)</label><input data-q="od" type="number" inputmode="decimal" step="0.1" placeholder="任意"></div>'+
-'</div><p class="iwarn cpqm"></p><p class="note" style="margin-top:6px">名前が同じ配管があれば、そこにサイズを足します。名前と呼びが同じなら、内径を入れ直します。</p>'+
+'</div><p class="iwarn cpqm"></p><p class="note" style="margin-top:6px">同じ名前の管種があれば、サイズだけ足します。呼びも同じなら、内径・外径を入れ直します。</p>'+
 '<div class="cpqb"><button type="button" class="btn pri" data-act="cpqok">追加</button><button type="button" class="btn" data-act="cpqx">やめる</button></div></div>'}
 function cpqAdd(card,r){
 var v=function(q){var el=card.querySelector('[data-q="'+q+'"]');return el?String(el.value).trim():""};
@@ -2855,7 +3034,7 @@ r.items.map(function(it,i){return itemHTML(it,i,r)}).join("")+
 '<div class="opt">'+optBar(r,K)+(K?'':'<div class="optp" data-p="cd"'+optHid("cd")+'><p class="rtn">占積率 <b>32%</b>(一般)・<b>48%</b>(屈曲が少ない場合)の両基準で選定し、結果・選定書に併記します。</p>'+
 (r.rt==="m"?'<div class="rtmw"><label>任意の占積率</label><div class="rtm"><input data-f="rtm" type="text" inputmode="decimal" value="'+esc(r.rtm)+'" placeholder="例: 40" aria-label="任意の占積率(%)" autocomplete="off"><span>%</span></div><button type="button" class="mini" data-act="rtmx">消す</button></div>':'<button type="button" class="rtadd" data-act="rtmadd">＋ 任意の占積率を追加</button>')+
 '<p class="iwarn rtw">'+(r.rt==="m"&&rtMan(r)==null&&String(r.rtm||"").trim()!==""?"1〜100の数字を入れてください":"")+'</p>'+
-'<div class="c15"><label class="sw"><input type="checkbox" role="switch" data-c15'+(r.c15!==false?' checked':'')+'><span class="swt" aria-hidden="true"></span><span>単独収容時 内径 ≧ 外径×1.5</span></label><button type="button" class="inf" data-act="c15i" aria-expanded="false" aria-label="説明を見る">i</button><small hidden>ケーブル1本のときは、内径が外径の1.5倍以上になるサイズで選びます。管が短く曲がりがなく、引き替えが簡単ならOFFにできます(内線規程3165-1)</small></div>'+
+'<div class="c15"><label class="sw"><input type="checkbox" role="switch" data-c15'+(r.c15!==false?' checked':'')+'><span class="swt" aria-hidden="true"></span><span>1本のとき 内径 ≧ 外径×1.5</span></label><button type="button" class="inf" data-act="c15i" aria-expanded="false" aria-label="説明を見る">i</button><small hidden>ケーブル1本のときは、内径が外径の1.5倍以上になるサイズで選びます。管が短く曲がりがなく、引き替えが簡単ならOFFにできます(内線規程3165-1)</small></div>'+
 '</div>')+
 (K?'':'<div class="optp" data-p="pk"'+optHid("pk")+'>'+
 (K?'<p class="note" style="margin:6px 0 4px">ここで選んだ管種が、結果の表の「スリーブ」の候補になります。管種ごとに、貫通物が全部入る一番細いサイズを出して、処理方法の条件(最大の穴径・製品の適用穴径・占積率の上限など)に合うかをOK・NGで判定します。「躯体開口」はスリーブを入れない躯体の穴(コア抜き・ボイドを抜いた穴)で、5mmきざみで入る一番小さい穴径を出します。PF・CD・VEなどはふつうスリーブに使わないので、チェックを外しておくと表がすっきりします。</p>':'')+pkHead(r,"d","電線管")+'<div class="pks">'+pkChips(PK_DEF,r)+'</div>'+pkHead(r,"o","その他の配管")+'<div class="pks">'+pkChips(PK_OTH,r)+'</div>'+cpqHTML(r)+
@@ -2947,7 +3126,7 @@ function pkItem(v,lbl,sub,on){return '<button type="button" class="cpki" data-pv
 var PKW=true,WIH=42;
 function pkWItems(k){var P=PKS,a=[];P.list(k,P.vals).forEach(function(g){g.it.forEach(function(x){a.push(x)})});return a}
 function pkWCol(k){var P=PKS,it=pkWItems(k),one=P.vals.length===1;
-return it.map(function(x){return '<div class="whi" data-wv="'+esc(x[0])+'" role="option"><span>'+esc(x[1])+'</span>'+(one&&x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>'}).join("")}
+return it.map(function(x){var m=one?null:/^([^(]+)\((.+)\)$/.exec(String(x[1]));if(m&&String(x[1]).replace(/[!-~]/g,"").length*.45+String(x[1]).length*.55>6.4)return '<div class="whi wt2" data-wv="'+esc(x[0])+'" role="option" aria-label="'+esc(x[1])+'"><span>'+esc(m[1])+'</span><small>'+esc(m[2])+'</small></div>';return '<div class="whi" data-wv="'+esc(x[0])+'" role="option"><span>'+esc(x[1])+'</span>'+(one&&x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>'}).join("")}
 function pkWSub(){var P=PKS;$("cpkS").textContent=P.vals.length>1?P.vals.map(function(v,k){return P.crumb(k,v,P.vals)}).join("・"):""}
 function pkWRender(){var P=PKS,n=P.vals.length,h='<div class="whs'+(n>3?' w4':'')+'">';
 $("cpkT").textContent=P.wTitle||P.title[0];$("cpkSt").innerHTML="";
@@ -3145,6 +3324,7 @@ $("add").addEventListener("click",function(){rows.push(defRow());renderRows();ma
 $("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();if(window.matchMedia("(max-width:1099px)").matches)$("rt").scrollIntoView({block:"start",behavior:"smooth"})});
 $("pdf").addEventListener("click",makePdf);
 $("copy").addEventListener("click",function(){
+if(!$("stale").hidden)runCalc(); /* 入力を変えて「計算」を押す前なら、先に計算し直す(PDF・Excel と同じ) */
 var t=LASTTSV;
 function fb(){var ta=$("tsv");ta.hidden=false;ta.value=t;ta.focus();ta.select();$("cmsg").textContent="自動でコピーできませんでした。選択された文字をコピーしてください。"}
 try{navigator.clipboard.writeText(t).then(function(){$("tsv").hidden=true;$("cmsg").textContent="コピーしました。Excelやスプレッドシートに貼り付けられます。"},fb)}catch(e){fb()}});
@@ -3556,7 +3736,7 @@ else if(src.kind==="td"){st.f=src.ng?"ng":"n";st.h=src.h;st.wrap=1}
 else{st.f=src.f||"n";if(src.h)st.h=src.h;if(src.wrap){st.wrap=1;st.v="top"}}
 if(cell.cover){cells.push('<c r="'+ref(r,c)+'" s="'+S.get(st)+'"/>');continue}
 var t=cell.t||"",num=null;
-if(src.kind==="td"&&/^-?\d+(\.\d+)?$/.test(t)){num=t;st.dec=(t.split(".")[1]||"").length}
+if(src.kind==="td"&&src.h!=="left"&&/^-?(0|[1-9]\d*)(\.\d+)?$/.test(t)){num=t;st.dec=(t.split(".")[1]||"").length}
 var s=S.get(st);
 if(num!=null)cells.push('<c r="'+ref(r,c)+'" s="'+s+'"><v>'+(+num)+'</v></c>');
 else if(t!=="")cells.push('<c r="'+ref(r,c)+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+x(t)+'</t></is></c>');
@@ -3740,7 +3920,8 @@ h+='<div class="fx">Ai = π × ('+dd+' ÷ 2)² = <b>'+F(q.Ai,1)+'</b> mm²</div>
 if(!K&&o.chk15&&q.x15!=null)h+='<div class="fx">d ÷ D = '+dd+' ÷ '+F(o.maxOd,1)+' = <b>'+q.x15.toFixed(2)+'</b> ≧ 1.5 <small>'+(q.x15>=1.5-1e-9?'OK':'NG')+'</small></div>';
 if(K)h+='<p class="'+(q.kok?'fmok':'fmng')+'">判定 '+(q.kok?'OK':'NG')+((q.km||o.km)?'('+esc(kmName(q.km||o.km))+')':'')+'</p>'}}
 el.innerHTML=h;var s=el.querySelector("select");if(s)s.addEventListener("change",function(){sel[key]=+s.value;ex()})}
-document.getElementById("fmOpen").addEventListener("click",function(){tab(APPM==="k"?1:0);if(d.showModal)d.showModal();else d.setAttribute("open","")});
+/* 入力を変えて「計算」を押す前に開いたときは、先に計算し直す(今の入力と古い結果がまざらないように。PDF・DXFと同じ) */
+document.getElementById("fmOpen").addEventListener("click",function(){if(!$("stale").hidden)runCalc();tab(APPM==="k"?1:0);if(d.showModal)d.showModal();else d.setAttribute("open","")});
 function close(){if(d.close)d.close();else d.removeAttribute("open")}
 document.getElementById("fmdX").addEventListener("click",close);
 d.addEventListener("click",function(e){if(e.target===d)close()})})();
@@ -4019,8 +4200,8 @@ Array.prototype.forEach.call(document.querySelectorAll("details.rcard>summary bu
 window.resOpen=function(id){var d=document.getElementById(id);if(d&&!d.open)d.open=true};
 window.resStale=function(id){var s=document.getElementById(id);if(s)s.classList.add("stale")};
 window.resSum=function(id,os,unit,judge){var s=document.getElementById(id);if(!s)return;
-var n=os.length,ng=0,er=0,af=0,nf=0,np=0;os.forEach(function(o){if(o.err)er++;else if(judge&&o.ok===false)ng++;else if(!judge){var st=cdState(o);if(st==="alt")af++;else if(st==="no")nf++;else if(st==="none")np++}});
-var a=[n+unit];if(ng)a.push('<span class="ng">NG '+ng+'</span>');if(af)a.push('<span class="ng w2">32%では収容不可 '+af+'</span>');if(nf)a.push('<span class="ng">収容不可 '+nf+'</span>');if(np)a.push('<span class="ng">比較管種なし '+np+'</span>');if(er)a.push('<span class="ng">要確認 '+er+'</span>');if(judge&&n&&!ng&&!er&&os.some(function(o){return o.ok===true}))a.push('<span class="ok">すべてOK</span>');
+var n=os.length,ng=0,er=0,af=0,nf=0,np=0,al=[];os.forEach(function(o){if(o.err||o.part&&(!judge||o.kok))er++;else if(judge&&o.ok===false)ng++;else if(!judge){var st=cdState(o);if(st==="alt"){af++;var L=cdRt(cdAlt(o).t);if(al.indexOf(L)<0)al.push(L)}else if(st==="no")nf++;else if(st==="none")np++}});
+var a=[n+unit];if(ng)a.push('<span class="ng">NG '+ng+'</span>');if(af)a.push('<span class="ng w2">'+al.join('か')+'なら入る&nbsp;'+af+'</span>');if(nf)a.push('<span class="ng">収容不可 '+nf+'</span>');if(np)a.push('<span class="ng">比較管種なし '+np+'</span>');if(er)a.push('<span class="ng">要確認 '+er+'</span>');if(judge&&n&&!ng&&!er&&os.some(function(o){return o.ok===true}))a.push('<span class="ok">すべてOK</span>');
 s.innerHTML=a.join(" ・ ");s.classList.remove("stale")};
 if(window.resInit)resInit();
 })();
@@ -4221,7 +4402,7 @@ function send(){
  if(busy)return;var t=$('.yb-t'),m=$('.yb-msg'),msg=t.value.trim().slice(0,MAXM);
  if(!msg){m.textContent='要望を入力してください。';t.focus();return}
  var last=ls(KL),now=Date.now();
- if(last&&typeof last.t==='number'&&now-last.t>=0&&now-last.t<WAIT){m.textContent='少し時間をおいてください。';return}
+ if(last&&typeof last.t==='number'&&now-last.t>=0&&now-last.t<WAIT){m.textContent='続けては送信できません。30秒ほど待ってから送信してください。';return}
  var it={id:now.toString(36)+Math.random().toString(36).slice(2,7),t:now,app:APP,msg:msg+diag(),um:msg,name:$('.yb-name').value.trim().slice(0,MAXN),ver:'',
   ua:String(navigator.userAgent||'').slice(0,200),hp:String($('.yb-hp').value||'').slice(0,200)};
  if(imgs.length)it.imgs=imgs.map(function(x){return {d:x.d,t:x.t}});
