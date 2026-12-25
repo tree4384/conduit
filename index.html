@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>配管選定</title>
-<script>window.APP_V="conduit-159";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="conduit-160";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="ケーブルと本数から電線管の太さを選定。電線管選定書をPDF・Excel・DXF、断面図をPDF・DXFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -1659,15 +1659,15 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
 <div class="note rkn" style="margin-top:10px">
 <p>規定・基準ごとに、決まりの中身と、このアプリでの使い方をまとめています。計算の数字は「計算式」で見られます。</p>
 <h3 class="conly">1. 電線管の太さ(占積率)</h3>
-<div class="conly"><table class="rk"><tr><th>規定</th><td>内線規程 3110-5 の考え方</td></tr><tr><th>中身</th><td>ケーブルの断面積の合計を、管の内断面積の<b>32%以下</b>にする。管の屈曲が少なく、引き入れ・引き替えが容易な場合は<b>48%以下</b>で選べる。</td></tr><tr><th>このアプリ</th><td>配管ごとに32%と48%の両方で、入る一番細いサイズを出します(任意の%も足せます)。どちらで選ぶかは配管ごとに決めてください。許容断面積(内断面積×32%・48%)は1mm²未満を切り捨て。<br>計算結果の棒は、全長が管の内断面積(100%)で、塗った部分がケーブル・電線管の占める割合(占積率)です。狭い画面(スマホ)では、縦線が32%と48%の位置です。32%では入らず48%か任意の%なら入る管は、色を変えてその占積率を出します。どの%でも入らない管種は、一番太いサイズに入れたときの占積率を赤で出します。広い画面の表では、縦線がその行の基準(32%・48%・任意)です。</td></tr></table></div>
+<div class="conly"><table class="rk"><tr><th>規定</th><td>内線規程 3110-5 参照</td></tr><tr><th>中身</th><td>ケーブルの断面積の合計を、管の内断面積の<b>32%以下</b>にする。管の屈曲が少なく、引き入れ・引き替えが容易な場合は<b>48%以下</b>で選べる。</td></tr><tr><th>このアプリ</th><td>配管ごとに32%と48%の両方で、入る一番細いサイズを出します(任意の%も足せます)。どちらで選ぶかは配管ごとに決めてください。許容断面積(内断面積×32%・48%)は1mm²未満を切り捨て。<br>計算結果の棒は、全長が管の内断面積(100%)で、塗った部分がケーブル・電線管の占める割合(占積率)です。狭い画面(スマホ)では、縦線が32%と48%の位置です。32%では入らず48%か任意の%なら入る管は、色を変えてその占積率を出します。どの%でも入らない管種は、一番太いサイズに入れたときの占積率を赤で出します。広い画面の表では、縦線がその行の基準(32%・48%・任意)です。</td></tr></table></div>
 <h3 class="conly">2. ケーブル1本のときの管の内径</h3>
-<div class="conly"><table class="rk"><tr><th>規定</th><td>内線規程 3165節(ケーブルを管に収める場合)の考え方</td></tr><tr><th>中身</th><td>管の内径をケーブルの外径の<b>1.5倍以上</b>にする。管が短小で屈曲がなく、引き替えが容易なものは省略できる(3165-1)。</td></tr><tr><th>このアプリ</th><td>ケーブル1本のときは「内径 ≧ 外径 × 1.5」も確認し、どの管種もこれを満たすサイズにします。配管の「選定条件」で1.5倍をOFFにすると省略し、選定書の備考に書きます。平形は長径で見ます。電線管を含むときはこの確認をしません。</td></tr></table></div>
+<div class="conly"><table class="rk"><tr><th>規定</th><td>内線規程 3165節(ケーブルを管に収める場合)参照</td></tr><tr><th>中身</th><td>管の内径をケーブルの外径の<b>1.5倍以上</b>にする。管が短小で屈曲がなく、引き替えが容易なものは省略できる(3165-1)。</td></tr><tr><th>このアプリ</th><td>ケーブル1本のときは「内径 ≧ 外径 × 1.5」も確認し、どの管種もこれを満たすサイズにします。配管の「選定条件」で1.5倍をOFFにすると省略し、選定書の備考に書きます。平形は長径で見ます。電線管を含むときはこの確認をしません。</td></tr></table></div>
 <h3 class="conly">3. 地中埋設のFEP・MFX</h3>
 <div class="conly"><table class="rk"><tr><th>規定</th><td>JIS C 3653</td></tr><tr><th>中身</th><td>管の内径をケーブル外径の<b>1.5倍以上</b>にする(2条以上はケーブルをまとめた外接円の1.5倍以上)。</td></tr><tr><th>このアプリ</th><td>ケーブル1本のときは、配管の「選定条件」で1.5倍をOFFにしていなければ、上の1.5倍の確認が入ります(電線管を含むときは入りません)。地中埋設ではOFFにしないでください。2本以上(外接円の1.5倍)のときは別に確認してください。</td></tr></table></div>
 <h3>4. 管の内径(電線管)</h3>
 <table class="rk"><tr><th>規定</th><td>JIS C 8305(鋼製電線管)・JIS C 8430(VE管)・JIS C 8411(PF・CD管)・JIS C 3653 附属書1相当(FEP管)</td></tr><tr><th>中身</th><td>厚鋼・薄鋼・ねじなし電線管は JIS C 8305 の外径と厚さから求めた内径。VE管は JIS C 8430 の内径。PF管・CD管は JIS C 8411 製品の近似内径。</td></tr><tr><th>このアプリ</th><td>PFは安全側に PFD(複層管)の値を使っています(PFD 42は40mm、54は52mm。PFS は42・54mm)。MFXは未来工業「ミラレックスR」(PFS、JIS C 8411)のカタログ値。FEP管は古河電工「エフレックス」の内径(許容差±2〜4mm)。製品によって内径は少し違うので、使うメーカーのカタログでも確認してください。</td></tr></table>
 <h3>5. その他の配管(電線管ではないもの)</h3>
-<table class="rk"><tr><th>規定</th><td>JIS K 6741(VP・VU)・メーカーの寸法表(SU・ボイド)</td></tr><tr><th>中身</th><td>VP・VUは JIS K 6741 の外径と近似内径(積水化学エスロンの寸法図。呼び径13〜30はJIS K 6741の表の値)。SUは内径基準の薄肉塩ビ管で、メーカーの寸法表の内径・外径(VUより薄く、外径は150・200がVUと同じ、125以下はVUと違います)。ボイドスリーブはオカベ「ボイド(紙筒)」の内径・外径。</td></tr><tr><th>このアプリ</th><td>占積率は電線管と同じ考え方で計算しています(参考値)。VP・VUの実際の内径は近似内径より少し大きいので、安全側の値です。</td></tr></table>
+<table class="rk"><tr><th>規定</th><td>JIS K 6741(VP・VU)・メーカーの寸法表(SU・ボイド)</td></tr><tr><th>中身</th><td>VP・VUは JIS K 6741 の外径と近似内径(積水化学エスロンの寸法図。呼び径13〜30はJIS K 6741の表の値)。SUは内径基準の薄肉塩ビ管で、メーカーの寸法表の内径・外径(VUより薄く、外径は150・200がVUと同じ、125以下はVUと違います)。ボイドスリーブはオカベ「ボイド(紙筒)」の内径・外径。</td></tr><tr><th>このアプリ</th><td>占積率は電線管と同じ方法で計算しています(参考値)。VP・VUの実際の内径は近似内径より少し大きいので、安全側の値です。</td></tr></table>
 <h3>6. ケーブルの仕上がり外径</h3>
 <table class="rk"><tr><th>規定</th><td>メーカーのカタログ・仕様書の値</td></tr><tr><th>中身</th><td>被覆を含む仕上がり外径。メーカーで外径は1mmくらい違うことがあります。</td></tr><tr><th>このアプリ</th><td>断面積 = π ×(外径 ÷ 2)²(0.1mm²に丸め)。本数をかけて足したものが断面積の合計。より合わせ(CVD・CVT・AL-CVT・CVQ・EM-CED・EM-CET・EM-CEQ)は、より合わせた外径の円で出します。平形(VVF・EM-EEFなど)は短径×長径。使うケーブルが決まったら仕様書やカタログで確認してください。</td></tr></table>
 <p><b>出典</b></p>
@@ -1790,7 +1790,7 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
 <div class="fx">d ≧ 1.5 × D <small>内線規程 3165-1</small></div>
 <p>電線管を含むときは、この1.5倍の確認はしません。</p>
 <h3>根拠(くわしくは「根拠と規定」)</h3>
-<ul><li>占積率32%・48%: 内線規程 3110-5 の考え方</li><li>管の内径: 厚鋼・薄鋼・ねじなしは JIS C 8305、VEは JIS C 8430、PF・CDは JIS C 8411 製品の近似内径、FEPは JIS C 3653 附属書1相当の製品の値</li></ul>
+<ul><li>占積率32%・48%: 内線規程 3110-5 参照</li><li>管の内径: 厚鋼・薄鋼・ねじなしは JIS C 8305、VEは JIS C 8430、PF・CDは JIS C 8411 製品の近似内径、FEPは JIS C 3653 附属書1相当の製品の値</li></ul>
 </div>
 <div class="fmb2" id="fmK" hidden>
 <div class="fmex" id="fmExK"></div>
@@ -3028,7 +3028,7 @@ function sheetShell(pg){
 var P=PAPER[PJ.ppr]||PAPER.a4;
 var d=document.createElement("div");d.className="sheet";d.style.width=P.w+"px";d.style.height=P.h+"px";
 d.innerHTML='<div class="sh"><div class="l">件名<br><b>'+esc(PJ.name||"")+'</b></div><div class="t'+(docTitle().length>8?' tl':'')+'">'+esc(docTitle())+'</div><div class="r">'+esc(dateText())+(PJ.co?'<br>'+esc(PJ.co):'')+(PJ.by?'<br>担当 '+esc(PJ.by):'')+'</div></div>'+
-'<div class="cond">'+(APPM==="k"?kCondText():'選定方法: 占積率による選定(内線規程 3110-5の考え方)/ 管種ごとに、占積率32%(一般)と48%(屈曲が少ないなど)'+(LASTOS.some(function(o){return o.tiers&&o.tiers.some(function(t){return t.man})})?'・任意の占積率':'')+'のそれぞれで、'+(anyP()?'ケーブル・電線管の':'ケーブル')+'断面積の合計が許容断面積以下となる最小のサイズ'+(PJ.r15?' / ケーブル1本のときは内径 ≧ 外径×1.5 も確認(内線規程 3165-1)'+(LASTOS.some(function(o){return o.off15&&!o.err})?'。確認を省略した配管は備考に記載':''):''))+'</div>'+
+'<div class="cond">'+(APPM==="k"?kCondText():'選定方法: 占積率による選定(内線規程 3110-5 参照)/ 管種ごとに、占積率32%(一般)と48%(屈曲が少ないなど)'+(LASTOS.some(function(o){return o.tiers&&o.tiers.some(function(t){return t.man})})?'・任意の占積率':'')+'のそれぞれで、'+(anyP()?'ケーブル・電線管の':'ケーブル')+'断面積の合計が許容断面積以下となる最小のサイズ'+(PJ.r15?' / ケーブル1本のときは内径 ≧ 外径×1.5 も確認(内線規程 3165-1)'+(LASTOS.some(function(o){return o.off15&&!o.err})?'。確認を省略した配管は備考に記載':''):''))+'</div>'+
 '<div class="tb"><table><colgroup>'+curCols().map(function(x){return '<col style="width:'+x[1]+'%">'}).join("")+'</colgroup><thead><tr>'+curCols().map(function(x){return '<th>'+x[0]+'</th>'}).join("")+'</tr></thead></table></div>'+
 '<div class="ft">'+(APPM==="k"?kFootHTML():'<div><p>○占積率 = '+(anyP()?'ケーブル・電線管の':'ケーブル')+'断面積の合計 ÷ 管の内断面積 × 100</p><p>○'+(anyP()?'ケーブル・電線管の断面積 = π/4 × D² × 本数(D: ケーブルは被覆を含む仕上がり外径、電線管は外径の基準寸法[mm]':'ケーブル断面積 = π/4 × D² × 本数(D: 被覆を含む仕上がり外径[mm]')+'。1本あたり0.1mm²に丸め)</p><p>○管の内断面積 = π/4 × d²(d: 管の内径[mm])</p><p>○管の内径: 厚鋼・薄鋼・ねじなしは JIS C 8305 の外径・厚さから算出。VEは JIS C 8430、PF・CDは JIS C 8411 製品の近似内径(PFはPFDの値)、MFXは未来工業ミラレックスR、FEPは JIS C 3653 附属書1相当品(古河電工エフレックス)の内径。VP・VUは JIS K 6741 の近似内径、SUはメーカー寸法表の内径(内径基準の薄肉管)、ボイドスリーブはオカベ「ボイド」の内径。手入力の配管は入力した内径。外径は基準寸法(許容差は省略)</p></div>'+
 '<div><p>○管の太さ: 断面積の合計が管の内断面積の32%以下となる最小の太さ。管の屈曲が少なく、引き入れ・引き替えが容易な場合は48%以下(内線規程 3110-5)。許容断面積は1mm²未満切り捨て</p><p>○ケーブル外径はメーカー資料による参考値(平形は短径×長径を断面積とする)。実際の外径は仕様書・カタログで確認のこと</p></div>')+'</div>'+
@@ -4131,7 +4131,7 @@ function cdRow(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>'}
 function condHTML(o,q,K){var r=o.r,h='<h3>計算の条件</h3><table class="fmcd">';
 if(K){var km=o.km||kmFind(r.mt);h+=cdRow("処理方法",km?esc(kmName(km)):"-")+cdRow("占積率の上限",(r.sh==="r"&&o.rect?o.rect.lim:(q&&q.lim)||o.rt)+'%')}
 else{var T=o.tiers||[{rt:o.rt,o:o}];
-h+=cdRow("占積率の基準",T.map(function(t){return '<b>'+t.rt+'%</b>'+(t.man?'(任意)':t.rt===32?'(一般)':t.rt===48?'(屈曲が少なく引き入れ・引き替えが容易)':'')}).join('<br>')+'<br><small>内線規程 3110-5 の考え方。下の式は'+o.rt+'%</small>');
+h+=cdRow("占積率の基準",T.map(function(t){return '<b>'+t.rt+'%</b>'+(t.man?'(任意)':t.rt===32?'(一般)':t.rt===48?'(屈曲が少なく引き入れ・引き替えが容易)':'')}).join('<br>')+'<br><small>内線規程 3110-5 参照。下の式は'+o.rt+'%</small>');
 h+=cdRow("1.5倍の確認",o.chk15?'する(ケーブル1本。内径 ≧ 外径 '+F(o.maxOd,1)+'mm × 1.5 = '+F(1.5*o.maxOd,1)+'mm)<br><small>内線規程 3165-1</small>':o.off15?'省略(選定条件でOFF)':o.hasP?'しない(電線管を含む)':'しない(2本以上)');
 h+=cdRow("本数",o.cnt+'本'+(o.hasP?'<br><small>電線管は外径の基準寸法で計算</small>':''))}
 if(q&&q.p)h+=cdRow("管の内径",(K?kSlLbl(q.K):PIPE[q.K].n)+' '+esc(q.p[0])+': '+q.p[2]+'mm<br><small>'+esc(idSrc(q.K))+'</small>');
